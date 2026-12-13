@@ -80,7 +80,18 @@
     $('#aboutKo').innerHTML = `<h3 class="about__head" data-reveal>${esc(A.heading)}</h3>` +
       A.body.map((t, i) => `<p data-reveal style="--d:${(i + 1) * .14}s">${esc(t)}</p>`).join('');
     $('#aboutKeys').innerHTML = A.keys.map((k, i) => `<li data-reveal style="--d:${i * .08}s"><span class="k__no">${pad(i + 1)}</span><span class="k__sl">/</span><span class="k__name">${esc(k)}</span></li>`).join('');
-    $('#spec').innerHTML = S.about.spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    // keyword list "A / B / C" -> unbreakable tokens with soft separators
+    const kw = v => / \/ /.test(v) ? v.split(' / ').map(t => `<span class="kw">${esc(t)}</span>`).join(' <i class="sep" aria-hidden="true">/</i> ') : esc(v);
+    const val = v => Array.isArray(v)
+      ? `<ul${v.length > 3 && v.every(x => typeof x === 'string' && x.length <= 14) ? ' class="cols"' : ''}>${v.map(x => Array.isArray(x) ? `<li class="has-lb"><span class="lb mono">${esc(x[0])}</span><span>${kw(x[1])}</span></li>` : `<li>${kw(x)}</li>`).join('')}</ul>`
+      : kw(v);
+    $('#aboutExp').innerHTML = `<p class="about__label mono" data-reveal><span>Experience</span><span>실무 경험</span></p>
+      <ol class="exp">${A.experience.map((t, i) => `<li data-reveal style="--d:${(i % 2) * .08}s"><span class="mono">${pad(i + 1)}</span>${esc(t)}</li>`).join('')}</ol>`;
+    $('#spec').innerHTML = A.spec.map(([g, ko, rows]) => `
+      <section class="spec__group" aria-label="${esc(g)}">
+        <p class="about__label mono" data-reveal><span>${esc(g)}</span><span>${esc(ko)}</span></p>
+        <dl>${rows.map(([k, v]) => `<div class="spec__row" data-reveal><dt>${esc(k)}</dt><dd>${val(v)}</dd></div>`).join('')}</dl>
+      </section>`).join('');
 
     $('#caps').innerHTML = S.capabilities.map((c, i) => `
       <li class="cap" tabindex="0" data-reveal>

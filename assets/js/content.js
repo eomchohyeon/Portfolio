@@ -41,18 +41,56 @@ window.SITE = {
     sys: ['SYS.02 / About me', 'System active', 'EOM CHOHYEON', 'Multidisciplinary designer'],
     // 메인 타이틀: *단어* = 강조
     title: ['Design is my *core*.', 'Tech is my *extension*.'],
-    heading: '디자인의 경계를 넘어, 가능성을 구현합니다.',
+    heading: '브랜드를 설계하고, 경험을 구현하며, 비즈니스의 가치를 확장합니다.',
     body: [
-      '브랜드의 정체성부터 사용자의 경험까지 설계하는 다분야 디자이너 엄초현입니다. 시각적 완성도에 머무르지 않고 기획, 디자인, 코드, AI를 연결해 아이디어를 실제 결과물로 구현합니다.',
-      '새로운 기술을 적극적으로 탐구하고 실험하며, 변화하는 환경 속에서 디자인의 역할과 가능성을 확장합니다.'
+      '브랜딩, UI/UX, 웹디자인과 그래픽 디자인을 아우르는 디자이너 엄초현입니다. 브랜드 아이덴티티 구축부터 제품 기획, 패키지 디자인, 웹사이트 구현 및 커머스 운영까지 경험하며 디자인이 실제 비즈니스로 연결되는 전 과정을 이해하고 있습니다.',
+      '디자인과 기술의 경계를 넘어 생성형 AI, 바이브코딩, 3D 디자인, 인터랙티브 웹을 탐구합니다. 다양한 AI 도구와 개발 환경을 실무에 접목하여 작업의 효율과 표현의 가능성을 확장하고, 아이디어를 실제로 작동하는 결과물로 구현합니다.'
     ],
     keys: ['Brand Identity', 'UI/UX & Web', 'Graphic Design', 'AI & Creative Coding'],
+    experience: [
+      '브랜드 아이덴티티 및 비주얼 시스템 구축',
+      'UI/UX 디자인 및 반응형 웹사이트 구현',
+      '웹디자인 및 웹퍼블리싱',
+      '제품 기획 및 상품 디자인',
+      '패키지, 라벨, 인쇄물 디자인 및 제작',
+      '국내외 제조업체 커뮤니케이션 및 제품 제작 진행',
+      '자사몰 구축 및 이커머스 채널 운영',
+      '상품 상세페이지 및 마케팅 콘텐츠 제작',
+      '생성형 AI 기반 이미지 및 콘텐츠 제작',
+      'SNS 콘텐츠 기획 및 브랜드 운영'
+    ],
+    // 프로필 정보: [그룹명, 한국어 설명, [[항목, 값]]]
+    //  값: 'A / B / C' = 키워드 나열, 배열 = 목록, ['라벨', '값'] = 용도별 구분
     spec: [
-      ['Discipline', 'Brand / Package / Editorial / Web · UI·UX'],
-      ['Toolkit', 'Photoshop, Illustrator, InDesign, XD, After Effects, Premiere, Figma, HTML·CSS·JS, Cafe24'],
-      ['Education', '대구대학교 (2021–2025) · 일러스트·웹디자인·웹퍼블리셔 과정 수료'],
-      ['Certified', '웹디자인개발기능사 · 컴퓨터그래픽스운용기능사 · GTQ 1급 · GTQi 1급'],
-      ['Mode', 'Design → Build → Create → Experiment']
+      ['Capability', '핵심 분야', [
+        ['Discipline', 'Branding / UI·UX / Web Design / Graphic Design / Package Design / Editorial Design / 3D Design']
+      ]],
+      ['Toolkit', '도구 및 기술', [
+        ['Design Tools', 'Figma / Photoshop / Illustrator / InDesign / Adobe XD'],
+        ['3D & Motion', 'SketchUp / After Effects / Premiere Pro'],
+        ['Development', 'HTML / CSS / JavaScript / Web Publishing / VS Code / GitHub'],
+        ['AI & Technology', [
+          ['AI Assistant', 'ChatGPT / Claude / Gemini'],
+          ['AI Image Generation', 'Nano Banana'],
+          ['AI Coding', 'Claude / Codex'],
+          'Vibe Coding / Creative Coding / Generative AI'
+        ]],
+        ['Productivity', 'Notion / Project Management / AI Workflow'],
+        ['Commerce', 'Cafe24 / Naver Smart Store / Coupang / PlayAuto']
+      ]],
+      ['Background', '학력 · 교육 · 자격', [
+        ['Education', '대구대학교 (2021–2025)'],
+        ['Training', [
+          '영진직업전문학교 디지털 디자인 양성 과정 (2024.12–2025.06)',
+          '소프트웨어 개발 및 데이터베이스 학습',
+          'Claude 기반 AI 바이브코딩 과정'
+        ]],
+        ['Certifications', ['웹디자인개발기능사', '컴퓨터그래픽스운용기능사', 'GTQ 1급', 'GTQi 1급', '컴퓨터활용능력 2급', 'ITQ']],
+        ['Exam Passed', '정보처리기사 필기 합격']
+      ]],
+      ['Process', '작업 프로세스', [
+        ['Mode', 'Research → Plan → Design → Build → Launch → Evolve']
+      ]]
     ]
   },
 
