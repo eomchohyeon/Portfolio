@@ -375,6 +375,8 @@
       $('#caseClose').focus({ preventScroll: true });
       $('.case__next', body).addEventListener('click', e => open(e.currentTarget.dataset.id));
       caseMotion();
+      posterFx(p);
+      igFx(p);
     }
 
     // optional detail blocks: stats / timeline / stores (rendered only when the project has the data)
@@ -394,6 +396,53 @@
             <li class="cs-reveal"><span class="mono cs-time__no">${pad(k + 1)}</span><span class="mono cs-time__when">${t.when ? esc(t.when) : '—'}</span>
               <span class="cs-time__body"><strong class="mono">${esc(t.title)}</strong><span>${esc(t.ko)}</span></span></li>`).join('')}</ol>
         </section>`;
+      if (p.posters) h += `
+        <section class="cs-sec" aria-label="Posters">
+          <p class="cs-head mono"><span>Posters</span><span>드래그해서 보기</span></p>
+          <div class="pz" data-cursor="DRAG">
+            <div class="pz__track" tabindex="0" role="region" aria-label="Poster gallery — drag or use arrow keys">
+              ${p.posters.map((po, k) => `<figure class="pz__card"><div class="pz__m"><div class="pz__in">${media(po.src, `POSTER ${pad(k + 1)}`, `P.${pad(k + 1)}`, po.caption || `${p.title} poster ${pad(k + 1)}`)}</div></div>
+                <figcaption class="mono"><span>${pad(k + 1)}</span>${esc(po.caption || 'Poster')}</figcaption></figure>`).join('')}
+            </div>
+          </div>
+          <div class="pz__foot mono"><span class="pz__count">01 / ${pad(p.posters.length)}</span><i class="pz__bar"><b></b></i><span>Drag ⟷</span></div>
+        </section>`;
+      if (p.instagram) {
+        const ig = p.instagram, nm = ig.handle || ig.name;
+        const ini = ig.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
+        h += `
+        <section class="cs-sec" aria-label="Instagram feed">
+          <p class="cs-head mono"><span>Instagram feed</span><span>인스타그램 피드</span></p>
+          <div class="ig">
+            <div class="ig__phone">
+              <div class="ig__screen">
+                <div class="ig__bar"><strong>${esc(nm)}</strong><span class="ig__dots" aria-hidden="true">···</span></div>
+                <div class="ig__profile">
+                  <span class="ig__avatar" aria-hidden="true"><span>${esc(ini)}</span></span>
+                  <div class="ig__count"><b>${ig.posts.length}</b><span>게시물</span></div>
+                </div>
+                <div class="ig__bio"><strong>${esc(ig.name)}</strong>${ig.bio ? `<span>${esc(ig.bio)}</span>` : ''}</div>
+                <div class="ig__tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 3.9-5 7-5s5.8 1.4 7 5"/></svg></span></div>
+                <div class="ig__grid">${ig.posts.map((po, k) => `<button class="ig__tile" type="button" data-k="${k}" style="--i:${k}" aria-label="게시물 ${k + 1} 열기"><span class="ig__img">${media(po.src, `POST ${pad(k + 1)}`, pad(k + 1), po.caption || `${ig.name} post ${k + 1}`)}</span><span class="ig__hover mono">View post</span></button>`).join('')}</div>
+              </div>
+            </div>
+          </div>
+          <div class="igm" role="dialog" aria-modal="true" aria-label="Instagram post" hidden>
+            <div class="igm__bg" data-igm-close></div>
+            <article class="igm__card">
+              <div class="igm__media"></div>
+              <div class="igm__side">
+                <header class="igm__head"><span class="ig__avatar ig__avatar--sm" aria-hidden="true"><span>${esc(ini)}</span></span><strong>${esc(nm)}</strong><span class="igm__idx mono"></span></header>
+                <p class="igm__cap"></p>
+                <div class="igm__acts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4l-.6 4A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="r" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+              </div>
+            </article>
+            <button class="igm__nav igm__prev" type="button" aria-label="이전 게시물" data-cursor="PREV">←</button>
+            <button class="igm__nav igm__next" type="button" aria-label="다음 게시물" data-cursor="NEXT">→</button>
+            <button class="igm__close mono" type="button" data-igm-close data-cursor="CLOSE">Close ✕</button>
+          </div>
+        </section>`;
+      }
       if (p.stores) h += `
         <section class="cs-sec" aria-label="Retail space design">
           <p class="cs-head mono"><span>Retail space design</span><span>${pad(p.stores.length)} Stores</span></p>
@@ -409,6 +458,116 @@
             </article>`).join('')}</div>
         </section>`;
       return h;
+    }
+
+    // poster rail: mouse drag with inertia, velocity skew, inner parallax, progress
+    function posterFx(p) {
+      const track = $('.pz__track', body); if (!track) return;
+      const cards = $$('.pz__card', track), inners = $$('.pz__in', track);
+      const bar = $('.pz__bar b', body), count = $('.pz__count', body), n = cards.length;
+      let vel = 0, last = track.scrollLeft, raf = 0, drag = null, moved = 0, inertia = 0;
+      const render = () => {
+        const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+        vel += (x - last - vel) * .25; last = x;
+        bar.style.transform = `scaleX(${max > 0 ? Math.max(.04, x / max) : 1})`;
+        const tw = track.clientWidth, tl = track.getBoundingClientRect().left;
+        let best = 0, bd = Infinity;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect(), mid = r.left - tl + r.width / 2, off = (mid - tw / 2) / tw;
+          if (Math.abs(off) < bd) { bd = Math.abs(off); best = i; }
+          if (!reduced) {
+            inners[i].style.transform = `translate3d(${(off * -9).toFixed(2)}%,0,0) scale(1.18)`;
+            c.style.transform = `skewX(${Math.max(-6, Math.min(6, vel * -.12)).toFixed(2)}deg)`;
+          }
+        });
+        if (x >= max - 2) best = n - 1;
+        count.textContent = `${pad(best + 1)} / ${pad(n)}`;
+        if (Math.abs(vel) > .05 || drag || inertia) raf = requestAnimationFrame(render);
+        else { raf = 0; cards.forEach(c => (c.style.transform = '')); }
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(render); };
+      track.addEventListener('scroll', kick, { passive: true });
+      // mouse drag (touch uses native scrolling + snap)
+      track.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        cancelAnimationFrame(inertia); inertia = 0;
+        drag = { x: e.clientX, sl: track.scrollLeft, v: 0, t: performance.now() }; moved = 0;
+        track.setPointerCapture(e.pointerId); track.classList.add('is-drag'); kick();
+      });
+      track.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const now = performance.now(), dx = e.clientX - drag.x;
+        const nx = drag.sl - dx;
+        drag.v = (track.scrollLeft - nx) / Math.max(1, now - drag.t) * 16; drag.t = now;
+        moved = Math.max(moved, Math.abs(dx));
+        track.scrollLeft = nx;
+      });
+      const end = () => {
+        if (!drag) return;
+        let v = -drag.v; drag = null; track.classList.remove('is-drag');
+        if (reduced) return;
+        const step = () => {
+          v *= .94; track.scrollLeft += v;
+          inertia = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0;
+          kick();
+        };
+        inertia = requestAnimationFrame(step);
+      };
+      track.addEventListener('pointerup', end);
+      track.addEventListener('pointercancel', end);
+      track.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+      track.addEventListener('dragstart', e => e.preventDefault());
+      track.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * cards[0].offsetWidth * 1.05, behavior: reduced ? 'auto' : 'smooth' });
+      });
+      render();
+    }
+
+    // instagram feed: phone reveal + post viewer
+    let igKey = null;
+    document.addEventListener('keydown', e => igKey && igKey(e), true);
+    function igFx(p) {
+      igKey = null;
+      const m = $('.igm', body); if (!m) return;
+      const posts = p.instagram.posts, mediaBox = $('.igm__media', m), cap = $('.igm__cap', m), idx = $('.igm__idx', m);
+      let cur = 0, opener = null;
+      const show = k => {
+        cur = (k + posts.length) % posts.length;
+        const po = posts[cur];
+        mediaBox.innerHTML = media(po.src, `POST ${pad(cur + 1)}`, pad(cur + 1), po.caption || `${p.instagram.name} post ${cur + 1}`);
+        cap.innerHTML = `<strong>${esc(p.instagram.handle || p.instagram.name)}</strong> ${esc(po.caption || '')}`;
+        idx.textContent = `${pad(cur + 1)} / ${pad(posts.length)}`;
+        mediaBox.classList.remove('is-swap'); void mediaBox.offsetWidth; mediaBox.classList.add('is-swap');
+      };
+      const openM = (k, from) => {
+        opener = from; show(k); m.hidden = false;
+        requestAnimationFrame(() => m.classList.add('is-open'));
+        $('.igm__close', m).focus({ preventScroll: true });
+        igKey = e => {
+          if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); closeM(); }
+          else if (e.key === 'ArrowRight') show(cur + 1);
+          else if (e.key === 'ArrowLeft') show(cur - 1);
+        };
+      };
+      const closeM = () => {
+        m.classList.remove('is-open'); igKey = null;
+        setTimeout(() => (m.hidden = true), reduced ? 0 : 450);
+        opener && opener.focus({ preventScroll: true });
+      };
+      $('.ig__grid', body).addEventListener('click', e => { const t = e.target.closest('.ig__tile'); if (t) openM(+t.dataset.k, t); });
+      $('.igm__prev', m).addEventListener('click', () => show(cur - 1));
+      $('.igm__next', m).addEventListener('click', () => show(cur + 1));
+      $$('[data-igm-close]', m).forEach(b => b.addEventListener('click', closeM));
+      // swipe on touch
+      let sx = null;
+      m.addEventListener('touchstart', e => (sx = e.touches[0].clientX), { passive: true });
+      m.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+      // phone rises in as it enters
+      const ph = $('.ig__phone', body);
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ph.classList.add('in'); io.disconnect(); } }), { root: scroller, rootMargin: '0px 0px -15% 0px' });
+      io.observe(ph);
     }
 
     // scroll-in reveal + count-up inside the overlay scroller
@@ -441,6 +600,7 @@
     }
     function close() {
       if (!el.classList.contains('is-open')) return;
+      igKey = null;
       el.classList.remove('is-open');
       el.inert = true; main.inert = false; hdr.inert = false;
       root.classList.remove('is-locked');

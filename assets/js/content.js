@@ -184,6 +184,16 @@ window.SITE = {
         { when: '', title: 'Pop-up projects', ko: '백화점 팝업스토어 공간 및 현장 그래픽 디자인' },
         { when: '', title: 'Digital & marketing', ko: '공식 홈페이지, 인스타그램 피드 및 마케팅 콘텐츠 디자인' }
       ],
+      // 포스터 가로 드래그 갤러리: src 에 이미지 경로, caption 에 설명 (비어 있으면 자리표시)
+      posters: [
+        { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' },
+        { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }
+      ],
+      // 인스타그램 피드: handle(계정 아이디)·bio 는 확인된 값만 입력, posts 의 src/caption 을 채우면 표시됨
+      instagram: {
+        name: 'LINI MOCHI', handle: '', bio: '',
+        posts: Array.from({ length: 12 }, () => ({ src: '', caption: '' }))
+      },
       // 매장 공간 디자인: concept(공간 디자인 콘셉트)와 images(외관·내부) 를 채우면 표시됨
       stores: [
         { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
