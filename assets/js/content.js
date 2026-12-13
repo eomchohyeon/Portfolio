@@ -154,10 +154,46 @@ window.SITE = {
       tags: ['Brand Visual', 'Menu Poster', 'Package', 'SNS Content'],
       summary: '디저트 브랜딩부터 신메뉴 포스터, 패키지, SNS 콘텐츠까지. 메뉴와 프로모션을 하나의 비주얼로 전달한 프로젝트.',
       cover: '', // TODO: 'assets/img/works/lini-cover.jpg'
+      // ── 상세페이지 전용 (메인 목록 카드는 위 title/kicker/summary 사용) ──
+      lead: '하나의 브랜드, 모든 고객 접점을 설계하다.',
+      meta: [
+        ['Project', 'LINI MOCHI'],
+        ['Type', '360° Integrated Branding & Brand Experience Design'],
+        ['Role', 'Brand & Experience Designer'],
+        ['Period', ['2026.05 — Present', '2026.05–06 브랜드 기획 및 3개 지점 오픈 준비', '이후 오프라인 매장 및 백화점 팝업스토어 디자인 지속 진행']]
+      ],
+      slogan: ['One brand.', 'Every touchpoint.'],
       sections: [
-        { label: 'Overview', body: '디저트 브랜드 리니모찌의 브랜드 비주얼과 신메뉴 포스터, 패키지, SNS 콘텐츠를 디자인했습니다.' },
-        { label: 'Approach', body: '컬러와 그래픽 요소를 정리해 포스터, 패키지, SNS 어디에서나 같은 톤이 유지되도록 했습니다. 메뉴는 한눈에 읽히도록, 콘텐츠는 매체에 맞게.' },
-        { label: 'Outcome', body: '키 비주얼 · 신메뉴/프로모션 포스터 · 박스·스티커·쇼핑백 패키지 · 피드/프로모션 SNS 콘텐츠.' }
+        { label: 'Overview', body: [
+          '리니모찌의 브랜드 기획부터 로고, 패키지, 공간, 그래픽, 공식 홈페이지, SNS 및 마케팅 콘텐츠까지 브랜드 전반의 디자인을 직접 담당했습니다.',
+          '5월부터 6월까지 3개 지점의 오픈을 준비했으며, 이후 총 4개 오프라인 매장과 6회 백화점 팝업 프로젝트의 디자인을 담당하며 브랜드 경험을 지속적으로 확장했습니다.',
+          '브랜드의 시각적 정체성을 구축하는 데 그치지 않고 실제 제품, 공간, 디지털 환경에 적용하여 고객이 만나는 모든 접점에서 일관된 브랜드 경험을 설계했습니다.'
+        ] }
+      ],
+      // 핵심 수치 (스크롤 진입 시 카운트업)
+      stats: [
+        { value: 4, pad: 2, label: 'Retail stores', ko: '오프라인 매장 공간 디자인' },
+        { value: 6, pad: 2, label: 'Pop-up projects', ko: '백화점 팝업 프로젝트' },
+        { value: 8, pad: 2, label: 'Design disciplines', ko: '8개 디자인 영역' },
+        { value: 360, suffix: '°', label: 'Brand experience', ko: '온·오프라인 통합 브랜딩' }
+      ],
+      // 타임라인: when 이 비어 있으면 날짜를 표시하지 않음 (확인된 날짜만 입력)
+      timeline: [
+        { when: '2026.05–06', title: 'Brand development & store launch', ko: '브랜드 기획, 아이덴티티 구축, 패키지 디자인 및 3개 지점 오픈 준비' },
+        { when: '', title: 'Store expansion', ko: '총 4개 오프라인 매장 공간 디자인' },
+        { when: '', title: 'Pop-up projects', ko: '백화점 팝업스토어 공간 및 현장 그래픽 디자인' },
+        { when: '', title: 'Digital & marketing', ko: '공식 홈페이지, 인스타그램 피드 및 마케팅 콘텐츠 디자인' }
+      ],
+      // 매장 공간 디자인: concept(공간 디자인 콘셉트)와 images(외관·내부) 를 채우면 표시됨
+      stores: [
+        { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
+          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+        { ko: '침산 직영점', en: 'Chimsan Direct-Operated Store', city: 'Daegu', concept: '',
+          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+        { ko: '수성구청점', en: 'Suseong-Gucheong Store', city: 'Daegu', concept: '',
+          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+        { ko: '서면점', en: 'Seomyeon Store', city: 'Busan', concept: '',
+          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] }
       ],
       gallery: [
         { src: '', label: 'KEY VISUAL 4:3', caption: 'Key visual' },

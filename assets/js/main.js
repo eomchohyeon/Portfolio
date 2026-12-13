@@ -344,16 +344,18 @@
         <header class="case__hero">
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
           <h2 class="case__title" id="caseTitle">${esc(p.title)}</h2>
-          <p class="case__lead">${esc(p.summary)}</p>
+          <p class="case__lead">${esc(p.lead || p.summary)}</p>
         </header>
         <dl class="case__meta">
-          ${[['Client', p.client], ['Role', p.role], ['Year', p.year], ['Scope', p.tags.join(' / ')]]
-            .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
+          ${(p.meta || [['Client', p.client], ['Role', p.role], ['Year', p.year], ['Scope', p.tags.join(' / ')]])
+            .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${Array.isArray(v) ? esc(v[0]) + v.slice(1).map(t => `<small>${esc(t)}</small>`).join('') : esc(v)}</dd></div>`).join('')}
         </dl>
         <figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>
-        <section class="case__text">
-          ${p.sections.map((s, k) => `<div class="case__row"><h3 class="mono">${pad(k + 1)} / ${esc(s.label)}</h3><p>${esc(s.body)}</p></div>`).join('')}
+        ${p.slogan ? `<p class="cs-slogan" aria-label="${esc(p.slogan.join(' '))}">${p.slogan.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</p>` : ''}
+        <section class="case__text${p.slogan ? ' case__text--tight' : ''}">
+          ${p.sections.map((s, k) => `<div class="case__row"><h3 class="mono">${pad(k + 1)} / ${esc(s.label)}</h3>${Array.isArray(s.body) ? `<div class="case__copy">${s.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(s.body)}</p>`}</div>`).join('')}
         </section>
+        ${caseBlocks(p)}
         ${p.type === 'lab' ? stations(p) : ''}
         <div class="case__gallery">
           ${(p.gallery || []).map((g, k) => `<figure class="g ${g.long ? 'g--long' : 'g' + (k + 1)}"><div class="g__m">${media(g.src, g.label, p.title, g.caption)}</div><figcaption class="mono">${pad(k + 1)} — ${esc(g.caption)}</figcaption></figure>`).join('')}
@@ -372,6 +374,70 @@
       el.classList.remove('is-open'); void el.offsetWidth; el.classList.add('is-open');
       $('#caseClose').focus({ preventScroll: true });
       $('.case__next', body).addEventListener('click', e => open(e.currentTarget.dataset.id));
+      caseMotion();
+    }
+
+    // optional detail blocks: stats / timeline / stores (rendered only when the project has the data)
+    function caseBlocks(p) {
+      let h = '';
+      if (p.stats) h += `
+        <section class="cs-sec" aria-label="Key figures">
+          <p class="cs-head mono"><span>Key figures</span><span>핵심 프로젝트 수치</span></p>
+          <ul class="cs-stats">${p.stats.map(st => `
+            <li class="cs-reveal"><b class="cs-num" data-to="${st.value}" data-pad="${st.pad || 0}" data-suffix="${esc(st.suffix || '')}">${String(st.value).padStart(st.pad || 0, '0')}${esc(st.suffix || '')}</b>
+              <span class="mono">${esc(st.label)}</span><span class="cs-ko">${esc(st.ko)}</span></li>`).join('')}</ul>
+        </section>`;
+      if (p.timeline) h += `
+        <section class="cs-sec" aria-label="Timeline">
+          <p class="cs-head mono"><span>Timeline</span><span>프로젝트 타임라인</span></p>
+          <ol class="cs-time">${p.timeline.map((t, k) => `
+            <li class="cs-reveal"><span class="mono cs-time__no">${pad(k + 1)}</span><span class="mono cs-time__when">${t.when ? esc(t.when) : '—'}</span>
+              <span class="cs-time__body"><strong class="mono">${esc(t.title)}</strong><span>${esc(t.ko)}</span></span></li>`).join('')}</ol>
+        </section>`;
+      if (p.stores) h += `
+        <section class="cs-sec" aria-label="Retail space design">
+          <p class="cs-head mono"><span>Retail space design</span><span>${pad(p.stores.length)} Stores</span></p>
+          <div class="cs-stores">${p.stores.map((st, k) => `
+            <article class="cs-store cs-reveal">
+              <header class="cs-store__head">
+                <span class="mono">Store ${pad(k + 1)}</span>
+                <h3>${esc(st.ko)}</h3>
+                <p class="mono">${esc(st.en)}<span>${esc(st.city)}</span></p>
+              </header>
+              ${st.concept ? `<p class="cs-store__concept"><span class="mono">Concept</span><span>${esc(st.concept)}</span></p>` : ''}
+              <div class="cs-store__media">${(st.images || []).map(im => `<figure class="g"><div class="g__m">${media(im.src, im.label, pad(k + 1), `${st.ko} — ${im.label}`)}</div><figcaption class="mono">${esc(im.caption || im.label)}</figcaption></figure>`).join('')}</div>
+            </article>`).join('')}</div>
+        </section>`;
+      return h;
+    }
+
+    // scroll-in reveal + count-up inside the overlay scroller
+    function caseMotion() {
+      const items = $$('.cs-reveal, .cs-num', body);
+      if (!items.length) return;
+      const count = el => {
+        const to = +el.dataset.to, pd = +el.dataset.pad, suf = el.dataset.suffix;
+        const fmt = v => String(v).padStart(pd, '0') + suf;
+        if (reduced) { el.textContent = fmt(to); return; }
+        const t0 = performance.now(), dur = to > 99 ? 1600 : 1100;
+        const tick = now => {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(Math.round(to * e));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      // start numbers at zero (screen readers get the final value via aria-label)
+      $$('.cs-num', body).forEach(el => {
+        el.setAttribute('aria-label', el.textContent);
+        if (!reduced) el.textContent = String(0).padStart(+el.dataset.pad, '0') + el.dataset.suffix;
+      });
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.classList.contains('cs-num')) count(e.target); else e.target.classList.add('in');
+      }), { root: scroller, rootMargin: '0px 0px -12% 0px' });
+      items.forEach(el => io.observe(el));
     }
     function close() {
       if (!el.classList.contains('is-open')) return;
