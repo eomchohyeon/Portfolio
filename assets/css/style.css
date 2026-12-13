@@ -751,3 +751,125 @@ em { font-style: normal; color: var(--silver); }
 /* page leave wipe (→ project detail page) */
 html::before { content: ''; position: fixed; inset: 0; z-index: 300; background: var(--bg); pointer-events: none; clip-path: inset(100% 0 0 0); transition: clip-path .65s var(--ease); }
 html.is-leaving::before { clip-path: inset(0 0 0 0); }
+
+/* ==========================================================================
+   CASE THEME — LINI MOCHI (brand red · cream · Jalnan · mochi friends)
+   ========================================================================== */
+@font-face { font-family: 'Jalnan'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff'); font-weight: normal; font-display: swap; }
+.case[data-theme="lini"] {
+  --bg: #FFF7F4; --bg2: #FFE7E3; --fg: #E30613; --silver: #FF5A5F; --mute: #C0646A;
+  --line: rgba(227, 6, 19, .16); --red: #F10303; --ink: #4A2328; --cute: 'Jalnan', var(--display);
+  background: var(--bg); color: var(--fg);
+}
+.case[data-theme="lini"] .case__scroll { background-image: radial-gradient(rgba(241, 3, 3, .07) 1.6px, transparent 1.8px); background-size: 26px 26px; }
+/* top bar: solid, no blend */
+.case[data-theme="lini"] .case__bar { mix-blend-mode: normal; color: var(--fg); background: rgba(255, 247, 244, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.case[data-theme="lini"] .case__close { border-color: var(--red); background: var(--red); color: #fff; }
+.case[data-theme="lini"] .case__close:hover { background: #fff; color: var(--red); }
+/* hero */
+.case[data-theme="lini"] .case__title,
+.case[data-theme="lini"] .cs-slogan,
+.case[data-theme="lini"] .cs-num,
+.case[data-theme="lini"] .cs-store__head h3,
+.case[data-theme="lini"] .case__nextname,
+.case[data-theme="lini"] .about__head { font-family: var(--cute); font-weight: normal; letter-spacing: -.02em; }
+.case[data-theme="lini"] .case__title { color: var(--red); text-shadow: 0 .045em 0 #B30000; line-height: .9; }
+.case[data-theme="lini"] .case__kick { color: var(--mute); }
+.case[data-theme="lini"] .case__lead { font-family: var(--cute); color: var(--ink); }
+.case[data-theme="lini"] .case__meta dd { color: var(--ink); }
+.case[data-theme="lini"] .case__meta div { border-top: 2px solid var(--red); }
+/* brand cover: red panel, logo, mochi friends, cream drip */
+.case__cover--brand { position: relative; display: block; background: var(--red, #F10303); border-radius: 36px; overflow: hidden; }
+.case__cover--brand img { position: absolute; z-index: 1; left: 0; top: 7%; width: 100%; height: 72%; object-fit: contain; animation: liniFloat 5s ease-in-out infinite; }
+.case__cover--brand::before { content: ''; position: absolute; inset: 0; background: radial-gradient(rgba(255, 255, 255, .14) 2px, transparent 2.4px) 0 0 / 30px 30px; }
+.case__cover--brand::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 9%; background: var(--bg, #FFF7F4);
+  -webkit-mask: radial-gradient(circle at 50% 0, transparent 62%, #000 63%) 0 0 / 90px 100% repeat-x; mask: radial-gradient(circle at 50% 0, transparent 62%, #000 63%) 0 0 / 90px 100% repeat-x; }
+.mochis { position: absolute; z-index: 2; right: 5%; bottom: 9%; display: flex; gap: .4vw; }
+.mochis i { display: block; width: clamp(54px, 7vw, 120px); transform-origin: 50% 100%; animation: mochiHop 2.4s cubic-bezier(.3, 0, .3, 1) infinite; animation-delay: calc(var(--k) * .18s); }
+.mochis i:nth-child(2) { width: clamp(64px, 8.4vw, 140px); }
+.mochis svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 0 rgba(140, 0, 0, .35)); }
+@keyframes mochiHop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  10% { transform: translateY(0) scale(1.12, .86); }
+  28% { transform: translateY(-34%) scale(.94, 1.08); }
+  46% { transform: translateY(0) scale(1.1, .9); }
+  52% { transform: translateY(0) scale(.98, 1.03); }
+}
+@keyframes liniFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-2.5%) rotate(1deg); } }
+/* slogan + copy */
+.case[data-theme="lini"] .cs-slogan { color: var(--red); text-shadow: 0 .04em 0 #B30000; }
+.case[data-theme="lini"] .cs-slogan span + span { font-stretch: 100%; color: #fff; -webkit-text-stroke: .045em var(--red); text-shadow: .05em .06em 0 var(--red); padding-left: 10vw; }
+.case[data-theme="lini"] .case__row h3, .case[data-theme="lini"] .cs-head { color: var(--red); }
+.case[data-theme="lini"] .case__copy p { color: var(--ink); }
+.case[data-theme="lini"] .case__copy p:first-child { color: var(--red); }
+/* section heads: pill + tiny mochi */
+.case[data-theme="lini"] .cs-head { border-top: 0; padding-top: 0; align-items: center; }
+.case[data-theme="lini"] .cs-head span:first-child { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 10px; border-radius: 99px; background: var(--red); color: #fff; }
+.case[data-theme="lini"] .cs-head span:first-child::before { content: ''; width: 20px; height: 17px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M8 70C8 32 38 12 60 12s52 20 52 58c0 19-22 25-52 25S8 89 8 70z' fill='%23fff'/%3E%3Ccircle cx='43' cy='58' r='7' fill='%23F10303'/%3E%3Ccircle cx='77' cy='58' r='7' fill='%23F10303'/%3E%3Cpath d='M51 70q9 9 18 0' fill='none' stroke='%23F10303' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.case[data-theme="lini"] .cs-head span + span { font-family: var(--display); color: var(--mute); }
+/* stats: soft rounded cards */
+.case[data-theme="lini"] .cs-stats { gap: clamp(10px, 1.4vw, 20px); }
+.case[data-theme="lini"] .cs-stats li { padding: clamp(20px, 2.4vw, 34px); border: 0; border-radius: 28px; background: #fff; box-shadow: 0 10px 0 rgba(241, 3, 3, .12); transition: transform .5s var(--ease), box-shadow .5s, opacity 1.1s var(--ease); }
+.case[data-theme="lini"] .cs-stats li:hover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: 0 16px 0 rgba(241, 3, 3, .18); }
+.case[data-theme="lini"] .cs-num { color: var(--red); text-shadow: 0 .05em 0 #FFC9C9; }
+.case[data-theme="lini"] .cs-stats .mono { color: var(--red); }
+.case[data-theme="lini"] .cs-ko { color: var(--ink); }
+/* timeline */
+.case[data-theme="lini"] .cs-time li { border-bottom: 2px dashed rgba(241, 3, 3, .22); }
+.case[data-theme="lini"] .cs-time li:first-child { border-top: 2px dashed rgba(241, 3, 3, .22); }
+.case[data-theme="lini"] .cs-time__no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; }
+.case[data-theme="lini"] .cs-time__body span { color: var(--ink); }
+.case[data-theme="lini"] .cs-time li:hover .cs-time__body span { color: var(--red); }
+/* placeholders in brand tones */
+.case[data-theme="lini"] .ph { background-color: #FFE3DF; background-image: radial-gradient(circle at 72% 28%, rgba(255, 255, 255, .7), transparent 46%), radial-gradient(rgba(241, 3, 3, .12) 1.6px, transparent 1.9px); background-size: auto, 22px 22px; }
+.case[data-theme="lini"] .ph__mono { font-family: var(--cute); font-weight: normal; -webkit-text-stroke: 2px rgba(241, 3, 3, .35); }
+.case[data-theme="lini"] .ph__label, .case[data-theme="lini"] .ph__corner { color: var(--mute); }
+/* posters: rounded, warm shadows; sides sink into a deep cherry shade */
+.case[data-theme="lini"] .pz__m { border-radius: 26px; }
+.case[data-theme="lini"] .pz__m::after { background: #5A0008; }
+.case[data-theme="lini"] .pz__card .pz__m { box-shadow: 0 30px 60px -30px rgba(160, 0, 10, .45); }
+.case[data-theme="lini"] .pz__card.is-centre .pz__m { box-shadow: 0 36px 70px -26px rgba(200, 0, 10, .55), 0 0 0 4px #fff, 0 0 0 6px var(--red); }
+.case[data-theme="lini"] .pz__bar { height: 6px; border-radius: 99px; background: #FFD9D6; }
+.case[data-theme="lini"] .pz__bar b { border-radius: 99px; background: var(--red); }
+/* instagram: white phone, brand ring */
+.case[data-theme="lini"] .ig__phone { background: #fff; border: 2px solid var(--red); box-shadow: 0 30px 0 -10px rgba(241, 3, 3, .18), 0 60px 100px -40px rgba(160, 0, 10, .4); }
+.case[data-theme="lini"] .ig__screen, .case[data-theme="lini"] .igm__card { background: #fff; color: #222; }
+.case[data-theme="lini"] .ig__bar { background: rgba(255, 255, 255, .9); color: #222; }
+.case[data-theme="lini"] .ig__avatar { background: conic-gradient(from 210deg, #F10303, #FFB199, #FFD84D, #F10303); }
+.case[data-theme="lini"] .ig__avatar span { background: var(--red); border-color: #fff; color: #fff; font-family: var(--cute); font-weight: normal; }
+.case[data-theme="lini"] .ig__count b, .case[data-theme="lini"] .ig__bio strong { color: #222; }
+.case[data-theme="lini"] .ig__count span, .case[data-theme="lini"] .ig__bio { color: #555; }
+.case[data-theme="lini"] .ig__tabs { border-top-color: #eee; }
+.case[data-theme="lini"] .ig__tabs span { color: #aaa; }
+.case[data-theme="lini"] .ig__tabs span.on { color: #222; border-top-color: #222; }
+.case[data-theme="lini"] .ig__hover { background: rgba(241, 3, 3, .55); color: #fff; }
+.case[data-theme="lini"] .igm__bg { background: rgba(255, 236, 232, .8); }
+.case[data-theme="lini"] .igm__card { border: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 100px -30px rgba(160, 0, 10, .45); }
+.case[data-theme="lini"] .igm__side, .case[data-theme="lini"] .igm__head, .case[data-theme="lini"] .igm__acts { border-color: #eee; }
+.case[data-theme="lini"] .igm__cap { color: #444; }
+.case[data-theme="lini"] .igm__cap strong, .case[data-theme="lini"] .igm__head strong, .case[data-theme="lini"] .igm__acts { color: #222; }
+.case[data-theme="lini"] .igm__nav, .case[data-theme="lini"] .igm__close { border: 0; background: var(--red); color: #fff; }
+.case[data-theme="lini"] .igm__nav:hover, .case[data-theme="lini"] .igm__close:hover { background: #fff; color: var(--red); }
+/* stores */
+.case[data-theme="lini"] .cs-store { padding: clamp(18px, 2.4vw, 34px); border-radius: 34px; background: #fff; box-shadow: 0 12px 0 rgba(241, 3, 3, .1); }
+.case[data-theme="lini"] .cs-store__head h3 { color: var(--red); }
+.case[data-theme="lini"] .cs-store__head > .mono:first-child { justify-self: start; padding: 6px 12px; border-radius: 99px; background: var(--red); color: #fff; }
+.case[data-theme="lini"] .cs-store__head p { color: var(--ink); }
+.case[data-theme="lini"] .cs-store__media .g__m { border-radius: 20px; }
+.case[data-theme="lini"] .g figcaption { color: var(--mute); }
+.case[data-theme="lini"] .g__m { border-radius: 20px; }
+/* footer link + next */
+.case[data-theme="lini"] .case__next { border-top: 2px solid var(--red); color: var(--mute); }
+.case[data-theme="lini"] .case__nextname { color: var(--red); }
+@media (max-width: 760px) {
+  .case__cover--brand { border-radius: 24px; aspect-ratio: 4 / 3.4; }
+  .case__cover--brand img { top: 5%; height: 64%; }
+  .case__cover--brand::after { height: 8%; -webkit-mask-size: 40px 100%; mask-size: 40px 100%; }
+  .mochis { left: 0; right: 0; bottom: 10%; justify-content: center; gap: 6px; }
+  .mochis i, .mochis i:nth-child(2) { width: 44px; }
+  .case[data-theme="lini"] .cs-slogan span + span { padding-left: 0; }
+  .case[data-theme="lini"] .cs-time__no { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mochis i, .case__cover--brand img { animation: none !important; }
+}

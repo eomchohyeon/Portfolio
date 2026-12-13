@@ -340,6 +340,7 @@
       if (i < 0) return;
       const p = S.projects[i], next = S.projects[(i + 1) % S.projects.length];
       $('#caseIdx').textContent = `CASE ${pad(i + 1)} / ${pad(S.projects.length)} — ${p.title}`;
+      el.dataset.theme = p.theme || '';
       body.innerHTML = `
         <header class="case__hero">
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
@@ -350,7 +351,9 @@
           ${(p.meta || [['Client', p.client], ['Role', p.role], ['Year', p.year], ['Scope', p.tags.join(' / ')]])
             .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${Array.isArray(v) ? esc(v[0]) + v.slice(1).map(t => `<small>${esc(t)}</small>`).join('') : esc(v)}</dd></div>`).join('')}
         </dl>
-        <figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>
+        ${p.caseCover
+          ? `<figure class="case__cover case__cover--brand"><img src="${esc(p.caseCover.src)}" alt="${esc(p.caseCover.alt || p.title)}" decoding="async">${p.theme === 'lini' ? mochis() : ''}</figure>`
+          : `<figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>`}
         ${p.slogan ? `<p class="cs-slogan" aria-label="${esc(p.slogan.join(' '))}">${p.slogan.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</p>` : ''}
         <section class="case__text${p.slogan ? ' case__text--tight' : ''}">
           ${p.sections.map((s, k) => `<div class="case__row"><h3 class="mono">${pad(k + 1)} / ${esc(s.label)}</h3>${Array.isArray(s.body) ? `<div class="case__copy">${s.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(s.body)}</p>`}</div>`).join('')}
@@ -377,6 +380,12 @@
       caseMotion();
       posterFx(p);
       igFx(p);
+    }
+
+    // LINI MOCHI mascots: three bouncing mochi faces (decorative)
+    function mochis() {
+      const face = `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 70C8 32 38 12 60 12s52 20 52 58c0 19-22 25-52 25S8 89 8 70z" fill="#fff" stroke="#C80000" stroke-width="4"/><circle cx="43" cy="58" r="5.5" fill="#3a1414"/><circle cx="77" cy="58" r="5.5" fill="#3a1414"/><path d="M51 69q9 9 18 0" fill="none" stroke="#3a1414" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="31" cy="71" rx="8" ry="4.5" fill="#FF9DA0"/><ellipse cx="89" cy="71" rx="8" ry="4.5" fill="#FF9DA0"/></svg>`;
+      return `<span class="mochis" aria-hidden="true">${[0, 1, 2].map(k => `<i style="--k:${k}">${face}</i>`).join('')}</span>`;
     }
 
     // optional detail blocks: stats / timeline / stores (rendered only when the project has the data)

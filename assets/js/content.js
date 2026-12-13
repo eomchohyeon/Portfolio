@@ -155,6 +155,8 @@ window.SITE = {
       summary: '디저트 브랜딩부터 신메뉴 포스터, 패키지, SNS 콘텐츠까지. 메뉴와 프로모션을 하나의 비주얼로 전달한 프로젝트.',
       cover: '', // TODO: 'assets/img/works/lini-cover.jpg'
       // ── 상세페이지 전용 (메인 목록 카드는 위 title/kicker/summary 사용) ──
+      theme: 'lini',   // 상세페이지를 리니모찌 브랜드 컬러·폰트로 표시
+      caseCover: { src: 'assets/img/works/lini/logo.png', alt: 'LINI MOCHI 로고' },
       lead: '하나의 브랜드, 모든 고객 접점을 설계하다.',
       meta: [
         ['Project', 'LINI MOCHI'],
