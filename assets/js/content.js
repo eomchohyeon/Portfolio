@@ -11,6 +11,7 @@ window.SITE = {
     name: 'EOM CHOHYUN',
     email: 'eomchohyeon@gmail.com',
     status: 'Available 2027',
+    headerStatus: 'Open to work · 2027', // 상단 헤더 상태 표시
     links: [
       { label: 'GitHub', url: 'https://github.com/eomchohyeon' },
       { label: 'Form Labs', url: 'https://eomchohyeon.github.io/form-lab/' }

@@ -66,7 +66,7 @@
   /* ---------- render content ---------- */
   function render() {
     const P = S.profile;
-    $('#status').textContent = P.status;
+    $('#status').textContent = P.headerStatus || P.status;
     $('#avail').textContent = P.status;
 
     const bandItems = S.band.map((w, i) => `<span class="${i % 2 ? 'o' : ''}">${esc(w)}</span><span class="star">✦</span>`).join('');
@@ -368,7 +368,7 @@
   function clock() {
     const out = $('#clock');
     const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    const t = () => (out.textContent = `SEOUL ${f.format(new Date())}`);
+    const t = () => (out.textContent = `DAEGU ${f.format(new Date())}`);
     t(); setInterval(t, 1000);
   }
 
