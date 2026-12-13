@@ -67,7 +67,7 @@ window.SITE = {
       ]],
       ['Toolkit', '도구 및 기술', [
         ['Design Tools', 'Figma / Photoshop / Illustrator / InDesign / Adobe XD'],
-        ['3D & Motion', 'SketchUp / After Effects / Premiere Pro'],
+        ['3D & Motion', 'SketchUp / After Effects / Premiere Pro / CapCut'],
         ['Development', 'HTML / CSS / JavaScript / Web Publishing / VS Code / GitHub'],
         ['AI & Technology', [
           ['AI Assistant', 'ChatGPT / Claude / Gemini'],
@@ -85,7 +85,7 @@ window.SITE = {
           '소프트웨어 개발 및 데이터베이스 학습',
           'Claude 기반 AI 바이브코딩 과정'
         ]],
-        ['Certifications', ['웹디자인개발기능사', '컴퓨터그래픽스운용기능사', 'GTQ 1급', 'GTQi 1급', '컴퓨터활용능력 2급', 'ITQ']],
+        ['Certifications', ['웹디자인개발기능사', '컴퓨터그래픽스운용기능사', 'GTQ 1급', 'GTQi 1급', '컴퓨터활용능력 2급', 'ITQ A등급 (한글, 파워포인트)']],
         ['Exam Passed', '정보처리기사 필기 합격']
       ]],
       ['Process', '작업 프로세스', [

@@ -83,7 +83,7 @@
     // keyword list "A / B / C" -> unbreakable tokens with soft separators
     const kw = v => / \/ /.test(v) ? v.split(' / ').map(t => `<span class="kw">${esc(t)}</span>`).join(' <i class="sep" aria-hidden="true">/</i> ') : esc(v);
     const val = v => Array.isArray(v)
-      ? `<ul${v.length > 3 && v.every(x => typeof x === 'string' && x.length <= 14) ? ' class="cols"' : ''}>${v.map(x => Array.isArray(x) ? `<li class="has-lb"><span class="lb mono">${esc(x[0])}</span><span>${kw(x[1])}</span></li>` : `<li>${kw(x)}</li>`).join('')}</ul>`
+      ? `<ul${v.length > 3 && v.every(x => typeof x === 'string' && x.length <= 22) ? ' class="cols"' : ''}>${v.map(x => Array.isArray(x) ? `<li class="has-lb"><span class="lb mono">${esc(x[0])}</span><span>${kw(x[1])}</span></li>` : `<li>${kw(x)}</li>`).join('')}</ul>`
       : kw(v);
     $('#aboutExp').innerHTML = `<p class="about__label mono" data-reveal><span>Experience</span><span>실무 경험</span></p>
       <ol class="exp">${A.experience.map((t, i) => `<li data-reveal style="--d:${(i % 2) * .08}s"><span class="mono">${pad(i + 1)}</span>${esc(t)}</li>`).join('')}</ol>`;
