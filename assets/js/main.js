@@ -73,11 +73,13 @@
     $('#band').innerHTML = bandItems + bandItems + bandItems + bandItems;
 
     $('#portrait').innerHTML = media(S.about.portrait, 'PORTRAIT 3:4', 'C.H', P.name);
-    $('#statement').innerHTML = S.about.statement.split(/\s+/).map(w => {
-      const em = /^\*.*\*[.,]?$/.test(w);
-      return `<span class="w${em ? ' em' : ''}">${esc(w.replace(/\*/g, ''))}</span>`;
-    }).join(' ');
-    $('#aboutKo').innerHTML = S.about.body.map(t => `<p>${esc(t)}</p>`).join('');
+    const A = S.about;
+    $('#aboutSys').innerHTML = A.sys.map((t, i) => `<span${i === 1 ? ' class="about__live"' : ''}>${i === 1 ? '<i></i>' : ''}<b data-text="${esc(t.toUpperCase())}">${esc(t.toUpperCase())}</b></span>`).join('');
+    $('#aboutTitle').setAttribute('aria-label', A.title.map(t => t.replace(/\*/g, '')).join(' '));
+    $('#aboutTitle').innerHTML = A.title.map(t => `<span class="line" aria-hidden="true"><span>${esc(t.toUpperCase()).replace(/\s*\*(.+?)\*/g, ' <br class="about__br"><em>$1</em>')}</span></span>`).join('');
+    $('#aboutKo').innerHTML = `<h3 class="about__head" data-reveal>${esc(A.heading)}</h3>` +
+      A.body.map((t, i) => `<p data-reveal style="--d:${(i + 1) * .14}s">${esc(t)}</p>`).join('');
+    $('#aboutKeys').innerHTML = A.keys.map((k, i) => `<li data-reveal style="--d:${i * .08}s"><span class="k__no">${pad(i + 1)}</span><span class="k__sl">/</span><span class="k__name">${esc(k)}</span></li>`).join('');
     $('#spec').innerHTML = S.about.spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
     $('#caps').innerHTML = S.capabilities.map((c, i) => `
@@ -230,6 +232,39 @@
     $$('main > section').forEach(s => so.observe(s));
   }
 
+  /* ---------- about: scan reveal, line-by-line title, decode, tilt ---------- */
+  function aboutFx() {
+    const fig = $('#aboutPortrait'), sys = $('#aboutSys');
+    const once = (els, margin, fn) => {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target); e.target.classList.add('in'); fn && fn(e.target);
+      }), { rootMargin: `0px 0px ${margin} 0px` });
+      els.forEach(el => io.observe(el));
+    };
+    once([fig], '-12%');
+    once([sys], '-8%', el => $$('b', el).forEach((b, i) => setTimeout(() => scramble(b), 120 + i * 130)));
+    // title: each line enters at its own scroll depth
+    $$('#aboutTitle .line').forEach((l, i) => once([l], `-${14 + i * 10}%`));
+
+    if (!fine || reduced) return;
+    let raf = 0, tx = 0, ty = 0;
+    const apply = () => {
+      raf = 0;
+      fig.style.setProperty('--rx', `${(-ty * 5).toFixed(2)}deg`);
+      fig.style.setProperty('--ry', `${(tx * 6).toFixed(2)}deg`);
+      fig.style.setProperty('--px', `${(-tx * 14).toFixed(1)}px`);
+      fig.style.setProperty('--py', `${(-ty * 14).toFixed(1)}px`);
+    };
+    fig.addEventListener('pointermove', e => {
+      const r = fig.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+      fig.classList.add('is-tilt');
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    fig.addEventListener('pointerleave', () => { tx = ty = 0; fig.classList.remove('is-tilt'); apply(); });
+  }
+
   /* ---------- scroll motion ---------- */
   function scrollMotion(metal) {
     const progress = $('#progress');
@@ -237,14 +272,11 @@
     const contactLines = $$('.contact__title .line');
     const contact = $('.contact__title');
     const band = $('#band');
-    const statement = $('#statement');
-    const words = $$('.w', statement);
     const para = $$('[data-speed]');
     let vh = innerHeight, lastY = scrollY, vel = 0, bandX = 0;
     addEventListener('resize', () => (vh = innerHeight));
 
     if (reduced) {
-      words.forEach(w => (w.style.opacity = 1));
       const upd = () => {
         const max = root.scrollHeight - vh;
         progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
@@ -275,15 +307,6 @@
       if (bandX <= -half) bandX += half;
       if (bandX > 0) bandX -= half;
       band.style.transform = `translate3d(${bandX}px,0,0)`;
-
-      const sr = statement.getBoundingClientRect();
-      if (sr.top < vh && sr.bottom > 0) {
-        const p = clamp((vh * .82 - sr.top) / (sr.height + vh * .2), 0, 1) * (words.length + 2);
-        words.forEach((w, i) => {
-          const o = (.14 + clamp(p - i, 0, 1) * .86).toFixed(2);
-          if (w._o !== o) { w._o = o; w.style.opacity = o; }
-        });
-      }
 
       const cr = contact.getBoundingClientRect();
       if (cr.top < vh && cr.bottom > 0) {
@@ -392,6 +415,7 @@
   boot(() => {
     root.classList.add('is-ready');
     reveal();
+    aboutFx();
   });
   // capabilities: tap to toggle on touch
   $('#caps').addEventListener('click', e => { const c = e.target.closest('.cap'); if (c && !fine) c.classList.toggle('is-on'); });

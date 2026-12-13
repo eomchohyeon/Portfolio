@@ -37,13 +37,16 @@ window.SITE = {
 
   about: {
     portrait: 'assets/img/portrait.jpg',
-    statement:
-      'I treat design as an *operating system* — a set of rules, tools and instincts that runs across *brands*, *packages*, *interfaces* and *experiments*. Not just making things look right, but making them *work*, *feel* and *last*.',
+    // 시스템 메타데이터 (디코딩 효과로 등장)
+    sys: ['SYS.02 / About me', 'System active', 'EOM CHOHYEON', 'Multidisciplinary designer'],
+    // 메인 타이틀: *단어* = 강조
+    title: ['Design is my *core*.', 'Tech is my *extension*.'],
+    heading: '디자인의 경계를 넘어, 가능성을 구현합니다.',
     body: [
-      '맑고 잔잔한 물결처럼, 부드럽게 스며드는 디자인을 만드는 디자이너 엄초현입니다.',
-      '브랜드의 언어를 정의하고, 패키지·리플렛·배너로 사람과 만나는 접점을 디자인하며, 웹과 앱 인터페이스는 직접 코드로 구현해 실제로 작동하는 형태까지 완성합니다.',
-      '아름다움은 출발점일 뿐입니다. 왜 이 형태여야 하는지, 사람에게 어떻게 닿는지를 끝까지 묻고 실험으로 답을 증명합니다.'
+      '브랜드의 정체성부터 사용자의 경험까지 설계하는 다분야 디자이너 엄초현입니다. 시각적 완성도에 머무르지 않고 기획, 디자인, 코드, AI를 연결해 아이디어를 실제 결과물로 구현합니다.',
+      '새로운 기술을 적극적으로 탐구하고 실험하며, 변화하는 환경 속에서 디자인의 역할과 가능성을 확장합니다.'
     ],
+    keys: ['Brand Identity', 'UI/UX & Web', 'Graphic Design', 'AI & Creative Coding'],
     spec: [
       ['Discipline', 'Brand / Package / Editorial / Web · UI·UX'],
       ['Toolkit', 'Photoshop, Illustrator, InDesign, XD, After Effects, Premiere, Figma, HTML·CSS·JS, Cafe24'],
