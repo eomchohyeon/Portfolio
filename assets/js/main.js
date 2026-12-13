@@ -352,11 +352,11 @@
             .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${Array.isArray(v) ? esc(v[0]) + v.slice(1).map(t => `<small>${esc(t)}</small>`).join('') : esc(v)}</dd></div>`).join('')}
         </dl>
         ${p.caseCover
-          ? `<figure class="case__cover case__cover--brand"><img src="${esc(p.caseCover.src)}" alt="${esc(p.caseCover.alt || p.title)}" decoding="async">${p.theme === 'lini' ? mochis() : ''}</figure>`
+          ? `<figure class="case__cover case__cover--brand"><img src="${esc(p.caseCover.src)}" alt="${esc(p.caseCover.alt || p.title)}" decoding="async">${(p.caseCover.notes || []).map((n, k) => `<span class="bc-note bc-note--${k + 1} mono">${esc(n)}</span>`).join('')}</figure>`
           : `<figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>`}
         ${p.slogan ? `<p class="cs-slogan" aria-label="${esc(p.slogan.join(' '))}">${p.slogan.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</p>` : ''}
-        <section class="case__text${p.slogan ? ' case__text--tight' : ''}">
-          ${p.sections.map((s, k) => `<div class="case__row"><h3 class="mono">${pad(k + 1)} / ${esc(s.label)}</h3>${Array.isArray(s.body) ? `<div class="case__copy">${s.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(s.body)}</p>`}</div>`).join('')}
+        <section class="case__text${p.slogan ? ' case__text--tight' : ''}" data-nav="Overview">
+          ${p.sections.map((s, k) => `<div class="case__row"><h3 class="mono">${pad(k + 1)} / ${esc(s.label)}</h3>${Array.isArray(s.body) ? `<div class="case__copy">${s.body.map(t => `<p>${esc(t)}</p>`).join('')}${!k && p.touchpoints ? `<ul class="case__tags mono" aria-label="담당 영역">${p.touchpoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : `<p>${esc(s.body)}</p>`}</div>`).join('')}
         </section>
         ${caseBlocks(p)}
         ${p.type === 'lab' ? stations(p) : ''}
@@ -380,33 +380,58 @@
       caseMotion();
       posterFx(p);
       igFx(p);
-    }
-
-    // LINI MOCHI mascots: three bouncing mochi faces (decorative)
-    function mochis() {
-      const face = `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 70C8 32 38 12 60 12s52 20 52 58c0 19-22 25-52 25S8 89 8 70z" fill="#fff" stroke="#C80000" stroke-width="4"/><circle cx="43" cy="58" r="5.5" fill="#3a1414"/><circle cx="77" cy="58" r="5.5" fill="#3a1414"/><path d="M51 69q9 9 18 0" fill="none" stroke="#3a1414" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="31" cy="71" rx="8" ry="4.5" fill="#FF9DA0"/><ellipse cx="89" cy="71" rx="8" ry="4.5" fill="#FF9DA0"/></svg>`;
-      return `<span class="mochis" aria-hidden="true">${[0, 1, 2].map(k => `<i style="--k:${k}">${face}</i>`).join('')}</span>`;
+      logoFx();
+      storeFx();
+      liniFx(p);
+      webFx();
+      caseNav();
     }
 
     // optional detail blocks: stats / timeline / stores (rendered only when the project has the data)
     function caseBlocks(p) {
-      let h = '';
-      if (p.stats) h += `
-        <section class="cs-sec" aria-label="Key figures">
+      const B = {};
+      if (p.logoDesign) {
+        const L = p.logoDesign, A = L.anatomy;
+        B.logo = `
+        <section class="cs-sec ld" data-nav="Logo" aria-label="Logo design">
+          <p class="cs-head mono"><span>Logo design</span><span>로고 디자인</span></p>
+          <div class="ld__intro">
+            <h3 class="ld__title">${L.title.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</h3>
+            <div class="ld__copy">${L.intro.map(t => `<p class="cs-reveal">${esc(t)}</p>`).join('')}</div>
+          </div>
+          <div class="ld__anatomy">
+            <figure class="ld__board cs-reveal">
+              <img src="${esc(A.src)}" alt="${esc(A.alt)}" loading="lazy" decoding="async">
+              ${A.points.map((pt, k) => `<button type="button" class="ld__pin" style="left:${pt.x}%;top:${pt.y}%" data-k="${k}" aria-label="${pad(k + 1)} ${esc(pt.ko)}"><span>${k + 1}</span></button>`).join('')}
+              <figcaption class="mono"><span>Fig. 02 — Logo anatomy</span><span>${pad(A.points.length)} elements</span></figcaption>
+            </figure>
+            <ol class="ld__list">${A.points.map((pt, k) => `
+              <li class="cs-reveal" data-k="${k}"><span class="ld__no">${k + 1}</span>
+                <div><strong class="mono">${esc(pt.title)}</strong><b>${esc(pt.ko)}</b><p>${esc(pt.body)}</p></div></li>`).join('')}</ol>
+          </div>
+          <div class="ld__parts">${L.parts.map((pt, k) => `
+            <figure class="ld__part cs-reveal"><div class="ld__panel"><img src="${esc(pt.src)}" alt="${esc(p.title)} ${esc(pt.ko)}" loading="lazy" decoding="async"></div>
+              <figcaption><span class="mono">${pad(k + 1)} / ${esc(pt.title)}</span><b>${esc(pt.ko)}</b><p>${esc(pt.body)}</p></figcaption></figure>`).join('')}</div>
+          <div class="ld__sub"><p class="mono ld__label">Color</p>
+            <ul class="ld__palette">${L.palette.map(c => `<li class="cs-reveal"><button type="button" class="ld__swatch" data-hex="${esc(c.hex)}" aria-label="${esc(c.name)} ${esc(c.hex)} 복사"><i style="background:${esc(c.hex)}"></i><em class="mono">Copy</em></button><span class="mono">${esc(c.name)}</span><b class="mono">${esc(c.hex)}</b><p>${esc(c.ko)}</p></li>`).join('')}</ul></div>
+        </section>`;
+      }
+      if (p.stats) B.stats = `
+        <section class="cs-sec" data-nav="Figures" aria-label="Key figures">
           <p class="cs-head mono"><span>Key figures</span><span>핵심 프로젝트 수치</span></p>
           <ul class="cs-stats">${p.stats.map(st => `
             <li class="cs-reveal"><b class="cs-num" data-to="${st.value}" data-pad="${st.pad || 0}" data-suffix="${esc(st.suffix || '')}">${String(st.value).padStart(st.pad || 0, '0')}${esc(st.suffix || '')}</b>
               <span class="mono">${esc(st.label)}</span><span class="cs-ko">${esc(st.ko)}</span></li>`).join('')}</ul>
         </section>`;
-      if (p.timeline) h += `
-        <section class="cs-sec" aria-label="Timeline">
+      if (p.timeline) B.timeline = `
+        <section class="cs-sec" data-nav="Timeline" aria-label="Timeline">
           <p class="cs-head mono"><span>Timeline</span><span>프로젝트 타임라인</span></p>
           <ol class="cs-time">${p.timeline.map((t, k) => `
             <li class="cs-reveal"><span class="mono cs-time__no">${pad(k + 1)}</span><span class="mono cs-time__when">${t.when ? esc(t.when) : '—'}</span>
               <span class="cs-time__body"><strong class="mono">${esc(t.title)}</strong><span>${esc(t.ko)}</span></span></li>`).join('')}</ol>
         </section>`;
-      if (p.posters) h += `
-        <section class="cs-sec" aria-label="Posters">
+      if (p.posters) B.posters = `
+        <section class="cs-sec" data-nav="Graphic" aria-label="Posters">
           <p class="cs-head mono"><span>Posters</span><span>드래그해서 보기</span></p>
           <div class="pz" data-cursor="DRAG">
             <div class="pz__track" tabindex="0" role="region" aria-label="Poster gallery — drag or use arrow keys">
@@ -419,8 +444,8 @@
       if (p.instagram) {
         const ig = p.instagram, nm = ig.handle || ig.name;
         const ini = ig.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
-        h += `
-        <section class="cs-sec" aria-label="Instagram feed">
+        B.instagram = `
+        <section class="cs-sec" data-nav="SNS" aria-label="Instagram feed">
           <p class="cs-head mono"><span>Instagram feed</span><span>인스타그램 피드</span></p>
           <div class="ig">
             <div class="ig__phone">
@@ -452,11 +477,16 @@
           </div>
         </section>`;
       }
-      if (p.stores) h += `
-        <section class="cs-sec" aria-label="Retail space design">
+      if (p.stores) B.stores = `
+        <section class="cs-sec" data-nav="Space" aria-label="Retail space design">
           <p class="cs-head mono"><span>Retail space design</span><span>${pad(p.stores.length)} Stores</span></p>
-          <div class="cs-stores">${p.stores.map((st, k) => `
-            <article class="cs-store cs-reveal">
+          <div class="st cs-reveal">
+            <div class="st__bar">
+              <div class="st__tabs" role="tablist" aria-label="지점 선택">${p.stores.map((st, k) => `<button type="button" class="st__tab${k ? '' : ' is-on'}" role="tab" aria-selected="${k ? 'false' : 'true'}" data-k="${k}"><span class="mono">${pad(k + 1)}</span>${esc(st.ko)}</button>`).join('')}</div>
+              <div class="st__nav"><span class="st__count mono"><b>01</b> / ${pad(p.stores.length)}</span><button type="button" class="st__arrow" data-dir="-1" aria-label="이전 지점" disabled>&larr;</button><button type="button" class="st__arrow" data-dir="1" aria-label="다음 지점">&rarr;</button></div>
+            </div>
+          <div class="cs-stores st__track" tabindex="0" aria-label="지점 목록 — 좌우로 드래그">${p.stores.map((st, k) => `
+            <article class="cs-store" aria-label="${esc(st.ko)}">
               <header class="cs-store__head">
                 <span class="mono">Store ${pad(k + 1)}</span>
                 <h3>${esc(st.ko)}</h3>
@@ -465,8 +495,40 @@
               ${st.concept ? `<p class="cs-store__concept"><span class="mono">Concept</span><span>${esc(st.concept)}</span></p>` : ''}
               <div class="cs-store__media">${(st.images || []).map(im => `<figure class="g"><div class="g__m">${media(im.src, im.label, pad(k + 1), `${st.ko} — ${im.label}`)}</div><figcaption class="mono">${esc(im.caption || im.label)}</figcaption></figure>`).join('')}</div>
             </article>`).join('')}</div>
+          </div>
         </section>`;
-      return h;
+      if (p.website) {
+        const W = p.website, host = W.url ? W.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+        const screen = (mode, w) => W.url
+          ? `<iframe data-src="${esc(W.url)}" data-w="${w}" title="${esc(W.title || p.title)} — ${mode}" loading="lazy" referrerpolicy="no-referrer"></iframe>`
+          : `<div class="web__ph web__ph--${mode}" aria-label="${esc(W.title || p.title)} 미리보기 자리">
+              <div class="web__sk"><i class="sk-nav"></i><i class="sk-hero"></i><i class="sk-row"></i><i class="sk-row"></i><i class="sk-row"></i></div>
+              <p><span class="mono">Website preview</span>링크를 연결하면 실제 홈페이지가 여기에 표시됩니다</p></div>`;
+        B.website = `
+        <section class="cs-sec web" data-nav="Website" aria-label="Official website">
+          <p class="cs-head mono"><span>Official website</span><span>${esc(W.title || '공식 홈페이지')}</span></p>
+          <div class="web__bar">
+            <div class="web__seg" role="tablist" aria-label="화면 선택">
+              <button type="button" class="web__mode is-on" role="tab" aria-selected="true" data-mode="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>PC</button>
+              <button type="button" class="web__mode" role="tab" aria-selected="false" data-mode="mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>Mobile</button>
+              <i class="web__thumb" aria-hidden="true"></i>
+            </div>
+            ${W.url ? `<a class="web__open mono" href="${esc(W.url)}" target="_blank" rel="noopener">Open site ↗</a>` : `<span class="web__open web__open--off mono">Link coming soon</span>`}
+          </div>
+          <div class="web__stage cs-reveal" data-mode="pc">
+            <figure class="web__pc">
+              <div class="web__chrome"><span class="web__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="web__url mono">${host ? esc(host) : 'URL —'}</span></div>
+              <div class="web__screen" data-base="1440">${screen('pc', 1440)}</div>
+            </figure>
+            <figure class="web__mob">
+              <div class="web__phone"><span class="web__island" aria-hidden="true"></span>
+                <div class="web__screen web__screen--m" data-base="390" data-top="44"><span class="web__status" aria-hidden="true"><b>9:41</b><i></i></span>${screen('mobile', 390)}</div>
+              </div>
+            </figure>
+          </div>
+        </section>`;
+      }
+      return ['stats', 'timeline', 'logo', 'stores', 'posters', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
     // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
@@ -597,6 +659,160 @@
       io.observe(ph);
     }
 
+    // logo anatomy: pins and list highlight each other
+    function logoFx() {
+      const sec = $('.ld', body); if (!sec) return;
+      const on = k => $$('.ld__pin, .ld__list li', sec).forEach(x => x.classList.toggle('is-on', x.dataset.k === String(k)));
+      const off = () => $$('.ld__pin, .ld__list li', sec).forEach(x => x.classList.remove('is-on'));
+      $$('.ld__pin, .ld__list li', sec).forEach(x => {
+        x.addEventListener('pointerenter', () => on(x.dataset.k));
+        x.addEventListener('pointerleave', off);
+        x.addEventListener('focus', () => on(x.dataset.k));
+        x.addEventListener('blur', off);
+      });
+      $$('.ld__pin', sec).forEach(b => b.addEventListener('click', () => {
+        const li = $(`.ld__list li[data-k="${b.dataset.k}"]`, sec); on(b.dataset.k);
+        if (matchMedia('(max-width: 760px)').matches) li.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      }));
+    }
+
+    // stores: horizontal slider — tabs, arrows, keys, mouse drag; touch uses native scroll-snap
+    function storeFx() {
+      const wrap = $('.st', body); if (!wrap) return;
+      const track = $('.st__track', wrap), cards = $$('.cs-store', track), tabs = $$('.st__tab', wrap);
+      const [prev, next] = $$('.st__arrow', wrap), num = $('.st__count b', wrap), n = cards.length;
+      let cur = -1, raf = 0, drag = null, moved = 0;
+      const nearest = () => {
+        if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return n - 1;
+        let b = 0; cards.forEach((c, k) => { if (Math.abs(c.offsetLeft - track.scrollLeft) < Math.abs(cards[b].offsetLeft - track.scrollLeft)) b = k; });
+        return b;
+      };
+      const mark = k => {
+        if (k === cur) return; cur = k; num.textContent = pad(k + 1);
+        tabs.forEach((t, i) => { t.classList.toggle('is-on', i === k); t.setAttribute('aria-selected', i === k); });
+        prev.disabled = k === 0; next.disabled = k === n - 1;
+        const tl = tabs[k].parentNode;
+        tl.scrollTo({ left: tabs[k].offsetLeft - tl.offsetLeft - (tl.clientWidth - tabs[k].offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      };
+      const go = k => { k = Math.max(0, Math.min(n - 1, k)); mark(k); track.scrollTo({ left: cards[k].offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); };
+      mark(0);
+      tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+      prev.addEventListener('click', () => go(cur - 1));
+      next.addEventListener('click', () => go(cur + 1));
+      track.addEventListener('scroll', () => { if (drag) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => mark(nearest())); }, { passive: true });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+      });
+      track.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, sl: track.scrollLeft, from: cur }; moved = 0;
+        track.classList.add('is-drag'); track.setPointerCapture(e.pointerId);
+      });
+      track.addEventListener('pointermove', e => {
+        if (!drag) return; moved = e.clientX - drag.x; track.scrollLeft = drag.sl - moved;
+      });
+      const end = () => {
+        if (!drag) return; const from = drag.from; drag = null; track.classList.remove('is-drag');
+        go(Math.abs(moved) > 60 ? from + (moved < 0 ? 1 : -1) : from);
+      };
+      track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+      track.addEventListener('click', e => { if (Math.abs(moved) > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+      track.addEventListener('dragstart', e => e.preventDefault());
+    }
+
+    // LINI only: cover tilt + light, slogan scroll drift, board tilt, pin reveal, copy swatch
+    let liniScroll = null;
+    scroller.addEventListener('scroll', () => liniScroll && liniScroll(), { passive: true });
+    function liniFx(p) {
+      if (p.theme !== 'lini') return;
+      $$('.ld__swatch', body).forEach(b => b.addEventListener('click', () => {
+        const hex = b.dataset.hex, em = $('em', b);
+        (navigator.clipboard ? navigator.clipboard.writeText(hex) : Promise.reject()).catch(() => {}).finally(() => {
+          em.textContent = 'Copied'; b.classList.add('is-copied');
+          clearTimeout(b._t); b._t = setTimeout(() => { em.textContent = 'Copy'; b.classList.remove('is-copied'); }, 1300);
+        });
+      }));
+      if (reduced) return;
+      // tilt + soft light following the cursor (cover + anatomy board)
+      $$('.case__cover--brand, .ld__board', body).forEach(f => {
+        let r = 0;
+        f.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse') return;
+          cancelAnimationFrame(r); r = requestAnimationFrame(() => {
+            const b = f.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+            f.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); f.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            f.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); f.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
+            f.classList.add('is-tilt');
+          });
+        });
+        f.addEventListener('pointerleave', () => { cancelAnimationFrame(r); f.classList.remove('is-tilt'); f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); });
+      });
+      // slogan lines drift apart on scroll
+      const slog = $$('.cs-slogan span', body);
+      let raf = 0;
+      const tick = () => {
+        raf = 0;
+        slog.forEach((s, k) => {
+          const b = s.getBoundingClientRect(), d = (b.top + b.height / 2 - innerHeight / 2) / innerHeight;
+          s.style.setProperty('--dx', (d * (k ? -1 : 1) * 90).toFixed(1) + 'px');
+        });
+      };
+      liniScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      liniScroll();
+    }
+
+    // official website: PC / mobile mockups, iframe scaled from a real desktop / phone width
+    function webFx() {
+      const sec = $('.web', body); if (!sec) return;
+      const stage = $('.web__stage', sec), btns = $$('.web__mode', sec), thumb = $('.web__thumb', sec);
+      const fit = () => $$('.web__screen', sec).forEach(s => {
+        const f = $('iframe', s); if (!f || !s.clientWidth) return;
+        const base = +s.dataset.base, k = s.clientWidth / base, top = (+s.dataset.top || 0) * k;
+        f.style.top = top + 'px'; f.style.width = base + 'px'; f.style.height = ((s.clientHeight - top) / k) + 'px'; f.style.transform = `scale(${k})`;
+      });
+      const load = mode => { const f = $(`.web__${mode === 'pc' ? 'pc' : 'mob'} iframe`, sec); if (f && !f.src) f.src = f.dataset.src; };
+      const moveThumb = b => { thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = `translateX(${b.offsetLeft - 4}px)`; };
+      const set = mode => {
+        stage.dataset.mode = mode;
+        btns.forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); if (on) moveThumb(b); });
+        load(mode); requestAnimationFrame(fit);
+      };
+      btns.forEach(b => b.addEventListener('click', () => set(b.dataset.mode)));
+      new ResizeObserver(() => { fit(); moveThumb($('.web__mode.is-on', sec)); }).observe(stage);
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); load(stage.dataset.mode); fit(); } }, { root: scroller, rootMargin: '600px 0px' });
+      io.observe(sec);
+      requestAnimationFrame(() => moveThumb(btns[0]));
+    }
+
+    // in-case menu: one link per [data-nav] section, smooth jump + scroll spy
+    const nav = $('#caseNav');
+    let spy = null;
+    scroller.addEventListener('scroll', () => spy && spy(), { passive: true });
+    function caseNav() {
+      const secs = $$('[data-nav]', body);
+      if (secs.length < 3) { nav.innerHTML = ''; spy = null; return; }
+      nav.innerHTML = secs.map((s, k) => `<a href="#" data-k="${k}"><span>${pad(k + 1)}</span>${esc(s.dataset.nav)}</a>`).join('');
+      const links = $$('a', nav), barH = () => $('.case__bar', el).offsetHeight;
+      const topOf = s => scroller.scrollTop + s.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      links.forEach((a, k) => a.addEventListener('click', e => {
+        e.preventDefault();
+        scroller.scrollTo({ top: topOf(secs[k]) - barH() - 18, behavior: reduced ? 'auto' : 'smooth' });
+      }));
+      let cur = -1, raf = 0;
+      spy = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const y = barH() + 80;
+          let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top - scroller.getBoundingClientRect().top <= y) k = i; });
+          if (k === cur) return; cur = k;
+          links.forEach((a, i) => a.classList.toggle('is-on', i === k));
+          if (k >= 0) nav.scrollTo({ left: links[k].offsetLeft - (nav.clientWidth - links[k].offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      };
+      spy();
+    }
+
     // scroll-in reveal + count-up inside the overlay scroller
     function caseMotion() {
       const items = $$('.cs-reveal, .cs-num', body);
@@ -627,7 +843,7 @@
     }
     function close() {
       if (!el.classList.contains('is-open')) return;
-      igKey = null;
+      igKey = null; liniScroll = null; spy = null; nav.innerHTML = '';
       el.classList.remove('is-open');
       el.inert = true; main.inert = false; hdr.inert = false;
       root.classList.remove('is-locked');

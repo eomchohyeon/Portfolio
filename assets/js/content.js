@@ -146,29 +146,60 @@ window.SITE = {
     },
     {
       id: 'lini-mochi',
-      title: 'LINI MOCHI',
+      title: 'LINI',
       kicker: 'Dessert Brand / Poster / Package',
       year: '2026',
-      client: 'LINI MOCHI — Dessert Brand',
+      client: 'LINI — Dessert Brand',
       role: 'Brand & Content Designer (100%)',
       tags: ['Brand Visual', 'Menu Poster', 'Package', 'SNS Content'],
       summary: '디저트 브랜딩부터 신메뉴 포스터, 패키지, SNS 콘텐츠까지. 메뉴와 프로모션을 하나의 비주얼로 전달한 프로젝트.',
-      cover: '', // TODO: 'assets/img/works/lini-cover.jpg'
+      cover: 'assets/img/works/lini-cover.jpg',
       // ── 상세페이지 전용 (메인 목록 카드는 위 title/kicker/summary 사용) ──
-      theme: 'lini',   // 상세페이지를 리니모찌 브랜드 컬러·폰트로 표시
-      caseCover: { src: 'assets/img/works/lini/logo.png', alt: 'LINI MOCHI 로고' },
+      theme: 'lini',   // 상세페이지를 리니 브랜드 컬러·폰트로 표시
+      caseCover: {
+        src: 'assets/img/works/lini/logo-stack.png', alt: 'LINI 시그니처 로고',
+        notes: ['LINI — Signature logo', 'Fig. 01', 'Brand red #F10303', 'Logo design']
+      },
+      // 로고 디자인 설명 섹션 — 문구는 자유롭게 수정하세요
+      logoDesign: {
+        title: ['Fruit on top.', 'Soft at heart.'],
+        intro: ['생과일과 생크림을 올린 대표 메뉴의 모습을 그대로 브랜드의 얼굴로 만들었습니다.'],
+        // 해부도: x/y 는 보드 위 위치(%)
+        anatomy: {
+          src: 'assets/img/works/lini/logo-stack.png', alt: 'LINI 로고 구조',
+          points: [
+            { x: 63, y: 11, title: 'Fresh fruit topping', ko: '과일 토핑', body: '토핑만 봐도 생과일 디저트임을 알 수 있게' },
+            { x: 21, y: 30, title: 'Cream line', ko: '생크림 라인', body: '흰 물결로 생크림을 표현하고 심볼을 하나로 묶음' },
+            { x: 50, y: 41, title: 'Three smiling friends', ko: '웃는 캐릭터 세 개', body: '눈과 미소만 더한 친근한 캐릭터' },
+            { x: 15, y: 66, title: 'Round wordmark', ko: '둥근 워드마크', body: '두툼하고 둥근 획으로 말랑한 질감 표현' },
+            { x: 12, y: 83, title: 'Offset outline', ko: '오프셋 외곽선', body: '스티커 같은 입체감, 멀리서도 또렷하게' }
+          ]
+        },
+        parts: [
+          { src: 'assets/img/works/lini/symbol.png', title: 'Symbol', ko: '심볼', body: '스티커·컵·SNS 프로필 등 작은 공간용' },
+          { src: 'assets/img/works/lini/wordmark.png', title: 'Wordmark', ko: '워드마크', body: '대·소문자를 섞어 리듬감을 준 로고타입' }
+        ],
+        palette: [
+          { name: 'LINI Red', hex: '#F10303', ko: '메인 컬러' },
+          { name: 'Cream White', hex: '#FFFFFF', ko: '로고 · 생크림' },
+          { name: 'Soft Blush', hex: '#FFF0F0', ko: '보조 배경' },
+          { name: 'Ink', hex: '#111111', ko: '본문 텍스트' }
+        ]
+      },
       lead: '하나의 브랜드, 모든 고객 접점을 설계하다.',
       meta: [
-        ['Project', 'LINI MOCHI'],
+        ['Project', 'LINI'],
         ['Type', '360° Integrated Branding & Brand Experience Design'],
         ['Role', 'Brand & Experience Designer'],
-        ['Period', ['2026.05 — Present', '2026.05–06 브랜드 기획 및 3개 지점 오픈 준비', '이후 오프라인 매장 및 백화점 팝업스토어 디자인 지속 진행']]
+        ['Period', ['2026.05 — Present', '2026.05–06 브랜드 기획 및 4개 지점 오픈 준비', '이후 오프라인 매장 및 백화점 팝업스토어 디자인 지속 진행']]
       ],
       slogan: ['One brand.', 'Every touchpoint.'],
+      // Overview 아래 칩 — 첫 문장에 적힌 담당 영역
+      touchpoints: ['Logo', 'Package', 'Space', 'Graphic', 'Website', 'SNS & Marketing'],
       sections: [
         { label: 'Overview', body: [
-          '리니모찌의 브랜드 기획부터 로고, 패키지, 공간, 그래픽, 공식 홈페이지, SNS 및 마케팅 콘텐츠까지 브랜드 전반의 디자인을 직접 담당했습니다.',
-          '5월부터 6월까지 3개 지점의 오픈을 준비했으며, 이후 총 4개 오프라인 매장과 6회 백화점 팝업 프로젝트의 디자인을 담당하며 브랜드 경험을 지속적으로 확장했습니다.',
+          '리니의 브랜드 기획부터 로고, 패키지, 공간, 그래픽, 공식 홈페이지, SNS 및 마케팅 콘텐츠까지 브랜드 전반의 디자인을 직접 담당했습니다.',
+          '5월부터 6월까지 4개 지점의 오픈을 준비했으며, 이후 6회 백화점 팝업 프로젝트의 디자인을 담당하며 브랜드 경험을 지속적으로 확장했습니다.',
           '브랜드의 시각적 정체성을 구축하는 데 그치지 않고 실제 제품, 공간, 디지털 환경에 적용하여 고객이 만나는 모든 접점에서 일관된 브랜드 경험을 설계했습니다.'
         ] }
       ],
@@ -181,7 +212,7 @@ window.SITE = {
       ],
       // 타임라인: when 이 비어 있으면 날짜를 표시하지 않음 (확인된 날짜만 입력)
       timeline: [
-        { when: '2026.05–06', title: 'Brand development & store launch', ko: '브랜드 기획, 아이덴티티 구축, 패키지 디자인 및 3개 지점 오픈 준비' },
+        { when: '2026.05–06', title: 'Brand development & store launch', ko: '브랜드 기획, 아이덴티티 구축, 패키지 디자인 및 4개 지점 오픈 준비' },
         { when: '', title: 'Store expansion', ko: '총 4개 오프라인 매장 공간 디자인' },
         { when: '', title: 'Pop-up projects', ko: '백화점 팝업스토어 공간 및 현장 그래픽 디자인' },
         { when: '', title: 'Digital & marketing', ko: '공식 홈페이지, 인스타그램 피드 및 마케팅 콘텐츠 디자인' }
@@ -193,10 +224,12 @@ window.SITE = {
       ],
       // 인스타그램 피드: handle(계정 아이디)·bio 는 확인된 값만 입력, posts 의 src/caption 을 채우면 표시됨
       instagram: {
-        name: 'LINI MOCHI', handle: '', bio: '',
+        name: 'LINI', handle: '', bio: '',
         posts: Array.from({ length: 12 }, () => ({ src: '', caption: '' }))
       },
       // 매장 공간 디자인: concept(공간 디자인 콘셉트)와 images(외관·내부) 를 채우면 표시됨
+      // 공식 홈페이지 — url 을 넣으면 PC/모바일 목업 안에 실제 사이트가 표시됩니다
+      website: { url: '', title: 'LINI 공식 홈페이지' },
       stores: [
         { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
           images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
