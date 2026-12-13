@@ -1,0 +1,266 @@
+/* ==========================================================================
+   CHOHYUN.OS — CONTENT
+   사이트의 모든 텍스트/이미지는 이 파일에서 수정합니다.
+   - 이미지: assets/img/ 에 파일을 넣고 경로를 문자열로 지정하세요.
+     비워두면('') 자동으로 플레이스홀더가 표시됩니다.
+   - 프로젝트 추가: projects 배열에 같은 형식의 객체를 하나 더 넣으면 됩니다.
+   - 텍스트 안의 *단어* 는 강조(실버) 처리됩니다. (about.statement)
+   ========================================================================== */
+window.SITE = {
+  profile: {
+    name: 'EOM CHOHYUN',
+    email: 'eomchohyeon@gmail.com',
+    status: 'Available 2027',
+    links: [
+      { label: 'GitHub', url: 'https://github.com/eomchohyeon' },
+      { label: 'Form Labs', url: 'https://eomchohyeon.github.io/form-lab/' }
+    ]
+  },
+
+  boot: [
+    'CHOHYUN.OS [Version 26.12.0]',
+    '(c) EOM CHOHYUN. All rights reserved.',
+    '',
+    '> mounting /identity ................ OK',
+    '> loading module  DESIGN ............ OK',
+    '> loading module  BUILD ............. OK',
+    '> loading module  CREATE ............ OK',
+    '> loading module  EXPERIMENT ........ OK',
+    '> calibrating taste ................. 100%',
+    '> rejecting templates ............... DONE',
+    '',
+    '> SYSTEM READY_'
+  ],
+
+  band: ['DESIGN', 'BUILD', 'CREATE', 'EXPERIMENT'],
+
+  about: {
+    portrait: 'assets/img/portrait.jpg',
+    statement:
+      'I treat design as an *operating system* — a set of rules, tools and instincts that runs across *brands*, *packages*, *interfaces* and *experiments*. Not just making things look right, but making them *work*, *feel* and *last*.',
+    body: [
+      '맑고 잔잔한 물결처럼, 부드럽게 스며드는 디자인을 만드는 디자이너 엄초현입니다.',
+      '브랜드의 언어를 정의하고, 패키지·리플렛·배너로 사람과 만나는 접점을 디자인하며, 웹과 앱 인터페이스는 직접 코드로 구현해 실제로 작동하는 형태까지 완성합니다.',
+      '아름다움은 출발점일 뿐입니다. 왜 이 형태여야 하는지, 사람에게 어떻게 닿는지를 끝까지 묻고 실험으로 답을 증명합니다.'
+    ],
+    spec: [
+      ['Discipline', 'Brand / Package / Editorial / Web · UI·UX'],
+      ['Toolkit', 'Photoshop, Illustrator, InDesign, XD, After Effects, Premiere, Figma, HTML·CSS·JS, Cafe24'],
+      ['Education', '대구대학교 (2021–2025) · 일러스트·웹디자인·웹퍼블리셔 과정 수료'],
+      ['Certified', '웹디자인개발기능사 · 컴퓨터그래픽스운용기능사 · GTQ 1급 · GTQi 1급'],
+      ['Mode', 'Design → Build → Create → Experiment']
+    ]
+  },
+
+  capabilities: [
+    {
+      verb: 'DESIGN',
+      text: '브랜드의 핵심을 시각 언어로 번역합니다. 로고, 타이포그래피, 컬러, 그래픽 시스템까지 일관된 아이덴티티를 설계합니다.',
+      tags: ['Brand Identity', 'Visual System', 'Typography', 'Editorial']
+    },
+    {
+      verb: 'BUILD',
+      text: '디자인을 직접 코드로 구현합니다. 인터랙션과 모션이 살아있는 웹 경험을 디자인 의도 그대로 만듭니다.',
+      tags: ['HTML / CSS / JS', 'Responsive Web', 'Cafe24', 'Figma Prototype']
+    },
+    {
+      verb: 'CREATE',
+      text: '패키지, 리플렛, 이벤트 배너, 상세페이지, SNS 콘텐츠까지 브랜드가 사람과 만나는 모든 접점을 만듭니다.',
+      tags: ['Package', 'Editorial', 'Banner', 'Detail Page']
+    },
+    {
+      verb: 'EXPERIMENT',
+      text: '정답이 없는 영역에 질문을 던집니다. 형태와 반응, 인터랙션을 실험하는 랩 프로젝트를 지속합니다.',
+      tags: ['Creative Coding', 'Generative', 'Lab Series', 'R&D']
+    }
+  ],
+
+  /* 프로젝트 — cover: 16:10 권장
+     gallery: { src, label, caption } — 4:3 / 3:4 / 16:9 순서로 배치됩니다.
+              long: true 를 넣으면 상세페이지처럼 세로로 긴 이미지를 원본 비율 그대로 보여줍니다.
+     links: [{ label, url }] — 케이스 하단 버튼 (여러 개 가능) */
+  projects: [
+    {
+      id: 'ownfit',
+      title: 'OWNFIT',
+      kicker: 'Brand / E-commerce / Detail Page',
+      year: '2026',
+      client: 'OWNFIT — Premium Training Mat',
+      role: 'Brand & Web Designer (100%)',
+      tags: ['Logo', 'Brand Image', 'Product Image', 'Online Store', 'Detail Page'],
+      summary: '로고부터 자사몰, 스마트스토어 상세페이지까지. 하나의 브랜드가 온라인에서 보이는 모든 화면을 디자인한 프로젝트.',
+      cover: '', // TODO: 'assets/img/works/ownfit-cover.jpg'
+      sections: [
+        { label: 'Overview', body: '프리미엄 트레이닝 매트 브랜드 OWNFIT의 로고와 브랜드 이미지, 상품 이미지, 자사몰, 네이버 스마트스토어 상세페이지를 모두 직접 디자인했습니다.' },
+        { label: 'Message', body: 'MOVE BETTER. EVERY DAY. — 안정적인 그립, 충분한 쿠션감, 공간을 해치지 않는 디자인을 하나의 매트에 담았습니다.' },
+        { label: 'Outcome', body: '고객이 브랜드를 처음 만나는 순간부터 상품을 구매하는 화면까지 같은 톤으로 이어지도록, 자사몰 ownfit.kr과 스마트스토어를 하나의 시스템으로 정리했습니다.' }
+      ],
+      gallery: [
+        { src: '', label: 'LOGO 4:3', caption: 'Logo — main & variation' },
+        { src: '', label: 'PRODUCT 3:4', caption: 'Product image' },
+        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store — PC / Mobile' }
+      ],
+      links: [{ label: 'ownfit.kr ↗', url: 'https://www.ownfit.kr' }]
+    },
+    {
+      id: 'lini-mochi',
+      title: 'LINI MOCHI',
+      kicker: 'Dessert Brand / Poster / Package',
+      year: '2026',
+      client: 'LINI MOCHI — Dessert Brand',
+      role: 'Brand & Content Designer (100%)',
+      tags: ['Brand Visual', 'Menu Poster', 'Package', 'SNS Content'],
+      summary: '디저트 브랜딩부터 신메뉴 포스터, 패키지, SNS 콘텐츠까지. 메뉴와 프로모션을 하나의 비주얼로 전달한 프로젝트.',
+      cover: '', // TODO: 'assets/img/works/lini-cover.jpg'
+      sections: [
+        { label: 'Overview', body: '디저트 브랜드 리니모찌의 브랜드 비주얼과 신메뉴 포스터, 패키지, SNS 콘텐츠를 디자인했습니다.' },
+        { label: 'Approach', body: '컬러와 그래픽 요소를 정리해 포스터, 패키지, SNS 어디에서나 같은 톤이 유지되도록 했습니다. 메뉴는 한눈에 읽히도록, 콘텐츠는 매체에 맞게.' },
+        { label: 'Outcome', body: '키 비주얼 · 신메뉴/프로모션 포스터 · 박스·스티커·쇼핑백 패키지 · 피드/프로모션 SNS 콘텐츠.' }
+      ],
+      gallery: [
+        { src: '', label: 'KEY VISUAL 4:3', caption: 'Key visual' },
+        { src: '', label: 'POSTER 3:4', caption: 'Menu poster' },
+        { src: '', label: 'PACKAGE 16:9', caption: 'Package & SNS' }
+      ]
+    },
+    {
+      id: 'uiux',
+      title: 'UI/UX',
+      kicker: 'TWOSOME PLACE App Renewal',
+      year: '2025',
+      client: 'TWOSOME PLACE (Redesign study)',
+      role: 'UI/UX Designer',
+      tags: ['UX Research', 'App UI', 'Figma Prototype'],
+      summary: '투썸플레이스 앱의 UX/UI 리뉴얼. 현황 분석부터 화면 설계, Figma 프로토타입까지 직접 진행했습니다.',
+      cover: 'assets/img/works/twosome-cover.jpg',
+      sections: [
+        { label: 'Challenge', body: '메뉴 주문부터 이벤트 확인까지, 자주 쓰는 흐름이 여러 단계에 흩어져 있던 앱 경험을 단순하게 정리하는 것.' },
+        { label: 'Approach', body: '분석 → 정보 구조 → 와이어프레임 → 하이파이 UI 순으로 설계하고, 브랜드의 레드 톤을 유지한 채 화면 전체를 리뉴얼했습니다.' },
+        { label: 'Tools', body: 'UI/UX Design · Photoshop · Illustrator · Figma — 실제로 눌러볼 수 있는 Figma 프로토타입으로 완성했습니다.' }
+      ],
+      gallery: [
+        { src: 'assets/img/works/twosome-detail.jpg', long: true, caption: 'TWOSOME PLACE UX/UI Renewal — full case' }
+      ],
+      links: [{ label: 'Figma Prototype ↗', url: 'https://www.figma.com/proto/3nzm43Vh4CcFhbALlhXDNA/%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4?page-id=0%3A1&node-id=194-2422&viewport=5967%2C846%2C0.11&t=JY9fvZX1aUpyRYQ3-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=194%3A2422' }]
+    },
+    {
+      id: 'web',
+      title: 'WEB',
+      kicker: 'Responsive Web / Publishing / Cafe24',
+      year: '2025',
+      client: 'Hanwha Solutions · Hansot · Soft Furniture',
+      role: 'Web Designer & Publisher',
+      tags: ['Responsive Web', 'HTML·CSS', 'JavaScript·jQuery', 'Cafe24'],
+      summary: '기획서부터 디자인, 퍼블리싱까지. 기업 홈페이지, 프랜차이즈 리뉴얼, 쇼핑몰 세 개의 웹사이트를 직접 만들고 배포했습니다.',
+      cover: 'assets/img/works/hansot-cover.jpg',
+      sections: [
+        { label: 'Hanwha Solutions', body: '한화솔루션 인사이트 부문 홈페이지를 반응형 웹사이트로 기획·디자인하고 HTML, CSS, JavaScript, jQuery로 퍼블리싱했습니다.' },
+        { label: 'Hansot', body: '한솥 홈페이지 리뉴얼 디자인. 메뉴 중심의 정보 구조로 재설계하고 PC와 모바일 화면을 모두 구현했습니다.' },
+        { label: 'Soft Furniture', body: '가구 브랜드 Soft Furniture의 카페24 쇼핑몰. 스킨 커스터마이징으로 브랜드 톤에 맞춘 쇼핑 경험을 만들었습니다.' }
+      ],
+      gallery: [
+        { src: 'assets/img/works/hanwha-detail.jpg', long: true, caption: '한화솔루션 인사이트 부문 — Responsive Web' },
+        { src: 'assets/img/works/hansot-detail.jpg', long: true, caption: '한솥 — Homepage Renewal' },
+        { src: 'assets/img/works/cafe24-detail.jpg', long: true, caption: 'Soft Furniture — Cafe24 Shopping Mall' }
+      ],
+      links: [
+        { label: 'Hanwha — Site ↗', url: 'https://eomchohyeon.github.io/hanwha.github.io/' },
+        { label: 'Hanwha — Plan ↗', url: 'https://eomchohyeon.github.io/hanwhapdf/' },
+        { label: 'Hansot — Site ↗', url: 'https://eomchohyeon.github.io/hansot/' },
+        { label: 'Hansot — Mobile ↗', url: 'https://eomchohyeon.github.io/hansotmobile.github.io/' },
+        { label: 'Hansot — Plan ↗', url: 'https://eomchohyeon.github.io/hansotpdf/' },
+        { label: 'Soft Furniture ↗', url: 'https://eom4175.cafe24.com/skin-skin1' }
+      ]
+    },
+    {
+      id: 'package',
+      title: 'PACKAGE',
+      kicker: 'Beverage / Beer / Coffee Package',
+      year: '2025',
+      client: 'Demisoda · 남행열차 · TWOSOME PLACE (Concept)',
+      role: 'Package Designer',
+      tags: ['Package', 'Illustration', 'Photoshop', 'Illustrator'],
+      summary: '음료, 맥주, 스틱커피. 진열대 위에서 먼저 눈에 들어오는 패키지를 캐릭터와 컬러 시스템으로 풀었습니다.',
+      cover: 'assets/img/works/demisoda-cover.jpg',
+      sections: [
+        { label: 'Demisoda', body: '데미소다 음료 패키지 디자인 2종. 과일 맛마다 컬러를 나누고 캐릭터로 브랜드의 상큼한 인상을 강조했습니다.' },
+        { label: '남행열차', body: '남행열차 맥주 4종 패키지 디자인. 직접 그린 일러스트와 한글 타이포그래피로 지역의 이야기를 담았습니다.' },
+        { label: 'a-List', body: 'TWOSOME PLACE a-List 스틱커피 패키지 리디자인. 프리미엄 원두의 무드를 담은 브라운 톤 박스 시스템.' }
+      ],
+      gallery: [
+        { src: 'assets/img/works/demisoda-detail.jpg', long: true, caption: '데미소다 음료 패키지 디자인 2종' },
+        { src: 'assets/img/works/namhaeng-detail.jpg', long: true, caption: '남행열차 맥주 4종 패키지 디자인' },
+        { src: 'assets/img/works/alist-detail.jpg', long: true, caption: 'TWOSOME PLACE a-List Stick Coffee — Redesign' }
+      ]
+    },
+    {
+      id: 'graphic',
+      title: 'GRAPHIC',
+      kicker: 'BI / Logo / Editorial / Banner',
+      year: '2025',
+      client: '복이덕 · 뭐LAB · Self-initiated',
+      role: 'Graphic Designer',
+      tags: ['BI', 'Logo', 'Leaflet', 'Event Banner', 'Detail Page'],
+      summary: 'BI와 로고, 리플렛, 이벤트 배너까지. 정보를 정확하게 전달하면서도 기억에 남는 그래픽을 만듭니다.',
+      cover: 'assets/img/works/bokiduk-cover.jpg',
+      sections: [
+        { label: '복이덕 BI', body: '떡볶이 브랜드 복이덕의 BI와 상세페이지. 로고부터 메뉴, 판매 페이지까지 하나의 톤으로 연결했습니다.' },
+        { label: 'Logo', body: '뭐LAB 로고 디자인. 한글 자소를 왕관 형태의 심볼로 재구성했습니다.' },
+        { label: 'Editorial', body: '응급처치 가이드 리플렛(InDesign) — 위급한 순간에도 바로 읽히도록 일러스트와 단계별 정보로 구성. Black Friday 이벤트 배너 4종과 설 이벤트 배너.' }
+      ],
+      gallery: [
+        { src: 'assets/img/works/bokiduk-detail.jpg', long: true, caption: '복이덕 BI 디자인' },
+        { src: 'assets/img/works/logo-detail.jpg', long: true, caption: 'Logo Design' },
+        { src: 'assets/img/works/leaflet-detail.jpg', long: true, caption: '응급처치 가이드 리플렛' },
+        { src: 'assets/img/works/banner-detail.jpg', long: true, caption: 'Black Friday 이벤트 배너 4종 / 설 이벤트 배너' }
+      ],
+      links: [{ label: '복이덕 상세페이지 ↗', url: 'https://eomchohyeon.github.io/detailpage/' }]
+    },
+    /* FORM LABS — 나만의 실험실. type: 'lab' 이면 표지/상세가 실험실 레이아웃으로 표시됩니다.
+       labs[].url 이 비어 있으면 'IN PREPARATION' 상태로 표시됩니다. */
+    {
+      id: 'form-labs',
+      type: 'lab',
+      page: 'form-labs.html', // 클릭 시 상세페이지로 이동
+      title: 'FORM LABS',
+      kicker: 'Personal Laboratory / 03 Labs',
+      year: '2026',
+      client: 'Self-initiated',
+      role: 'Concept, Design & Code',
+      tags: ['Creative Coding', 'Interaction', 'Web'],
+      summary: '정해진 형태는 없다. 모든 디자인은 실험에서 시작된다. 브랜드·사인·MBTI를 연구하는 나만의 디자인 실험실.',
+      tagline: 'DESIGN IS AN EXPERIMENT.',
+      cover: '',
+      sections: [
+        { label: 'Hypothesis', body: '디자인 과정을 설명하는 대신, 사용자가 직접 반응시키고 조합해 보는 실험으로 만들 수 있을까?' },
+        { label: 'Method', body: '비커, 반응 게이지, 시료 번호 같은 실험실의 언어를 UI로 번역하고, 모든 인터랙션을 순수 HTML/CSS/JS로 직접 구현했습니다.' },
+        { label: 'Result', body: 'FORM LABS 허브를 입구로, 세 개의 독립된 실험실 — BRAND · SIGN · MBTI — 이 운영 중입니다.' }
+      ],
+      labs: [
+        {
+          code: 'LAB / 001',
+          name: 'BRAND LAB',
+          subject: 'Brand Identity Research',
+          text: '브랜드의 성격을 시료로 넣고 반응시켜, 이름·컬러·형태가 결합된 아이덴티티를 추출하는 실험실.',
+          url: 'https://eomchohyeon.github.io/form-lab/brand-lab.html'
+        },
+        {
+          code: 'LAB / 002',
+          name: 'SIGN LAB',
+          subject: 'Signature & Vector Research',
+          text: '이름을 입력하면 나만의 서명과 벡터 사인을 연구·생성하는 실험실.',
+          url: 'https://eomchohyeon.github.io/form-lab/sign-lab.html'
+        },
+        {
+          code: 'LAB / 003',
+          name: 'MBTI LAB',
+          subject: 'Human Reaction Research',
+          text: '두 사람의 MBTI 선호 지표를 혼합해 관계의 화학 반응을 시각화하는 창작 실험실.',
+          url: 'https://eomchohyeon.github.io/form-lab/chemistry-lab.html'
+        }
+      ],
+      link: 'https://eomchohyeon.github.io/form-lab/',
+      linkLabel: 'Enter FORM LABS ↗'
+    }
+  ]
+};

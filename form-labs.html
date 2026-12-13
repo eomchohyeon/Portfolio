@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>FORM LABS — Project Detail · CHOHYUN.OS</title>
+  <meta name="description" content="FORM LABS — 브랜드·사인·MBTI를 연구하는 엄초현의 디자인 실험실. 프로젝트 상세.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/detail.css">
+</head>
+<!--
+  FORM LABS 상세페이지
+  - 이미지: assets/img/form-labs/ 의 파일을 같은 이름으로 교체하면 됩니다.
+  - 실험실 주소: 아래 href="https://eomchohyeon.github.io/form-lab/brand-lab.html" 등을 수정하세요.
+-->
+<body class="dp">
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+  <div class="dp-tube" aria-hidden="true"><div class="dp-tube__glass"><i id="tubeLiq"></i></div><span class="mono" id="tubePct">000%</span><span class="mono dp-tube__lbl">Reaction</span></div>
+
+  <!-- top bar + tabs -->
+  <header class="dp-top">
+    <div class="dp-top__row">
+      <a class="dp-back mono" href="index.html#work">← CHOHYUN.OS</a>
+      <span class="dp-top__title">FORM LABS<span>.</span></span>
+      <span class="mono dp-top__no">PROJECT 04 / 04</span>
+    </div>
+    <nav class="dp-tabs mono" aria-label="Detail sections">
+      <a href="#overview">Overview</a>
+      <a href="#brand">Brand Lab</a>
+      <a href="#sign">Sign Lab</a>
+      <a href="#mbti">MBTI Lab</a>
+      <a href="#system">Design</a>
+      <a href="#spec">Spec · FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="dp-hero" id="overview" style="--ac:#C1FF55">
+      <div class="wrap">
+        <p class="mono dp-label" data-reveal>Personal Laboratory — Est. 2026</p>
+        <h1 class="dp-hero__title" data-reveal>FORM<br>LABS<em>.</em></h1>
+        <p class="dp-hero__tag mono" data-reveal>Design is an experiment.</p>
+
+        <div class="dp-vessels" data-reveal>
+          <div class="dv" style="--ac:#C1FF55"><span data-vessel="0"></span><b class="mono">LAB / 001<br>BRAND</b></div>
+          <div class="dv" style="--ac:#8198FF"><span data-vessel="1"></span><b class="mono">LAB / 002<br>SIGN</b></div>
+          <div class="dv" style="--ac:#C49AFF"><span data-vessel="2"></span><b class="mono">LAB / 003<br>MBTI</b></div>
+        </div>
+
+        <p class="dp-hero__lead" data-reveal>정해진 형태는 없다. 모든 디자인은 실험에서 시작된다.<br>
+          FORM LABS는 브랜드, 사인, 그리고 관계를 연구하는 <strong>나만의 디자인 실험실</strong>입니다.</p>
+
+        <dl class="dp-meta" data-reveal>
+          <div><dt class="mono">Type</dt><dd>Interactive Web</dd></div>
+          <div><dt class="mono">Role</dt><dd>Concept · Design · Code</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Labs</dt><dd>03 Laboratories</dd></div>
+        </dl>
+        <p class="dp-scroll mono">Scroll to read the full report ↓</p>
+      </div>
+    </section>
+
+    <!-- ============ CHECK POINT / ABSTRACT ============ -->
+    <section class="dp-sec dp-check">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">00 — Project abstract</span><h2>한눈에 보는<br>FORM LABS.</h2></header>
+        <div class="dp-abstract" data-reveal>
+          <p class="dp-abstract__lead">FORM LABS는 <strong>‘디자인 과정의 체험화’</strong>를 목표로 한 인터랙티브 웹 프로젝트입니다. 완성된 결과물을 보여주는 대신, 사용자가 직접 변수를 입력하고 반응을 관찰하며 자신만의 결과를 도출하도록 설계했습니다.</p>
+          <dl class="dp-abstract__grid">
+            <div><dt class="mono">Problem</dt><dd>브랜딩·서명·관계처럼 정답이 없는 영역은 정적인 결과물만으로 그 과정과 가치를 전달하기 어렵다.</dd></div>
+            <div><dt class="mono">Approach</dt><dd>‘실험실’ 메타포로 <em>입력 → 반응 → 결과</em>의 인터랙션 문법을 통일하고, 세 개의 독립 실험실로 모듈화.</dd></div>
+            <div><dt class="mono">Role</dt><dd>리서치, 기획, UX 설계, 비주얼 디자인, 프론트엔드 개발까지 전 과정 1인 수행.</dd></div>
+            <div><dt class="mono">Outcome</dt><dd>허브 1 + 실험실 3. 데스크톱·모바일 대응, 가입 없이 즉시 사용하는 오픈 랩으로 배포.</dd></div>
+          </dl>
+        </div>
+
+        <ul class="dp-kpi">
+          <li data-reveal><span class="mono">01 / Architecture</span>
+            <b><i data-count="1">0</i><small>+</small><i data-count="3">0</i></b><strong>Hub + Laboratories</strong>
+            <p>허브 1개와 독립 실험실 3개로 구성된 모듈형 구조. 각 실험실은 단독 페이지로 동작하고 확장됩니다.</p>
+            <span class="dp-kpi__bar" style="--v:1"><i></i></span></li>
+          <li data-reveal><span class="mono">02 / Modules</span>
+            <b><i data-count="6" data-pad="2">0</i></b><strong>Brand sub-labs</strong>
+            <p>Identity · Logo · Color · Type · Mockup · Mutation — 브랜드를 이루는 요소별 세부 실험 모듈.</p>
+            <span class="dp-kpi__bar" style="--v:.86"><i></i></span></li>
+          <li data-reveal><span class="mono">03 / Dataset</span>
+            <b><i data-count="136">0</i></b><strong>MBTI pair combinations</strong>
+            <p>16개 유형의 비순서 조합 136개(순서 포함 256개)를 4개 선호 지표와 유형 특성으로 해석.</p>
+            <span class="dp-kpi__bar" style="--v:.53"><i></i></span></li>
+          <li data-reveal><span class="mono">04 / Pipeline</span>
+            <b><i data-count="4" data-pad="2">0</i></b><strong>Signature stages</strong>
+            <p>입력 → 스타일 → 편집 → 완성. 제어점 기반 벡터 편집과 획 순서 재생을 지원.</p>
+            <span class="dp-kpi__bar" style="--v:.66"><i></i></span></li>
+          <li data-reveal><span class="mono">05 / Output</span>
+            <b><i data-count="3" data-pad="2">0</i></b><strong>Export formats</strong>
+            <p>SVG 벡터, PNG 이미지, 4:5 소셜 카드. 실험 결과를 바로 실무와 SNS에 활용.</p>
+            <span class="dp-kpi__bar" style="--v:.5"><i></i></span></li>
+          <li data-reveal><span class="mono">06 / Privacy</span>
+            <b><i data-count="0">0</i></b><strong>Bytes sent to server</strong>
+            <p>회원가입·개인정보 수집 없음. 모든 실험 결과는 사용자의 브라우저 로컬에만 저장.</p>
+            <span class="dp-kpi__bar" style="--v:.04"><i></i></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="dp-sec dp-story">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">01 — Hypothesis</span><h2>왜<br>실험실인가?</h2></header>
+        <blockquote class="dp-quote" data-reveal>“디자인을 <em>설명</em>하는 대신,<br>직접 <em>반응</em>시켜 보게 하자.”</blockquote>
+        <div class="dp-cols" data-reveal>
+          <p>브랜딩, 서명, 관계 — 모두 정답이 없는 영역입니다. 결과물만 보여주는 포트폴리오로는 그 과정의 즐거움을 전할 수 없다고 생각했습니다.</p>
+          <p>그래서 디자인 과정을 <strong>실험</strong>으로 바꿨습니다. 사용자는 시료를 넣고, 반응을 관찰하고, 자신만의 결과를 얻습니다. 비커, 시료 번호, 반응 게이지 같은 실험실의 언어가 모든 화면을 하나로 묶습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENTRANCE (HUB) ============ -->
+    <section class="dp-sec dp-hub">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">02 — Entrance</span><h2>입구,<br>FORM LABS 허브.</h2>
+          <p>세 개의 비커 중 하나를 선택하면 반응이 시작되고, 게이지가 100%에 도달하는 순간 실험실로 입장합니다.</p></header>
+        <div class="dp-duo" data-reveal>
+          <figure class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>form-lab / index.html</span></div><img src="assets/img/form-labs/hub.jpg" alt="FORM LABS 허브 화면" loading="lazy"></figure>
+          <figure class="phone"><img src="assets/img/form-labs/hub-mobile.jpg" alt="FORM LABS 허브 모바일 화면" loading="lazy"></figure>
+        </div>
+        <ol class="dp-flow" data-reveal>
+          <li><b class="mono">01</b><strong>Select</strong><span>실험할 비커를 선택</span></li>
+          <li><b class="mono">02</b><strong>React</strong><span>반응 게이지 000 → 100%</span></li>
+          <li><b class="mono">03</b><strong>Enter</strong><span>실험실로 자동 입장</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ LAB 001 BRAND ============ -->
+    <section class="dp-sec dp-lab" id="brand" style="--ac:#C1FF55">
+      <div class="wrap">
+        <header class="dp-labhead" data-reveal>
+          <span class="mono">Point 01 — LAB / 001</span>
+          <h2>BRAND<br>LAB<em>.</em></h2>
+          <p class="dp-labhead__sub mono">Brand Identity Research</p>
+          <p class="dp-labhead__lead">브랜드 이름 하나를 투입하면 로고·컬러·서체가 연쇄 반응합니다.<br><strong>브랜드의 DNA를 추출하는 실험.</strong></p>
+        </header>
+        <figure class="frame" data-reveal><div class="frame__bar"><i></i><i></i><i></i><span>form-lab / brand-lab.html</span></div><img src="assets/img/form-labs/brand-hero.jpg" alt="BRAND LAB 메인 화면" loading="lazy"></figure>
+
+        <div class="dp-feature" data-reveal>
+          <div class="dp-feature__txt">
+            <span class="mono dp-pill">Feature 01</span>
+            <h3>브랜드 DNA를<br>직접 조합해 보세요.</h3>
+            <p>이름을 입력하고 세 가지 성향 — 모던함·직선·역동성 — 을 조절하면 심볼, 컬러, 타이포그래피가 즉시 다시 만들어집니다.</p>
+          </div>
+          <figure class="frame frame--sm"><img src="assets/img/form-labs/brand-dna.jpg" alt="브랜드 DNA 조합 화면" loading="lazy"></figure>
+        </div>
+
+        <div class="dp-try" data-reveal>
+          <div class="dp-try__head"><span class="mono dp-pill">Try it — Mini experiment</span><h3>이름을 넣으면,<br>DNA가 반응합니다.</h3>
+            <p>아래에 브랜드 이름을 입력해 보세요. 글자마다 다른 심볼·서체·성향이 합성됩니다.</p></div>
+          <div class="dp-dna">
+            <div class="dp-dna__in"><label class="mono" for="dnaIn">Specimen / Brand name</label>
+              <input id="dnaIn" value="NOVA" maxlength="14" autocomplete="off" spellcheck="false">
+              <ul class="dp-dna__bars mono" id="dnaBars"></ul></div>
+            <div class="dp-dna__out" id="dnaOut"><span class="mono" id="dnaCode">DNA-0000</span><svg id="dnaSym" viewBox="-60 -60 120 120" aria-hidden="true"></svg><strong id="dnaWord">NOVA</strong><span class="mono" id="dnaMeta"></span></div>
+          </div>
+        </div>
+
+        <div class="dp-sub" data-reveal>
+          <span class="mono dp-pill">Feature 02</span>
+          <h3>여섯 개의 실험실.</h3>
+          <p>정체성 정의부터 목업까지, 브랜드를 이루는 요소마다 전용 실험실이 있습니다.</p>
+        </div>
+        <ul class="dp-grid6" data-reveal>
+          <li><b class="mono">L-01</b><strong>Identity</strong><span>이름과 성향을 수치로 정의해 모든 실험의 기준값을 만듭니다.</span></li>
+          <li><b class="mono">L-02</b><strong>Logo</strong><span>심볼의 구조와 형태를 조절하고 워드마크와의 조합을 정합니다.</span></li>
+          <li><b class="mono">L-03</b><strong>Color</strong><span>주조색과 보조색을 고치고 명도 대비를 확인하며 팔레트를 완성합니다.</span></li>
+          <li><b class="mono">L-04</b><strong>Type</strong><span>서체, 굵기, 자간을 바꿔 가며 브랜드의 목소리를 찾습니다.</span></li>
+          <li><b class="mono">L-05</b><strong>Mockup</strong><span>명함, 패키지, 앱, 포스터 위에 아이덴티티를 올려 봅니다.</span></li>
+          <li><b class="mono">L-06</b><strong>Mutation</strong><span>하나의 시안을 여러 갈래로 변이시키고 나란히 비교합니다.</span></li>
+        </ul>
+        <figure class="frame" data-reveal><img src="assets/img/form-labs/brand-labs.jpg" alt="BRAND LAB 실험실 목록" loading="lazy"></figure>
+
+        <div class="dp-sub" data-reveal>
+          <span class="mono dp-pill">How it works</span>
+          <h3>정의에서 저장까지,<br>다섯 단계.</h3>
+        </div>
+        <ol class="dp-steps" data-reveal>
+          <li><b>01</b><strong>브랜드 정의</strong><span>이름과 성향 입력</span></li>
+          <li><b>02</b><strong>디자인 실험</strong><span>로고·컬러·서체</span></li>
+          <li><b>03</b><strong>시안 변형</strong><span>여러 방향으로 변이</span></li>
+          <li><b>04</b><strong>목업 적용</strong><span>실제 쓰임 확인</span></li>
+          <li><b>05</b><strong>결과 저장</strong><span>아카이브 보관</span></li>
+        </ol>
+        <a class="dp-cta" href="https://eomchohyeon.github.io/form-lab/brand-lab.html" data-magnetic><span class="mono">Reaction ready</span><strong>BRAND LAB 입장하기 ↗</strong></a>
+      </div>
+    </section>
+
+    <!-- ============ LAB 002 SIGN ============ -->
+    <section class="dp-sec dp-lab" id="sign" style="--ac:#8198FF">
+      <div class="wrap">
+        <header class="dp-labhead" data-reveal>
+          <span class="mono">Point 02 — LAB / 002</span>
+          <h2>SIGN<br>LAB<em>.</em></h2>
+          <p class="dp-labhead__sub mono">Signature &amp; Vector Research</p>
+          <p class="dp-labhead__lead">이름을 획 단위로 분해한 뒤 다시 결합합니다.<br><strong>하나의 이름, 무한한 가능성 — 세상에 하나뿐인 서명.</strong></p>
+        </header>
+        <figure class="frame" data-reveal><div class="frame__bar"><i></i><i></i><i></i><span>form-lab / sign-lab.html</span></div><img src="assets/img/form-labs/sign-hero.jpg" alt="SIGN LAB 메인 화면" loading="lazy"></figure>
+
+        <div class="dp-sub" data-reveal>
+          <span class="mono dp-pill">How it works</span>
+          <h3>네 단계로 완성하는<br>나만의 사인.</h3>
+        </div>
+        <ol class="dp-steps dp-steps--4" data-reveal>
+          <li><b>01</b><strong>이름 입력</strong><span>한글 또는 영문</span></li>
+          <li><b>02</b><strong>스타일 선택</strong><span>전체 이름·성씨·이니셜…</span></li>
+          <li><b>03</b><strong>세부 편집</strong><span>획과 곡선 조절</span></li>
+          <li><b>04</b><strong>완성</strong><span>저장 · 내보내기</span></li>
+        </ol>
+        <div class="dp-try" data-reveal>
+          <div class="dp-try__head"><span class="mono dp-pill">Try it — Signature pad</span><h3>여기에 직접<br>서명해 보세요.</h3>
+            <p>그린 뒤 ▷ 재생을 누르면 획 순서대로 다시 써집니다.</p></div>
+          <div class="dp-pad">
+            <canvas id="pad" aria-label="서명 연습 캔버스"></canvas>
+            <span class="dp-pad__hint mono" id="padHint">Draw here ✎</span>
+            <div class="dp-pad__bar mono"><span>X: <b id="padX">000</b> / Y: <b id="padY">000</b> · <b id="padN">0</b> strokes</span>
+              <span><button type="button" id="padReplay">▷ 재생</button><button type="button" id="padClear">지우기</button></span></div>
+          </div>
+        </div>
+        <figure class="frame" data-reveal><img src="assets/img/form-labs/sign-editor.jpg" alt="SIGN LAB 편집 화면" loading="lazy"></figure>
+
+        <div class="dp-sub" data-reveal>
+          <span class="mono dp-pill">Features</span>
+          <h3>그리고, 다듬고,<br>연습하고, 소장한다.</h3>
+        </div>
+        <ul class="dp-list" data-reveal>
+          <li><b class="mono">◇</b><strong>Stroke Editor</strong><span>캔버스의 제어점을 드래그해 곡선을 직접 수정합니다.</span></li>
+          <li><b class="mono">▷</b><strong>획 재생</strong><span>서명이 써지는 순서를 애니메이션으로 다시 봅니다.</span></li>
+          <li><b class="mono">▱</b><strong>Sign Archive</strong><span>마음에 드는 사인을 컬렉션에 모아 비교하고 다시 편집합니다.</span></li>
+          <li><b class="mono">✎</b><strong>Practice Lab</strong><span>가이드 따라 쓰기, 빈칸 연습, 펜 굵기·투명도 조절.</span></li>
+          <li><b class="mono">↓</b><strong>SVG · PNG Export</strong><span>벡터와 이미지로 내보내 바로 사용할 수 있습니다.</span></li>
+        </ul>
+        <a class="dp-cta" href="https://eomchohyeon.github.io/form-lab/sign-lab.html" data-magnetic><span class="mono">Reaction ready</span><strong>SIGN LAB 입장하기 ↗</strong></a>
+      </div>
+    </section>
+
+    <!-- ============ LAB 003 MBTI ============ -->
+    <section class="dp-sec dp-lab" id="mbti" style="--ac:#C49AFF">
+      <div class="wrap">
+        <header class="dp-labhead" data-reveal>
+          <span class="mono">Point 03 — LAB / 003</span>
+          <h2>MBTI<br>LAB<em>.</em></h2>
+          <p class="dp-labhead__sub mono">Human Reaction Research</p>
+          <p class="dp-labhead__lead">두 사람의 성향(MBTI)을 한 비커에 섞습니다.<br><strong>Every connection is a reaction.</strong></p>
+        </header>
+        <figure class="frame" data-reveal><div class="frame__bar"><i></i><i></i><i></i><span>form-lab / chemistry-lab.html</span></div><img src="assets/img/form-labs/mbti-hero.jpg" alt="MBTI LAB 메인 화면" loading="lazy"></figure>
+
+        <div class="dp-try" data-reveal>
+          <div class="dp-try__head"><span class="mono dp-pill">Try it — Reaction chamber</span><h3>시약을 눌러<br>유형을 바꿔 보세요.</h3>
+            <p>두 유형의 공통 지표에 따라 반응이 달라집니다. (창작 콘텐츠 · 진단 아님)</p></div>
+          <div class="dp-reaction" id="react">
+            <button type="button" class="dp-reagent" data-side="a"><span class="mono">Reagent / A</span><strong>INFP</strong><small>tap to change</small></button>
+            <div class="dp-plus" aria-hidden="true">+</div>
+            <button type="button" class="dp-reagent" data-side="b"><span class="mono">Reagent / B</span><strong>ENTJ</strong><small>tap to change</small></button>
+            <div class="dp-plus" aria-hidden="true">=</div>
+            <div class="dp-reagent dp-reagent--out" aria-live="polite"><span class="mono" id="reactShare">Shared 2/4</span><strong id="reactName">CATALYST</strong><small id="reactKo">촉매 반응</small></div>
+          </div>
+          <div class="dp-react__meter"><i id="reactBar"></i></div>
+        </div>
+
+        <div class="dp-feature dp-feature--rev" data-reveal>
+          <div class="dp-feature__txt">
+            <span class="mono dp-pill">Reaction chamber</span>
+            <h3>관계를 고르고,<br>시약을 넣고, 반응.</h3>
+            <p>연인 · 친구 · 직장 동료 · 가족 중 관계를 설정하고, 두 사람의 MBTI와 세부 성향(E/I · S/N · T/F 비율)을 입력하면 반응 챔버에서 결과 리포트가 생성됩니다.</p>
+            <ul class="dp-chips mono"><li>연인</li><li>친구</li><li>직장 동료</li><li>가족</li></ul>
+          </div>
+          <figure class="frame frame--sm"><img src="assets/img/form-labs/mbti-chamber.jpg" alt="MBTI LAB 반응 챔버" loading="lazy"></figure>
+        </div>
+
+        <ul class="dp-list" data-reveal>
+          <li><b class="mono">4:5</b><strong>Specimen Card</strong><span>인스타그램 피드용 공유 카드 — Paper · Night · Tint 세 가지 디자인. 이름은 기본으로 숨겨집니다.</span></li>
+          <li><b class="mono">↗</b><strong>공유 · 저장</strong><span>PNG 카드 저장, 결과 문구 복사, SVG 내보내기.</span></li>
+          <li><b class="mono">▱</b><strong>Specimen Archive</strong><span>실험 결과를 브라우저에 컬렉션으로 보관합니다.</span></li>
+          <li><b class="mono">136</b><strong>Research Notes</strong><span>16개 유형의 136개 조합을 네 가지 선호 지표와 유형별 특징으로 해석합니다.</span></li>
+        </ul>
+        <p class="dp-note">※ 이 실험은 MBTI 선호 지표를 소재로 한 창작 콘텐츠입니다. 실제 궁합, 심리 진단 또는 관계의 성공 가능성을 측정하지 않습니다.</p>
+        <a class="dp-cta" href="https://eomchohyeon.github.io/form-lab/chemistry-lab.html" data-magnetic><span class="mono">Reaction ready</span><strong>MBTI LAB 입장하기 ↗</strong></a>
+      </div>
+    </section>
+
+    <!-- ============ MOBILE ============ -->
+    <section class="dp-sec dp-mobile">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">03 — Anywhere</span><h2>손 안의<br>실험실.</h2>
+          <p>모든 실험실은 모바일에서도 같은 경험을 제공하도록 반응형으로 설계했습니다.</p></header>
+        <div class="dp-phones" data-reveal>
+          <figure class="phone"><img src="assets/img/form-labs/brand-mobile.jpg" alt="BRAND LAB 모바일" loading="lazy"><figcaption class="mono">Brand</figcaption></figure>
+          <figure class="phone"><img src="assets/img/form-labs/sign-mobile.jpg" alt="SIGN LAB 모바일" loading="lazy"><figcaption class="mono">Sign</figcaption></figure>
+          <figure class="phone"><img src="assets/img/form-labs/mbti-mobile.jpg" alt="MBTI LAB 모바일" loading="lazy"><figcaption class="mono">MBTI</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESIGN SYSTEM ============ -->
+    <section class="dp-sec dp-system" id="system">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">04 — Design system</span><h2>실험실의<br>시각 언어.</h2></header>
+        <div class="dp-swatches" data-reveal>
+          <div style="--c:#0B0E12"><i></i><b>Lab Black</b><span class="mono">#0B0E12</span></div>
+          <div style="--c:#C1FF55"><i></i><b>Brand Lime</b><span class="mono">#C1FF55</span></div>
+          <div style="--c:#8198FF"><i></i><b>Sign Blue</b><span class="mono">#8198FF</span></div>
+          <div style="--c:#C49AFF"><i></i><b>MBTI Violet</b><span class="mono">#C49AFF</span></div>
+          <div style="--c:#EDF1ED"><i></i><b>Paper</b><span class="mono">#EDF1ED</span></div>
+        </div>
+        <div class="dp-typo" data-reveal>
+          <div><span class="mono">Display</span><strong>Aa</strong><p>굵은 그로테스크, 좁은 자간. 실험 결과처럼 단호하게.</p></div>
+          <div><span class="mono">Data</span><strong class="mono">00%</strong><p>모노스페이스. 시료 번호, 게이지, 좌표 등 모든 수치.</p></div>
+        </div>
+        <ul class="dp-motifs" data-reveal>
+          <li><span data-vessel="0"></span><b class="mono">Beaker</b></li>
+          <li><span data-vessel="1"></span><b class="mono">Flask</b></li>
+          <li><span data-vessel="2"></span><b class="mono">Round flask</b></li>
+          <li><span class="dp-gauge"><i></i></span><b class="mono">Reaction meter</b></li>
+          <li><span class="dp-gridm"></span><b class="mono">40px grid</b></li>
+          <li><span class="dp-specimen mono">LAB / 00X</span><b class="mono">Specimen label</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO USE ============ -->
+    <section class="dp-sec dp-howto">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">05 — How to use</span><h2>이용 방법.</h2></header>
+        <ol class="dp-howlist" data-reveal>
+          <li><b>01</b><div><strong>FORM LABS 입장</strong><p>허브에서 세 개의 실험실을 확인합니다.</p></div></li>
+          <li><b>02</b><div><strong>시료 선택</strong><p>비커를 클릭하면 반응이 시작됩니다. ESC로 언제든 취소할 수 있습니다.</p></div></li>
+          <li><b>03</b><div><strong>실험</strong><p>이름, 성향, MBTI 등 나만의 값을 넣고 결과를 관찰합니다.</p></div></li>
+          <li><b>04</b><div><strong>소장 · 공유</strong><p>아카이브에 저장하고 PNG · SVG로 내보냅니다.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SPEC + FAQ ============ -->
+    <section class="dp-sec dp-spec" id="spec">
+      <div class="wrap">
+        <header class="dp-head" data-reveal><span class="mono">06 — Specification</span><h2>프로젝트 정보.</h2></header>
+        <table class="dp-table" data-reveal>
+          <tbody>
+            <tr><th>프로젝트명</th><td>FORM LABS — Experimental Design Institute</td></tr>
+            <tr><th>구성</th><td>허브 1 + 실험실 3 (BRAND · SIGN · MBTI)</td></tr>
+            <tr><th>역할</th><td>기획, UX/UI 디자인, 인터랙션, 프론트엔드 개발 (1인)</td></tr>
+            <tr><th>기간</th><td>2026</td></tr>
+            <tr><th>기술</th><td>HTML · CSS · JavaScript / BRAND LAB: React · TypeScript · Vite</td></tr>
+            <tr><th>플랫폼</th><td>Web — 데스크톱 · 모바일 반응형</td></tr>
+            <tr><th>데이터</th><td>가입 없음. 실험 결과는 사용자의 브라우저에만 저장</td></tr>
+          </tbody>
+        </table>
+
+        <header class="dp-head dp-head--faq" data-reveal><span class="mono">FAQ</span><h2>자주 묻는 질문.</h2></header>
+        <div class="dp-faq" data-reveal>
+          <details><summary>회원가입이나 결제가 필요한가요?</summary><p>아니요. 모든 실험실은 가입이나 결제 없이 바로 사용할 수 있습니다.</p></details>
+          <details><summary>실험 결과는 어디에 저장되나요?</summary><p>사용 중인 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않으며, 서버로 전송되지 않습니다.</p></details>
+          <details><summary>MBTI LAB 결과는 실제 궁합인가요?</summary><p>아니요. MBTI 선호 지표를 소재로 한 창작 콘텐츠이며, 실제 궁합이나 심리 진단을 의미하지 않습니다.</p></details>
+          <details><summary>만든 서명이나 로고를 사용해도 되나요?</summary><p>SVG · PNG로 내보내 개인적으로 자유롭게 활용할 수 있습니다.</p></details>
+          <details><summary>모바일에서도 되나요?</summary><p>네. 모든 실험실은 반응형으로 제작되어 휴대폰에서도 실험할 수 있습니다.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ END ============ -->
+    <section class="dp-end">
+      <div class="wrap">
+        <p class="mono" data-reveal>End of report — FORM LABS / V.2026</p>
+        <h2 data-reveal>NEXT<br>EXPERIMENT<br>IS LOADING<span class="dp-caret">_</span></h2>
+        <div class="dp-end__btns" data-reveal>
+          <a class="dp-btn dp-btn--fill" href="https://eomchohyeon.github.io/form-lab/" data-magnetic>FORM LABS 입장하기 ↗</a>
+          <a class="dp-btn" href="index.html#work" data-magnetic>← 다른 프로젝트 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- sticky bottom CTA (shopping-style) -->
+  <div class="dp-buy" id="buy">
+    <div class="dp-buy__info"><b>FORM LABS<em>.</em></b><span class="mono">03 Laboratories · Free · Web</span></div>
+    <div class="dp-buy__labs mono">
+      <a href="https://eomchohyeon.github.io/form-lab/brand-lab.html" style="--ac:#C1FF55"><i></i>Brand</a>
+      <a href="https://eomchohyeon.github.io/form-lab/sign-lab.html" style="--ac:#8198FF"><i></i>Sign</a>
+      <a href="https://eomchohyeon.github.io/form-lab/chemistry-lab.html" style="--ac:#C49AFF"><i></i>MBTI</a>
+    </div>
+    <a class="dp-buy__go" href="https://eomchohyeon.github.io/form-lab/">실험실 입장하기 →</a>
+  </div>
+
+  <script src="assets/js/detail.js" defer></script>
+</body>
+</html>
