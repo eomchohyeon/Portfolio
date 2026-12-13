@@ -460,69 +460,87 @@
       return h;
     }
 
-    // poster rail: mouse drag with inertia, velocity skew, inner parallax, progress
+    // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
     function posterFx(p) {
       const track = $('.pz__track', body); if (!track) return;
       const cards = $$('.pz__card', track), inners = $$('.pz__in', track);
       const bar = $('.pz__bar b', body), count = $('.pz__count', body), n = cards.length;
-      let vel = 0, last = track.scrollLeft, raf = 0, drag = null, moved = 0, inertia = 0;
+      let raf = 0, drag = null, moved = 0, inertia = 0, idle = 0, tw = 0, cw = 0;
+      const layout = () => {
+        tw = track.clientWidth; cw = cards[0].offsetWidth;
+        track.style.paddingInline = `${Math.max(0, (tw - cw) / 2)}px`;
+      };
+      const centre = i => cards[i].offsetLeft + cw / 2 - tw / 2;
+      const nearest = () => {
+        let b = 0, bd = Infinity;
+        cards.forEach((c, i) => { const d = Math.abs(centre(i) - track.scrollLeft); if (d < bd) { bd = d; b = i; } });
+        return b;
+      };
       const render = () => {
-        const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
-        vel += (x - last - vel) * .25; last = x;
+        raf = 0;
+        const x = track.scrollLeft, max = track.scrollWidth - tw;
         bar.style.transform = `scaleX(${max > 0 ? Math.max(.04, x / max) : 1})`;
-        const tw = track.clientWidth, tl = track.getBoundingClientRect().left;
-        let best = 0, bd = Infinity;
+        const R = Math.max(tw * .46, cw * 1.35);
         cards.forEach((c, i) => {
-          const r = c.getBoundingClientRect(), mid = r.left - tl + r.width / 2, off = (mid - tw / 2) / tw;
-          if (Math.abs(off) < bd) { bd = Math.abs(off); best = i; }
-          if (!reduced) {
-            inners[i].style.transform = `translate3d(${(off * -9).toFixed(2)}%,0,0) scale(1.18)`;
-            c.style.transform = `skewX(${Math.max(-6, Math.min(6, vel * -.12)).toFixed(2)}deg)`;
-          }
+          const off = c.offsetLeft + cw / 2 - x - tw / 2;              // px from the centre line
+          const a = Math.max(-1.35, Math.min(1.35, off / R));         // angle on the drum
+          const dim = Math.min(.86, Math.abs(off) / (tw * .5) * .78);
+          c.style.setProperty('--dim', dim.toFixed(3));
+          c.style.zIndex = String(1000 - Math.round(Math.abs(off)));
+          if (reduced) return;
+          const dx = R * Math.sin(a) - off, dz = R * (Math.cos(a) - 1);
+          c.style.transform = `perspective(1300px) translate3d(${dx.toFixed(1)}px,0,${dz.toFixed(1)}px) rotateY(${(a * 57.3).toFixed(2)}deg)`;
+          inners[i].style.transform = `translate3d(${(off / tw * -10).toFixed(2)}%,0,0) scale(1.18)`;
         });
-        if (x >= max - 2) best = n - 1;
-        count.textContent = `${pad(best + 1)} / ${pad(n)}`;
-        if (Math.abs(vel) > .05 || drag || inertia) raf = requestAnimationFrame(render);
-        else { raf = 0; cards.forEach(c => (c.style.transform = '')); }
+        const b = x >= max - 2 ? n - 1 : nearest();
+        count.textContent = `${pad(b + 1)} / ${pad(n)}`;
+        cards.forEach((c, i) => c.classList.toggle('is-centre', i === b));
       };
       const kick = () => { if (!raf) raf = requestAnimationFrame(render); };
-      track.addEventListener('scroll', kick, { passive: true });
-      // mouse drag (touch uses native scrolling + snap)
+      const snap = i => track.scrollTo({ left: centre(i), behavior: reduced ? 'auto' : 'smooth' });
+      // settle onto the nearest card once motion stops (mouse/keyboard; touch uses CSS snap)
+      const settle = () => { clearTimeout(idle); idle = setTimeout(() => { if (!drag && !inertia && !matchMedia('(hover: none)').matches) { const i = nearest(); if (Math.abs(centre(i) - track.scrollLeft) > 2) snap(i); } }, 140); };
+      track.addEventListener('scroll', () => { kick(); settle(); }, { passive: true });
+      addEventListener('resize', () => { layout(); kick(); });
+
       track.addEventListener('pointerdown', e => {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         cancelAnimationFrame(inertia); inertia = 0;
         drag = { x: e.clientX, sl: track.scrollLeft, v: 0, t: performance.now() }; moved = 0;
-        track.setPointerCapture(e.pointerId); track.classList.add('is-drag'); kick();
+        track.setPointerCapture(e.pointerId); track.classList.add('is-drag');
       });
       track.addEventListener('pointermove', e => {
         if (!drag) return;
-        const now = performance.now(), dx = e.clientX - drag.x;
-        const nx = drag.sl - dx;
-        drag.v = (track.scrollLeft - nx) / Math.max(1, now - drag.t) * 16; drag.t = now;
-        moved = Math.max(moved, Math.abs(dx));
+        const now = performance.now(), nx = drag.sl - (e.clientX - drag.x);
+        drag.v = (nx - track.scrollLeft) / Math.max(1, now - drag.t) * 16; drag.t = now;
+        moved = Math.max(moved, Math.abs(e.clientX - drag.x));
         track.scrollLeft = nx;
       });
       const end = () => {
         if (!drag) return;
-        let v = -drag.v; drag = null; track.classList.remove('is-drag');
-        if (reduced) return;
+        let v = drag.v; drag = null; track.classList.remove('is-drag');
+        if (reduced || Math.abs(v) < 1) { settle(); return; }
         const step = () => {
-          v *= .94; track.scrollLeft += v;
-          inertia = Math.abs(v) > .4 ? requestAnimationFrame(step) : 0;
-          kick();
+          v *= .93; track.scrollLeft += v;
+          if (Math.abs(v) > .6) inertia = requestAnimationFrame(step);
+          else { inertia = 0; settle(); }
         };
         inertia = requestAnimationFrame(step);
       };
       track.addEventListener('pointerup', end);
       track.addEventListener('pointercancel', end);
-      track.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+      // click: swallow after a drag, otherwise roll the clicked card to the centre
+      track.addEventListener('click', e => {
+        if (moved > 6) { e.preventDefault(); e.stopPropagation(); return; }
+        const c = e.target.closest('.pz__card'); if (c) snap(cards.indexOf(c));
+      }, true);
       track.addEventListener('dragstart', e => e.preventDefault());
       track.addEventListener('keydown', e => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * cards[0].offsetWidth * 1.05, behavior: reduced ? 'auto' : 'smooth' });
+        snap(Math.max(0, Math.min(n - 1, nearest() + (e.key === 'ArrowRight' ? 1 : -1))));
       });
-      render();
+      layout(); track.scrollLeft = 0; render();
     }
 
     // instagram feed: phone reveal + post viewer
