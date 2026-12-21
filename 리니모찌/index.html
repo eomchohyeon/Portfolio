@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/ryuen/Downloads/linimochi_home.html#mochi -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINI — 리니모찌 &amp; 리니요거트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="./LINI — 리니모찌 &amp; 리니요거트_files/css2" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Ssurround.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2107@1.1/Jalnan.css">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  @font-face {
+      font-family: 'Jalnan';
+      src: url('./fonts/Jalnan.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+  }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --mochi-bg: #f10303;
+    --mochi-accent: #E8A598;
+    --mochi-deep: #ffffff;
+    --mochi-text: #ffffff;
+    --yogurt-bg: #ffffff;
+    --yogurt-accent: #f10303;
+    --yogurt-deep: #f10303;
+    --yogurt-text: #f10303;
+    --center-bg: #f10303;
+  }
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Pretendard', sans-serif;
+  cursor: auto;
+}
+/* 왼쪽 */
+.left,
+.left * {
+  cursor: url('./images/yogurt.webp') 16 16, auto !important;
+}
+
+/* 오른쪽 */
+.right,
+.right * {
+  cursor: url('./images/yogurt.webp') 16 16, auto !important;
+}
+  .container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+  }
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: column;
+  }
+
+  .left,
+  .right {
+    min-height: 50vh;
+  }
+
+  .divider-line {
+    display: none;
+  }
+
+  .center-logo {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  .section-title {
+    font-size: 2.4rem;
+  }
+
+  .btn {
+    padding: 0.8rem 2rem;
+  }
+}
+
+
+  /* LEFT - 리니모찌 */
+  .left {
+    flex: 1;
+    background-color: var(--mochi-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: flex 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .left:hover { flex: 1.18; }
+
+  .left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(232,165,152,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Decorative circles left */
+  .left .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(232,165,152,0.12);
+    animation: floatLeft 6s ease-in-out infinite;
+  }
+  .left .deco-circle:nth-child(1) { width: 260px; height: 260px; top: -60px; left: -80px; animation-delay: 0s; }
+  .left .deco-circle:nth-child(2) { width: 140px; height: 140px; bottom: 80px; left: 30px; animation-delay: 1.5s; }
+  .left .deco-circle:nth-child(3) { width: 80px; height: 80px; top: 50%; left: 60px; animation-delay: 3s; }
+
+  @keyframes floatLeft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+
+  /* RIGHT - 리니요거트 */
+  .right {
+    flex: 1;
+    background-color: var(--yogurt-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: flex 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .right:hover { flex: 1.18; }
+
+  .right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(212, 139, 139, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Decorative circles right */
+  .right .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(161, 172, 10, 0.705);
+    animation: floatRight 7s ease-in-out infinite;
+  }
+  .right .deco-circle:nth-child(1) { width: 220px; height: 220px; bottom: -50px; right: -60px; animation-delay: 0s; }
+  .right .deco-circle:nth-child(2) { width: 100px; height: 100px; top: 100px; right: 40px; animation-delay: 2s; }
+  .right .deco-circle:nth-child(3) { width: 60px; height: 60px; bottom: 150px; right: 80px; animation-delay: 4s; }
+
+  @keyframes floatRight {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(16px); }
+  }
+
+  /* Section content */
+  .section-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+  }
+
+  .left .section-tag { color: var(--mochi-deep); }
+  .right .section-tag { color: var(--yogurt-deep); }
+
+  .section-title {
+    font-family: 'Jalnan', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .left .section-title { color: var(--mochi-text); }
+  .right .section-title { color: var(--yogurt-text); }
+
+  .section-subtitle {
+    font-family: 'Pretendard', sans-serif;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0.65;
+  }
+
+  .left .section-subtitle { color: var(--mochi-text); }
+  .right .section-subtitle { color: var(--yogurt-text); }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.4rem;
+    border-radius: 50px;
+    font-family: 'Jalnan', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  .btn:hover { transform: translateY(-3px); }
+  .btn:hover::after { background: rgba(255,255,255,0.12); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-mochi {
+    background: var(--mochi-deep);
+    color: #ff0000;
+    box-shadow: 0 6px 24px rgba(196,97,74,0.28);
+  }
+  .btn-mochi:hover { box-shadow: 0 10px 32px rgba(196,97,74,0.38); }
+
+  .btn-yogurt {
+    background: var(--yogurt-deep);
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.28);
+  }
+  .btn-yogurt:hover { box-shadow: 0 10px 32px rgba(255, 255, 255, 0.38); }
+.btn:hover {
+  animation: jelly 0.5s;
+}
+/* 젤리효과 */
+@keyframes jelly {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08, 0.92); }
+  50% { transform: scale(0.95, 1.05); }
+  70% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+  /* Divider icon strip */
+  .left .icon-strip {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+    justify-content: center;
+  }
+  .right .icon-strip {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+    justify-content: center;
+  }
+/* 끝 */
+
+
+  .divider-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(160,130,110,0.15) 20%,
+      rgba(160,130,110,0.2) 50%,
+      rgba(160,130,110,0.15) 80%,
+      transparent 100%
+    );
+    z-index: 5;
+    pointer-events: none;
+  }
+
+/* ========================================= */
+    /* NEW: CENTER LOGO (액체 블롭 효과 버전) */
+    /* ========================================= */
+
+    .center-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: clamp(140px, 22vw, 260px);
+      height: clamp(140px, 22vw, 260px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 말랑말랑한 액체/모찌 느낌의 블롭 배경 */
+    .blob-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.75;
+      mix-blend-mode: multiply; /* 배경과 자연스럽게 섞이도록 설정 */
+    }
+
+    /* 첫 번째 블롭: 모찌의 핑크/레드 오라 */
+    .blob-1 {
+      background: radial-gradient(circle, rgba(241,3,3,0.6) 0%, transparent 70%);
+      animation: morphBlob 8s ease-in-out infinite alternate;
+    }
+
+    /* 두 번째 블롭: 요거트의 부드러운 우유빛/연핑크 오라 */
+    .blob-2 {
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 70%);
+      animation: morphBlob 12s ease-in-out infinite alternate-reverse;
+      transform: scale(0.9);
+    }
+
+    /* 로고 본체: 텍스트는 회전하지 않고 고정 */
+    .logo-circle {
+      width: clamp(100px, 15vw, 170px);
+      height: clamp(100px, 15vw, 170px);
+      border-radius: 50%;
+      
+      /* 로고색이 흰색이므로, 로고 원형의 배경색은 어두운 톤으로 설정 (요거트 딥 컬러 활용) */
+      background: var(--yogurt-deep); 
+      backdrop-filter: blur(10px); /* 글래스모피즘 효과 */
+      -webkit-backdrop-filter: blur(10px);
+      
+      border: 2px solid #ffffff;
+      box-shadow: 
+        0 10px 30px rgba(241, 3, 3, 0.15),
+        0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 흰색 로고 이미지 설정 */
+    .logo-text-main {
+      width: 140%; /* 원형 안에 맞게 크기 조정 */
+      aspect-ratio: 2.5 / 1;
+      background-image: url('images/logo.png'); /* 흰색 로고 파일 경로 */
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    /* 로고 하단 서브 텍스트 (옵션) */
+    .logo-text-sub {
+      font-family: 'Pretendard', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* 모바일 대응 */
+    @media (max-width: 768px) {
+      .center-logo {
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      .blob-bg {
+        filter: blur(4px); /* 모바일 부하 줄이기 */
+      }
+    }
+
+    /* 유기적으로 찌그러지며 일렁이는 애니메이션 */
+    @keyframes morphBlob {
+      0% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
+        transform: rotate(180deg) scale(1.1);
+      }
+      100% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        transform: rotate(360deg) scale(1);
+      }
+    }
+  
+    /* 타이틀, 서브타이틀, 그리고 버튼을 감싸는 링크(a)에 최초 등장 효과 적용 */
+.section-title, 
+.section-subtitle, 
+.section-content a {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+}
+
+/* 감싸는 링크 태그에 transform이 잘 먹히도록 inline-block 설정 */
+.section-content a {
+  display: inline-block;
+}
+
+/* 등장 타이밍 조절 (순차적 등장) */
+.section-title { animation-delay: 0.2s; }
+.section-subtitle { animation-delay: 0.4s; }
+.section-content a { animation-delay: 0.6s; } /* 버튼은 가장 마지막에 스르륵 */
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  /* Bottom label */
+  .bottom-label {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .bottom-label span {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(100, 80, 70, 0.35);
+  }
+
+
+  /* Texture overlay */
+  .left::after, .right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.018'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  } */
+
+  /* Illustration elements */
+  .illustration {
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+  }
+  * {
+  cursor: url('./images/mouse.png') 16 16, auto !important;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+  <!-- LEFT: 리니모찌 -->
+  <div class="left" onclick="window.location.href=&#39;#mochi&#39;">
+    <div class="section-content">
+      <div class="section-tag">Handmade · 수제 디저트</div>
+
+      <div class="illustration"></div>
+
+      <h1 class="section-title">리니모찌</h1>
+      <p class="section-subtitle">쫄깃하고 부드러운<br>수제 모찌의 세계</p>
+
+      <div class="icon-strip">
+        <div class="icon-dot"></div>
+        <div class="icon-dot" style="opacity:0.6"></div>
+        <div class="icon-dot" style="opacity:0.3"></div>
+      </div>
+
+      <a href="./linimochi/index.html">
+        <button class="btn btn-mochi">리니모찌</button>
+      </a>
+    </div>
+  </div>
+
+
+  <div class="center-logo">
+  <div class="logo-wrapper">
+    <div class="logo-circle">
+      <span class="logo-text-main"></span>
+      <span class="logo-text-sub"></span>
+    </div>
+  </div>
+</div>
+
+  <!-- Divider -->
+  <div class="divider-line"></div>
+
+  <!-- RIGHT: 리니요거트 -->
+  <div class="right" onclick="window.location.href=&#39;#yogurt&#39;">
+    <div class="section-content">
+      <div class="section-tag">Fresh · 신선한 요거트</div>
+
+      <div class="illustration"></div>
+
+      <h1 class="section-title">리니요거트</h1>
+      <p class="section-subtitle">상큼하고 진한<br>리니만의 요거트</p>
+
+      <div class="icon-strip">
+        <div class="icon-dot" style="opacity:0.3"></div>
+        <div class="icon-dot" style="opacity:0.6"></div>
+        <div class="icon-dot"></div>
+      </div>
+      <button type="button" class="btn btn-yogurt" aria-disabled="true" style="cursor:default">COMINGSOON..</button>
+    </div>
+  </div>
+
+  <!-- CENTER LOGO (rotating) -->
+  <div class="center-logo">
+    <div class="logo-orbit">
+      <div class="logo-circle">
+        <span class="logo-text-main"></span>
+        <span class="logo-text-sub"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom label -->
+  <div class="bottom-label">
+    <span>LINI · Since 2026</span>
+  </div>
+
+</div>
+
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+
+  const points = document.querySelectorAll('.orbit-point');
+
+  // 시작 색상 서로 반대로
+  points[0].style.background = 'white';
+  points[0].style.boxShadow =
+    '0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.4)';
+
+  points[1].style.background = '#f10303';
+  points[1].style.boxShadow =
+    '0 0 10px rgba(241,3,3,0.5), 0 0 20px rgba(241,3,3,0.25)';
+
+  function updateOrbitColors() {
+
+    points.forEach(point => {
+
+      const rect = point.getBoundingClientRect();
+
+      const centerX = rect.left + rect.width / 2;
+
+      const isLeft = centerX < window.innerWidth / 2;
+
+      if (isLeft) {
+
+        // 빨간 배경 → 흰색
+        point.style.background = 'white';
+
+        point.style.boxShadow =
+          '0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,255,255,0.4)';
+
+      } else {
+
+        // 흰 배경 → 빨간색
+        point.style.background = '#f10303';
+
+        point.style.boxShadow =
+          '0 0 10px rgba(241,3,3,0.5), 0 0 20px rgba(241,3,3,0.25)';
+      }
+
+    });
+
+    requestAnimationFrame(updateOrbitColors);
+  }
+
+  updateOrbitColors();
+
+});
+</script>
+</body></html>

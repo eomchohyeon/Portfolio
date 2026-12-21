@@ -123,39 +123,20 @@ window.SITE = {
      links: [{ label, url }] — 케이스 하단 버튼 (여러 개 가능) */
   projects: [
     {
-      id: 'ownfit',
-      title: 'OWNFIT',
-      kicker: 'Brand / E-commerce / Detail Page',
-      year: '2026',
-      client: 'OWNFIT — Premium Training Mat',
-      role: 'Brand & Web Designer (100%)',
-      tags: ['Logo', 'Brand Image', 'Product Image', 'Online Store', 'Detail Page'],
-      summary: '로고부터 자사몰, 스마트스토어 상세페이지까지. 하나의 브랜드가 온라인에서 보이는 모든 화면을 디자인한 프로젝트.',
-      cover: '', // TODO: 'assets/img/works/ownfit-cover.jpg'
-      sections: [
-        { label: 'Overview', body: '프리미엄 트레이닝 매트 브랜드 OWNFIT의 로고와 브랜드 이미지, 상품 이미지, 자사몰, 네이버 스마트스토어 상세페이지를 모두 직접 디자인했습니다.' },
-        { label: 'Message', body: 'MOVE BETTER. EVERY DAY. — 안정적인 그립, 충분한 쿠션감, 공간을 해치지 않는 디자인을 하나의 매트에 담았습니다.' },
-        { label: 'Outcome', body: '고객이 브랜드를 처음 만나는 순간부터 상품을 구매하는 화면까지 같은 톤으로 이어지도록, 자사몰 ownfit.kr과 스마트스토어를 하나의 시스템으로 정리했습니다.' }
-      ],
-      gallery: [
-        { src: '', label: 'LOGO 4:3', caption: 'Logo — main & variation' },
-        { src: '', label: 'PRODUCT 3:4', caption: 'Product image' },
-        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store — PC / Mobile' }
-      ],
-      links: [{ label: 'ownfit.kr ↗', url: 'https://www.ownfit.kr' }]
-    },
-    {
       id: 'lini-mochi',
+      category: 'Branding Design',   // Projects 상단 분류 바
+      kind: 'work',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'LINI',
-      kicker: 'Dessert Brand / Poster / Package',
+      kicker: 'Dessert Brand / Branding / Space',
       year: '2026',
       client: 'LINI — Dessert Brand',
-      role: 'Brand & Content Designer (100%)',
-      tags: ['Brand Visual', 'Menu Poster', 'Package', 'SNS Content'],
-      summary: '디저트 브랜딩부터 신메뉴 포스터, 패키지, SNS 콘텐츠까지. 메뉴와 프로모션을 하나의 비주얼로 전달한 프로젝트.',
+      role: 'Brand Designer — Concept to Design (100%)',
+      tags: ['Brand Concept', 'Logo', 'Package', 'Space', 'Website', 'SNS'],
+      summary: '디저트 브랜드 LINI의 브랜드 컨셉 기획부터 로고, 패키지, 매장 공간, 공식 홈페이지, SNS까지. 전 디자인 과정을 직접 진행했습니다.',
       cover: 'assets/img/works/lini-cover.jpg',
       // ── 상세페이지 전용 (메인 목록 카드는 위 title/kicker/summary 사용) ──
       theme: 'lini',   // 상세페이지를 리니 브랜드 컬러·폰트로 표시
+      titleLogo: 'assets/img/works/lini/wordmark-red.png',   // 맨 위 제목 자리에 표시할 로고
       caseCover: {
         src: 'assets/img/works/lini/logo-stack.png', alt: 'LINI 시그니처 로고',
         notes: ['LINI — Signature logo', 'Fig. 01', 'Brand red #F10303', 'Logo design']
@@ -219,17 +200,111 @@ window.SITE = {
       ],
       // 포스터 가로 드래그 갤러리: src 에 이미지 경로, caption 에 설명 (비어 있으면 자리표시)
       posters: [
-        { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' },
-        { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }, { src: '', caption: '' }
+        { src: 'assets/img/works/lini/poster/fresh-fruit-mochi.webp', caption: 'Fresh & Fruit Mochi' },
+        { src: 'assets/img/works/lini/poster/strawberry-banana.webp', caption: '딸기 바나나 초코 모찌' },
+        { src: 'assets/img/works/lini/poster/strawberry.webp', caption: '딸기 크림 속 모찌' },
+        { src: 'assets/img/works/lini/poster/yangzhi-orange.webp', caption: '양쯔깐루 — 오렌지' },
+        { src: 'assets/img/works/lini/poster/yangzhi-raspberry.webp', caption: '양쯔깐루 — 산딸기' },
+        { src: 'assets/img/works/lini/poster/yangzhi-blueberry.webp', caption: '양쯔깐루 — 블루베리' }
       ],
       // 인스타그램 피드: handle(계정 아이디)·bio 는 확인된 값만 입력, posts 의 src/caption 을 채우면 표시됨
       instagram: {
         name: 'LINI', handle: '', bio: '',
-        posts: Array.from({ length: 12 }, () => ({ src: '', caption: '' }))
+        posts: [
+          { src: 'assets/img/works/lini/insta/strawberry.webp', caption: '딸기 크림 속 모찌' },
+          { src: 'assets/img/works/lini/insta/tangerine.webp', caption: '귤 과즙 팡팡 모찌' },
+          { src: 'assets/img/works/lini/insta/shine-muscat.webp', caption: '샤인 팥 품은 모찌' },
+          { src: 'assets/img/works/lini/insta/churros.webp', caption: '츄러스맛 초코 모찌' },
+          { src: 'assets/img/works/lini/insta/pineapple.webp', caption: '파인애플 모찌' },
+          { src: 'assets/img/works/lini/insta/dark-chocolate.webp', caption: '생초코 모찌' },
+          { src: 'assets/img/works/lini/insta/peach-cream.webp', caption: '통복숭아 크림 모찌' },
+          { src: 'assets/img/works/lini/insta/apple-cinnamon.webp', caption: '애플 시나몬 포근 모찌' },
+          { src: 'assets/img/works/lini/insta/pigbar.webp', caption: '돼지바맛 모찌' },
+          { src: 'assets/img/works/lini/insta/red-bean-butter.webp', caption: '앙버터 모찌' },
+          { src: 'assets/img/works/lini/insta/chuseok-set.webp', caption: '한가위 모찌 세트' }
+        ]
+      },
+      // 백화점 팝업: 기간·장소는 포스터에 적힌 내용
+      // photos = 현장 사진 (첫 번째가 크게 보임, src 에 경로 입력) / images = 버튼으로 여는 자료 (type: poster 포스터, map 위치 안내, menu 메뉴판)
+      popups: [
+        { ko: '포항 롯데백화점', en: 'Lotte Department Store Pohang', city: 'Pohang', when: '7.24 (금) – 8.6 (목)', place: 'B1층 A행사장',
+          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          images: [
+          { type: 'map', src: 'assets/img/works/lini/popup/pohang-lotte/poster-main.webp', caption: '팝업 일정 · 매장 위치 안내' },
+          { type: 'poster', src: 'assets/img/works/lini/popup/pohang-lotte/poster-promotion.webp', caption: '인스타그램 프로모션' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/pohang-lotte/menu-mochi-all.webp', caption: '모찌 메뉴판' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/pohang-lotte/menu-yangzhi-ganlu.webp', caption: '양쯔깐루 메뉴판' }
+        ] },
+        { ko: '부산 신세계백화점 센텀시티점', en: 'Shinsegae Centum City', city: 'Busan', when: '7.31 (금) – 8.6 (목)', place: 'B1층',
+          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          images: [
+          { type: 'poster', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/poster-main.webp', caption: '메인 포스터' },
+          { type: 'map', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/poster-location.webp', caption: '매장 위치 안내' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/menu.webp', caption: '메뉴판' }
+        ] },
+        { ko: '울산 롯데백화점', en: 'Lotte Department Store Ulsan', city: 'Ulsan', when: '9.18 (금) – 10.1 (목)', place: '지하 1층',
+          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          images: [
+          { type: 'poster', src: 'assets/img/works/lini/popup/ulsan-lotte/poster-main.webp', caption: '메인 포스터' },
+          { type: 'map', src: 'assets/img/works/lini/popup/ulsan-lotte/poster-location.webp', caption: '매장 위치 안내' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/ulsan-lotte/menu.webp', caption: '메뉴판' }
+        ] },
+        { ko: '대구 롯데백화점 상인점', en: 'Lotte Department Store Sangin', city: 'Daegu', when: '10.9 (금) – 10.15 (목)', place: 'B1층',
+          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          images: [
+          { type: 'poster', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/poster-main.webp', caption: '메인 포스터' },
+          { type: 'map', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/poster-location.webp', caption: '매장 위치 안내' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/menu-red.webp', caption: '메뉴판 — 레드' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/menu-beige.webp', caption: '메뉴판 — 베이지' }
+        ] },
+        { ko: '부산 롯데백화점 광복점', en: 'Lotte Department Store Gwangbok', city: 'Busan', when: '11.20 (금) – 12.3 (목)', place: '지하 1층 아쿠아틱쇼 광장 옆',
+          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          images: [
+          { type: 'poster', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/poster-main.webp', caption: '메인 포스터' },
+          { type: 'map', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/poster-location.webp', caption: '매장 위치 안내' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/menu-korean.webp', caption: '메뉴판 — 한국어' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/menu-japanese.webp', caption: '메뉴판 — 일본어' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/menu-chinese.webp', caption: '메뉴판 — 중국어' }
+        ] }
+      ],
+      // 메뉴판
+      menus: [
+        { src: 'assets/img/works/lini/menu/menu-red-all.webp', caption: '전체 메뉴판', r: .707 },
+        { src: 'assets/img/works/lini/menu/menu-full-list.webp', caption: '대왕·한입 모찌 메뉴판', r: .707 },
+        { src: 'assets/img/works/lini/menu/menu-character.webp', caption: '캐릭터 메뉴판', r: .707 },
+        { src: 'assets/img/works/lini/menu/menu-one-bite.webp', caption: '한입 모찌 메뉴판', r: .707 }
+      ],
+      // 키오스크 목업: 메뉴 사진은 src, 이름은 name 에 입력 (비어 있으면 자리표시). 가격은 메뉴판에 적힌 금액
+      kiosk: {
+        main: 'assets/img/works/lini/kiosk/kiosk-main.webp',
+        logo: 'assets/img/works/lini/wordmark.png',
+        categories: [
+          { name: '대왕 모찌', items: [
+            { src: '', name: '', price: 9900 },
+            { src: '', name: '', price: 9900 },
+            { src: '', name: '', price: 9900 },
+            { src: '', name: '', price: 9900 },
+            { src: '', name: '', price: 9900 },
+            { src: '', name: '', price: 9900 }
+          ] },
+          { name: '한입 모찌', items: [
+            { src: '', name: '', price: 5500 },
+            { src: '', name: '', price: 5500 },
+            { src: '', name: '', price: 5500 },
+            { src: '', name: '', price: 5500 },
+            { src: '', name: '', price: 5500 },
+            { src: '', name: '', price: 5500 }
+          ] },
+          { name: '양쯔깐루', items: [
+            { src: '', name: '', price: 10900 },
+            { src: '', name: '', price: 11900 },
+            { src: '', name: '', price: 11900 }
+          ] }
+        ]
       },
       // 매장 공간 디자인: concept(공간 디자인 콘셉트)와 images(외관·내부) 를 채우면 표시됨
       // 공식 홈페이지 — url 을 넣으면 PC/모바일 목업 안에 실제 사이트가 표시됩니다
-      website: { url: '', title: 'LINI 공식 홈페이지' },
+      website: { url: '리니모찌/index.html', host: 'eomchohyeon.github.io/Portfolio/리니모찌', title: 'LINI 공식 홈페이지' },
       stores: [
         { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
           images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
@@ -241,13 +316,67 @@ window.SITE = {
           images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] }
       ],
       gallery: [
-        { src: '', label: 'KEY VISUAL 4:3', caption: 'Key visual' },
-        { src: '', label: 'POSTER 3:4', caption: 'Menu poster' },
-        { src: '', label: 'PACKAGE 16:9', caption: 'Package & SNS' }
+        { src: '', label: 'PACKAGE 16:9', caption: 'Package' }
+      ],
+      links: [
+        { label: 'LINI 공식 홈페이지 ↗', url: '리니모찌/index.html' },
+        { label: '리니모찌 ↗', url: '리니모찌/linimochi/index.html' }
+      ]
+    },
+    {
+      id: 'ownfit',
+      category: 'Branding Design',   // Projects 상단 분류 바
+      kind: 'work',   // work = 실무 프로젝트 / personal = 개인 프로젝트
+      title: 'OWNFIT',
+      kicker: 'Sports Brand / Branding / E-commerce',
+      year: '2026',
+      client: 'OWNFIT — Sports Goods Brand',
+      role: 'Brand Designer — Concept to Design (100%)',
+      tags: ['Brand Concept', 'Logo', 'Brand Image', 'Product Image', 'Online Store', 'Detail Page'],
+      summary: '스포츠 용품 브랜드 OWNFIT의 브랜드 컨셉 기획부터 로고, 브랜드·상품 이미지, 자사몰과 상세페이지까지. 전 디자인 과정을 직접 진행했습니다.',
+      cover: '', // TODO: 'assets/img/works/ownfit-cover.jpg'
+      sections: [
+        { label: 'Overview', body: '스포츠 용품 브랜드 OWNFIT의 브랜드 컨셉 기획부터 로고, 브랜드 이미지, 상품 이미지, 자사몰, 네이버 스마트스토어 상세페이지까지 전 디자인 과정을 직접 진행했습니다.' },
+        { label: 'Message', body: 'MOVE BETTER. EVERY DAY. — 안정적인 그립, 충분한 쿠션감, 공간을 해치지 않는 디자인을 하나의 매트에 담았습니다.' },
+        { label: 'Outcome', body: '고객이 브랜드를 처음 만나는 순간부터 상품을 구매하는 화면까지 같은 톤으로 이어지도록, 자사몰 ownfit.kr과 스마트스토어를 하나의 시스템으로 정리했습니다.' }
+      ],
+      gallery: [
+        { src: '', label: 'LOGO 4:3', caption: 'Logo — main & variation' },
+        { src: '', label: 'PRODUCT 3:4', caption: 'Product image' },
+        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store — PC / Mobile' }
+      ],
+      links: [{ label: 'ownfit.kr ↗', url: 'https://www.ownfit.kr' }]
+    },
+    {
+      id: 'ryuen',
+      category: 'E-commerce Design',   // Projects 상단 분류 바
+      kind: 'work',   // work = 실무 프로젝트 / personal = 개인 프로젝트
+      title: 'RYUEN',
+      kicker: 'Fashion Mall / Detail Page / Marketplace',
+      year: '',   // TODO: 진행 연도
+      client: 'RYUEN — Fashion Shopping Mall',
+      role: 'E-commerce Designer & Mall Operator',
+      tags: ['Thumbnail', 'Detail Page', 'Online Store', 'Smart Store', 'PlayAuto 2.0'],
+      summary: '의류 쇼핑몰 RYUEN의 자사몰·스마트스토어 썸네일과 상세페이지 디자인, 쇼핑몰 관리부터 플레이오토 2.0을 통한 여러 마켓 통합 관리까지 담당했습니다.',
+      cover: '', // TODO: 'assets/img/works/ryuen-cover.jpg'
+      sections: [
+        { label: 'Overview', body: [
+          '의류 쇼핑몰 RYUEN의 자사몰과 스마트스토어에서 상품 썸네일과 상세페이지를 디자인하고 쇼핑몰을 관리했습니다.',
+          '플레이오토 2.0으로 쿠팡, 11번가, G마켓, 옥션, 카카오스타일, 카카오스토어, 롯데ON 등 여러 쇼핑몰을 통합적으로 관리했습니다.'
+        ] }
+      ],
+      // Overview 아래 칩 — 운영한 채널
+      touchpoints: ['자사몰', '스마트스토어', '쿠팡', '11번가', 'G마켓', '옥션', '카카오스타일', '카카오스토어', '롯데ON'],
+      gallery: [
+        { src: '', label: 'THUMBNAIL 1:1', caption: 'Product thumbnail' },
+        { src: '', label: 'DETAIL PAGE 3:4', caption: 'Detail page' },
+        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store / Smart Store' }
       ]
     },
     {
       id: 'uiux',
+      category: 'UI/UX Design',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'UI/UX',
       kicker: 'TWOSOME PLACE App Renewal',
       year: '2025',
@@ -268,6 +397,8 @@ window.SITE = {
     },
     {
       id: 'web',
+      category: 'Web Design',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'WEB',
       kicker: 'Responsive Web / Publishing / Cafe24',
       year: '2025',
@@ -297,6 +428,8 @@ window.SITE = {
     },
     {
       id: 'package',
+      category: 'Package Design',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'PACKAGE',
       kicker: 'Beverage / Beer / Coffee Package',
       year: '2025',
@@ -318,6 +451,8 @@ window.SITE = {
     },
     {
       id: 'graphic',
+      category: 'Graphic Design',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'GRAPHIC',
       kicker: 'BI / Logo / Editorial / Banner',
       year: '2025',
@@ -343,6 +478,8 @@ window.SITE = {
        labs[].url 이 비어 있으면 'IN PREPARATION' 상태로 표시됩니다. */
     {
       id: 'form-labs',
+      category: 'Creative Lab',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       type: 'lab',
       page: 'form-labs.html', // 클릭 시 상세페이지로 이동
       title: 'FORM LABS',

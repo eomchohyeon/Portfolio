@@ -1,0 +1,5073 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/ryuen/Downloads/linimochi_page.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리니모찌 — LiNi Mochi</title>
+<link href="./리니모찌_files/css2" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+@font-face {
+    font-family: 'Jalnan';
+    src: url('./fonts/Jalnan.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --red: #f10303;
+  --red-dark: #C00000;
+  --red-light: #FF4040;
+  --black: #111111;
+  --white: #FFFFFF;
+  --off-white: #FFF8F8;
+  --gray-light: #F5F5F5;
+  --gray: #888;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden; }
+a{  
+  text-decoration: none;
+  color: inherit;
+}
+body {
+  font-family:
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  background: var(--white);
+  color: var(--black);
+    overflow-x:clip;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  padding: 0 3rem;
+  background: rgba(255, 0, 0, 0.644);
+  backdrop-filter: blur(20px);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+}
+.nav-logo img {
+  width: 230px;
+  object-fit: contain;
+}
+.nav-logo-text {
+  font-family:
+'Jalnan',
+'Pretendard',
+'Noto Sans KR',
+sans-serif;
+  font-size: 1.1rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+  margin-right: 100px;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 2px; background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover { color: #ffb9b9; font-weight: bold; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: #ffffff;
+  color: var(--red) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-cta:hover {
+  background: var(--red-dark) !important;
+  transform: translateY(-1px);
+  color: white !important;
+}
+.nav-cta::after { display: none !important; }
+
+#hero{
+  width:100vw;
+  height:100vh;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+.hero-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* 비율을 유지하며 영역을 가득 채움 */
+  object-position: center;   /* 가운데 정렬 */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    transform 1.2s ease;
+  transform: scale(1.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+.hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  filter:
+    brightness(0.9)
+    saturate(1.05);
+    
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: white;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+.hero-tag {
+  display: inline-block;
+  padding: 1.0rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+.hero-content h1 {
+  font-family:
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  color: white;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.25),
+    0 0 30px rgba(255,255,255,0.15),
+    0 4px 20px rgba(0,0,0,0.25);
+}
+.hero-content h1 span {
+  background:
+    linear-gradient(
+      135deg,
+      #ff8a8a,
+      #ff2d2d,
+      #ff6b6b
+    );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 6px 24px rgba(255,0,0,0.25);
+}
+.hero-content {
+  animation:
+    heroFloat 5s ease-in-out infinite;
+}
+@keyframes heroFloat {
+
+  0%,100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-8px);
+  }
+}
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.18),
+      rgba(0,0,0,0.35)
+    );
+  z-index: 1;
+}
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform:
+      translateY(40px);
+    filter:
+      blur(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translateY(0);
+    filter:
+      blur(0);
+  }
+}
+.hero-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.8);
+}
+/* ========================= */
+/* HERO ARROWS */
+/* ========================= */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  backdrop-filter: blur(14px);
+  background:
+    rgba(255,255,255,0.08);
+  border:
+    1px solid rgba(255,255,255,0.12);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    all 0.3s ease;
+}
+.hero-arrow:hover {
+  background:
+    rgba(255,255,255,0.22);
+  transform:
+    translateY(-50%)
+    scale(1.08);
+}
+.hero-arrow.prev {
+  left: 2rem;
+}
+.hero-arrow.next {
+  right: 2rem;
+}
+/* ========================= */
+/* HERO DOTS */
+/* ========================= */
+.hero-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 0.8rem;
+}
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background:
+    rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition:
+    all 0.3s ease;
+}
+.hero-dot.active {
+  width: 34px;
+  border-radius: 999px;
+  background: white;
+  box-shadow:
+    0 0 15px rgba(255,255,255,0.6);
+}
+.hero-dot:hover {
+  background:
+    rgba(255,255,255,0.8);
+}
+@media (max-width: 768px) {
+  .hero-dots {
+    display: none;
+  }
+  .hero-dot {
+    display: none;
+  }
+  .hero-dot.active {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+
+  #hero {
+    width: 100vw;
+    height: 60vh;          /* 모바일 화면 높이의 60% 수준으로 조절 (사진/비디오가 알맞게 줄어듦) */
+    min-height: 400px;     /* 너무 작아지는 것을 방지하는 최소 높이 */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-slide img, 
+  .hero-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* 모바일 화면에 맞춰 이미지와 비디오가 잘림 없이 꽉 차게 축소됨 */
+    object-position: center;
+  }
+  .hero-content {
+    padding: 0 1.5rem;
+    margin-top: 0;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 텍스트 중앙 정렬 */
+    height: 100%;
+  }
+  .hero-tag {
+    font-size: 0.65rem;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.8rem;
+    align-self: center;    /* 태그도 중앙 정렬 */
+  }
+  .hero-content h1 {
+    font-size: clamp(1.8rem, 7vw, 2.8rem); /* 글씨 크기도 모바일에 맞게 축소 */
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .hero-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+}
+/* 슬라이드 화살표 모바일 */
+@media (max-width: 768px) {
+  .hero-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+    background:
+      rgba(255,255,255,0.14);
+    backdrop-filter:
+      blur(8px);
+  }
+  .hero-arrow.prev {
+    left: 0.8rem;
+  }
+  .hero-arrow.next {
+    right: 0.8rem;
+  }
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  padding: 6rem 2rem;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family:
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: var(--black);
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto;
+}
+/* ========================= */
+/* MOCHI MARQUEE */
+/* ========================= */
+.mochi-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      #FFF0F0,
+      #ffe6e6
+    );
+  position: relative;
+}
+.mochi-marquee2 {
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      #FFF0F0,
+      #ffe6e6
+    );
+  position: relative;
+}
+.mochi-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation:
+    mochiRolling 20s linear infinite;
+}
+.mochi-item {
+  flex-shrink: 0;
+  width: clamp(120px, 18vw, 220px);
+  margin:
+    0 clamp(1rem, 2vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mochi-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+  filter:
+    drop-shadow(
+      0 15px 25px rgba(0,0,0,0.08)
+    );
+}
+
+.mochi-item img:hover {
+  transform:
+    translateY(-10px)
+    scale(1.08);
+  filter:
+    drop-shadow(
+      0 20px 35px rgba(241,3,3,0.18)
+    );
+}
+
+@keyframes mochiRolling {
+
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 1024px) {
+
+  .mochi-track {
+    animation-duration: 16s;
+  }
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+  .mochi-marquee {
+    padding:
+      2rem 0;
+  }
+
+  .mochi-track {
+    animation-duration: 13s;
+  }
+
+  .mochi-item {
+    width: 120px;
+    margin: 0 0.8rem;
+  }
+
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+/* ========================= */
+
+@media (max-width: 480px) {
+
+  .mochi-item {
+    width: 95px;
+    margin: 0 0.5rem;
+  }
+  .mochi-track {
+    animation-duration: 10s;
+  }
+
+}
+/* ─── BRAND STORY ─── */
+#brand {
+  background: var(--off-white);
+}
+
+.brand-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center;
+}
+
+.brand-visual {
+  position: relative;
+}
+
+.brand-circle-bg {
+  width: 380px; height: 380px; border-radius: 50%;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+.brand-circle-bg img {
+  width: 70%; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.25));
+  animation: logoFloat 5s ease-in-out infinite;
+  margin-top: -30px;
+}
+
+.brand-circle-dots {
+  position: absolute; inset: -20px;
+  border: 2px dashed rgba(241,3,3,0.2);
+  border-radius: 50%;
+  animation: spinRing 20s linear infinite;
+}
+
+@keyframes spinRing { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.brand-text h2 {
+  font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 2rem; color: var(--black);
+  margin-bottom: 1.5rem; line-height: 1.4;
+}
+
+.brand-text h2 span { color: var(--red); }
+
+.brand-text p {
+  font-size: 0.98rem; color: #555;
+  line-height: 1.9; margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.brand-highlights {
+  display: flex; gap: 2rem; margin-top: 2rem;
+}
+
+.highlight-item {
+  text-align: center;
+}
+
+.highlight-num {
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 2rem; color: var(--red);
+  display: block;
+}
+
+.highlight-label {
+  font-size: 0.78rem; color: var(--gray);
+  font-weight: 400; letter-spacing: 0.05em;
+}
+
+/* ─── MENU ─── */
+#menu {
+  background: var(--white);
+}
+
+.menu-inner {
+  max-width: 1200px; margin: 0 auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.menu-card {
+  background: var(--white);
+  border: 1.5px solid #F0F0F0;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(241,3,3,0.12);
+  border-color: rgba(241,3,3,0.2);
+}
+
+.menu-card-top {
+  background: #FFF0F0;
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  font-size: 5rem;
+}
+
+.menu-card-top.dark { background: var(--black); }
+
+.menu-card-badge {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--red); color: white;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 0.3rem 0.7rem; border-radius: 50px;
+  letter-spacing: 0.05em;
+}
+
+.menu-card-body {
+  padding: 1.5rem;
+}
+
+.menu-card-name {
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 1.15rem; color: var(--black);
+  margin-bottom: 0.5rem;
+}
+
+.menu-card-desc {
+  font-size: 0.85rem; color: var(--gray);
+  line-height: 1.7; font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.menu-card-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+
+.tag {
+  background: #FFF0F0; color: var(--red);
+  font-size: 0.72rem; font-weight: 500;
+  padding: 0.25rem 0.7rem; border-radius: 50px;
+  border: 1px solid rgba(241,3,3,0.15);
+}
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  margin-bottom: 4rem;
+}
+.menu-tab {
+  border: none;
+  background: #fff0f0;
+  color: var(--red);
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-family: 'Jalnan', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.menu-tab.active {
+  background: var(--red);
+  color: white;
+  box-shadow:
+    0 10px 30px rgba(241,3,3,0.25);
+}
+.menu-tab:hover {
+  transform: translateY(-2px);
+}
+.menu-group {
+  display: none;
+  animation: fadeMenu 0.5s ease;
+}
+.menu-group.active {
+  display: block;
+}
+@media (max-width:768px){
+
+  .menu-tabs{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:30px;
+      overflow-x:auto;
+      padding:0 16px;
+      -webkit-overflow-scrolling:touch;
+  }
+  .menu-tabs::-webkit-scrollbar{
+      display:none;
+  }
+  .menu-tab.active{
+      box-shadow: none;
+  }
+  .menu-tab{
+      flex:none;
+      white-space:nowrap;
+      padding:12px 24px;
+      font-size:14px;
+      margin-bottom:1rem;
+      margin-top: 1rem;
+  }
+}
+@keyframes fadeMenu {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* 메뉴 끝 */
+
+
+/* ========================= */
+/* 한입 대왕모찌 슬라이드 */
+/* ========================= */
+/* 
+.slide{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+    background:#fff;
+}
+
+/* ========================= */
+/* 배경 */
+/* ========================= */
+/* 
+.bg{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:100%;
+    height:auto;
+    transform:translate(-50%,-50%);
+    animation:bgZoom 8s ease-out forwards;
+}
+
+@media (max-width:768px){
+
+    .bg{
+        width:200%;
+    }
+
+}
+
+@keyframes bgZoom{
+
+    from{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+    to{
+        transform:translate(-50%,-50%) scale(1.08);
+    }
+
+}
+
+/* ========================= */
+/* 슬라이드 */
+/* ========================= */
+/*
+
+.slide{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+    background:#fff;
+}
+
+/* ========================= */
+/* 배경 */
+/* ========================= */
+/*
+.bg{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:100%;
+    height:auto;
+    transform:translate(-50%,-50%);
+    animation:bgZoom 8s ease-out forwards;
+}
+
+@media (max-width:768px){
+
+    .bg{
+        width:200%;
+    }
+
+}
+
+@keyframes bgZoom{
+
+    from{
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+    to{
+        transform:translate(-50%,-50%) scale(1.08);
+    }
+
+}
+
+/* ========================= */
+/* 왼쪽 */
+/* ========================= */
+/*
+.left{
+    position:absolute;
+    left:0%;
+    top:3%;
+    width:clamp(800px,100vw,1500px);
+
+    animation:leftSlide 2s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes leftSlide{
+
+    0%{
+        transform:translateX(-150%) rotate(-10deg);
+    }
+
+    80%{
+        transform:translateX(30px) rotate(3deg);
+    }
+
+    100%{
+        transform:translateX(0) rotate(0deg);
+    }
+
+}
+@keyframes idleLeft{
+
+    0%{
+        transform:translateY(0) scale(1) rotate(-2deg);
+    }
+
+    25%{
+        transform:translateY(-8px) scale(1.08) rotate(-5deg);
+    }
+
+    50%{
+        transform:translateY(-14px) scale(1.12) rotate(0deg);
+    }
+
+    75%{
+        transform:translateY(-6px) scale(1.06) rotate(5deg);
+    }
+
+    100%{
+        transform:translateY(0) scale(1) rotate(-2deg);
+    }
+
+}
+/* ========================= */
+/* 오른쪽 */
+/* ========================= */
+/*
+.right{
+    position:absolute;
+    right:3%;
+    width:clamp(500px,100vw,1300px);
+
+    animation:rightSlide 2s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes rightSlide{
+
+    0%{
+        transform:translateX(150%) rotate(10deg);
+    }
+
+    80%{
+        transform:translateX(-30px) rotate(-3deg);
+    }
+
+    100%{
+        transform:translateX(0) rotate(0deg);
+    }
+
+}
+@keyframes idleRight{
+
+    0%{
+        transform:translateY(-8px) scale(1.10) rotate(4deg);
+    }
+
+    25%{
+        transform:translateY(0) scale(1.03) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(8px) scale(1) rotate(-4deg);
+    }
+
+    75%{
+        transform:translateY(0) scale(1.05) rotate(0deg);
+    }
+
+    100%{
+        transform:translateY(-8px) scale(1.10) rotate(4deg);
+    }
+
+}
+
+/* ========================= */
+/* 이미지 */
+/* ========================= */
+/*
+.left img,
+.right img{
+
+    width:100%;
+    height:auto;
+    display:block;
+
+    filter:drop-shadow(0 0 0 rgba(0,0,0,0));
+
+    animation:
+        shadow 1.2s ease forwards,
+        idleMotion 4.5s ease-in-out 2.2s infinite;
+
+}
+
+
+/* ========================= */
+/* 그림자 */
+/* ========================= */
+/*
+@keyframes shadow{
+
+    from{
+        filter:drop-shadow(0 0 0 rgba(0,0,0,0));
+    }
+
+    to{
+        filter:drop-shadow(0 30px 40px rgba(0,0,0,.25));
+    }
+
+}
+
+/* ========================= */
+/* 계속 반복 */
+/* ========================= */
+/*
+@keyframes idleMotion{
+
+    0%{
+        transform:translateY(0) scale(1) rotate(0deg);
+    }
+
+    20%{
+        transform:translateY(-8px) scale(1.05) rotate(-4deg);
+    }
+
+    40%{
+        transform:translateY(-14px) scale(1.12) rotate(0deg);
+    }
+
+    60%{
+        transform:translateY(-8px) scale(1.05) rotate(4deg);
+    }
+
+    80%{
+        transform:translateY(-3px) scale(1.02) rotate(-2deg);
+    }
+
+    100%{
+        transform:translateY(0) scale(1) rotate(0deg);
+    }
+
+}
+
+/* ========================= */
+/* 모바일 */
+/* ========================= */
+/*
+@media (max-width:768px){
+
+    .slide{
+        min-height:60vh;
+    }
+
+    .left{
+        left:0%;
+        top:30%;
+        width:120vw;
+    }
+
+    .right{
+        right:2%;
+        top:-1%;
+        width:100vw;
+    }
+
+} */
+
+/* ========================= */
+/* STORY SLIDER */
+/* ========================= */
+
+#story-slide{
+  padding:7rem 0;
+  background:#ffffff;
+}
+/* 바깥 */
+.story-slider{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  cursor:grab;
+  -webkit-overflow-scrolling:touch;
+}
+/* 스크롤바 제거 */
+.story-slider::-webkit-scrollbar{
+  display:none;
+}
+.story-slider{
+  scrollbar-width:none;
+}
+/* 실제 트랙 */
+.story-track{
+  display:inline-flex;
+  gap:24px;
+  padding:30px 32px 10px;
+  width:max-content;
+}
+/* 카드 */
+.story-card{
+  width:340px;
+  flex:none;
+  border-radius:28px;
+  overflow:hidden;
+  background:white;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+  transition:.35s;
+}
+/* 큰 카드 */
+.story-card.large{
+  width:620px;
+}
+/* 이미지 */
+.story-card img{
+  width:100%;
+  height: 100%;
+  object-fit:cover;
+  display:block;
+}
+/* hover */
+.story-card:hover{
+  transform:translateY(-10px);
+}
+.story-card:hover img{
+  transform:scale(1.04);
+}
+/* 모바일 */
+@media(max-width:768px){
+  .story-card{
+    width:78vw;
+  }
+  .story-card.large{
+    width:88vw;
+  }
+}
+/* 바깥 컨테이너 */
+.story-container{
+  position:relative;
+}
+/* 카드에 가상 요소(::after)로 빛줄기 만들기 */
+.story-card {
+  /* ... 기존 코드 그대로 ... */
+  position: relative; /* 기준점 설정 */
+}
+.story-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%; /* 처음에 왼쪽 밖에 숨겨둠 */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: skewX(-20deg); /* 빛줄기를 약간 비스듬하게 */
+  transition: none;
+}
+/* 호버했을 때 빛줄기가 슥 지나감 */
+.story-card:hover::after {
+  left: 150%;
+  transition: left 0.7s ease-in-out;
+}
+/* ========================= */
+/* 운영 안내 */
+/* ========================= */
+
+#operation-info{
+  background:#fff8f8;
+  padding:7rem 2rem;
+}
+.operation-grid{
+  max-width:1200px;
+  margin:4rem auto 2rem;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+}
+.operation-card{
+  background:white;
+  border-radius:24px;
+  padding:3rem 2rem;
+  text-align:center;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.05);
+  transition:all .3s ease;
+}
+.operation-card:hover{
+  transform:translateY(-8px);
+}
+.operation-icon{
+  width:74px;
+  height:74px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 1.5rem;
+  font-size:1.8rem;
+}
+.operation-icon.orange{
+  background:#ffe8e8;
+  color:#ff0000;
+}
+.operation-icon.red{
+  background:#ffe8e8;
+  color:#ff0000;
+}
+.operation-icon.green{
+  background:#ffe8e8;
+  color:#ff0000;
+}
+.operation-card h3{
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size:1.2rem;
+  margin-bottom:0.8rem;
+}
+.operation-card p{
+  color:#ff0000;
+  line-height:1.7;
+  font-size:0.95rem;
+}
+/* CTA */
+.operation-cta{
+  max-width:1200px;
+  margin:3rem auto 0;
+  background:white;
+  border-radius:28px;
+  padding:2rem 2.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.05);
+}
+
+.operation-cta h3{
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size:1.2rem;
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  margin-bottom:0.7rem;
+  color:#ff0000;
+}
+.operation-cta p{
+  color:#666;
+}
+.operation-btn{
+  background:linear-gradient(
+    135deg,
+    
+    #fd1313,
+    #ff5252,
+    #fd1313,
+    #ff5252
+  );
+  color:white;
+  padding:1rem 2rem;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  gap:0.7rem;
+  font-weight:700;
+  transition:all .3s ease;
+}
+.operation-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:
+    0 10px 25px rgba(255,94,58,.3);
+}
+
+/* ========================= */
+/* 모바일 */
+/* ========================= */
+
+@media (max-width:768px){
+
+  .operation-grid{
+    grid-template-columns:1fr;
+  }
+
+  .operation-cta{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1.5rem;
+  }
+
+  .operation-btn{
+    width:100%;
+    justify-content:center;
+  }
+
+}
+
+/* ─── INSTAGRAM FEED ─── */
+#instagram {
+  background: var(--off-white);
+  padding: 7rem 2rem;
+}
+.insta-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.insta-card {
+  background: var(--white);
+  border: 1px solid #EFEFEF;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.insta-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(241, 3, 3, 0.1);
+  border-color: rgba(241, 3, 3, 0.15);
+}
+/* 상단 헤더 프로필 영역 */
+.insta-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--white);
+}
+.insta-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.insta-profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(241, 3, 3, 0.15);
+}
+.insta-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.insta-user-info .username {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--black);
+}
+.insta-user-info .audio-info {
+  font-size: 0.72rem;
+  color: var(--gray);
+  font-weight: 300;
+}
+.insta-follow-btn {
+  background: #0095F6;
+  color: white !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.insta-follow-btn:hover {
+  background: #1877F2;
+}
+/* 미디어 뷰포트 영역 (인스타 기본 4:5 릴스 비율 적용) */
+.insta-media-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 125%; 
+  background: #111;
+  overflow: hidden;
+  cursor: pointer;
+}
+.insta-media-wrap video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 중앙 재생 아이콘 가상 오버레이 */
+.insta-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.15);
+  color: white;
+  font-size: 3.2rem;
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 2;
+}
+.insta-card:hover .insta-play-overlay {
+  transform: scale(1.08);
+}
+/* 하단 텍스트 정보 자막 스타일 (리니모찌 테마 적용) */
+.insta-text-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+  color: white;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.insta-text-overlay p {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.insta-text-overlay p span {
+  font-family: 'Jalnan', sans-serif;
+  font-size: 1.15rem;
+  color: #ffb9b9; /* 부드러운 리니 핑크 포커스 효과 */
+}
+/* 하단 액션 버튼 인터랙션 영역 */
+.insta-card-footer {
+  padding: 16px 18px;
+  background: var(--white);
+}
+.insta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.35rem;
+  color: #262626;
+  margin-bottom: 10px;
+}
+.left-actions {
+  display: flex;
+  gap: 16px;
+}
+.left-actions i, .insta-actions > i {
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.left-actions i:hover, .insta-actions > i:hover {
+  transform: scale(1.12);
+}
+.left-actions i:first-child:hover {
+  color: var(--red); /* 하트 호버 시 레드 피드백 */
+}
+.insta-likes {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* 모바일 전용 반응형 레이아웃 구성 */
+@media (max-width: 768px) {
+  #instagram {
+    padding: 4rem 1.5rem;
+  }
+  .insta-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+/* ─── FRANCHISE COST ─── */
+#cost {
+  position: relative;
+  overflow: hidden;
+  padding:
+    clamp(5rem, 10vw, 8rem)
+    1.5rem;
+  background: #ffffff;
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.cost-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========================= */
+/* 글씨 흰색 */
+/* ========================= */
+
+#cost .section-title,
+#cost .section-desc,
+#cost .cost-item-title,
+#cost .cost-item-desc,
+#cost .cost-total-label {
+  color: white;
+}
+
+/* ========================= */
+/* 카드 반투명 */
+/* ========================= */
+
+.cost-table,
+.cost-item,
+.cost-total {
+  background:
+    rgba(255,255,255,0.08);
+
+  backdrop-filter:
+    blur(12px);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+}
+/* ========================= */
+/* 반응형 */
+/* ========================= */
+
+@media (max-width: 768px) {
+  #cost {
+    padding:
+      4rem 1rem;
+  }
+
+}
+#cost .section-title { color:#f10303; }
+#cost .section-desc { color: #f10303; }
+.cost-inner {
+  max-width: 960px; margin: 0 auto;
+}
+.cost-table-wrap {
+  background: #ffe7e7f5;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.cost-table-header {
+  background: var(--red);
+  padding: 2rem 2rem;
+  font-family: 'Jalnan', sans-serif;
+  font-size: 1rem; color: rgb(255, 255, 255);
+  display: grid; grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 1rem;
+}
+.cost-row {
+  display: grid; grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 1rem;
+  padding: 1.2rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.068);
+  align-items: center;
+  transition: background 0.2s;
+}
+.cost-row:hover { background: rgba(255, 255, 255, 0.459); }
+.cost-row:last-child { border-bottom: none; }
+.cost-name {
+  font-weight: 500; font-size: 0.95rem;
+}
+.cost-name small {
+  display: block;
+  font-size: 0.75rem; color: #333333;
+  margin-top: 2px; font-weight: 300;
+}
+.cost-required {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  text-align: center;
+  width: fit-content;
+}
+.cost-required.yes { background: rgba(255, 0, 0, 0.2); color: #350000; }
+.cost-required.case { background: rgba(255,200,0,0.15); color: #422f01; }
+
+.cost-amount {
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 1rem; color: #333333;
+  text-align: right;
+}
+.cost-total {
+  background: rgba(241,3,3,0.08);
+  padding: 1.5rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(241,3,3,0.2);
+}
+.cost-total-label {
+  font-family: 'Jalnan', sans-serif;
+  font-size: 1rem; color: #333333;
+}
+.cost-total-amount {
+  position: relative;
+  display: inline-block;
+  font-family: 'Jalnan', sans-serif;
+  font-size: 1.8rem;
+  background: linear-gradient(
+    120deg,
+    #ff1f1f 0%,
+    #ff1f1f 40%,
+    #ffffff 50%,
+    #ff1f1f 60%,
+    #ff1f1f 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShine 2.5s linear infinite;
+}
+@keyframes textShine {
+
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+.cost-note {
+  margin-top: 1.5rem;
+  font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  line-height: 1.8; text-align: center;
+}
+
+#cost .section-title{
+    color:#111 !important;
+}
+
+#cost .section-desc {
+  color:#555;
+}
+.stores{
+    width:90%;
+    margin: auto;
+}
+
+.stores h2{
+    text-align:center;
+}
+
+.slider{
+    position:relative;
+    overflow:hidden;
+}
+
+.slider-track{
+    display:flex;
+    gap:20px;
+    transition:transform .5s ease;
+}
+
+.store-card{
+    flex: 0 0 calc(50% - 10px);
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.store-card img{
+    width:100%;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    display:block;
+}
+
+.store-info{
+    padding:20px;
+}
+
+.store-info h3{
+    margin-bottom:8px;
+}
+
+.store-prev,
+.store-next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    cursor:pointer;
+    box-shadow:0 5px 10px rgba(0,0,0,.2);
+    z-index:10;
+}
+
+.store-prev{
+    left:10px;
+}
+
+.store-next{
+    right:10px;
+}
+
+/* 모바일 */
+
+.slider-track{
+    display:flex;
+    gap:20px;
+}
+
+.store-card{
+    flex:0 0 calc(50% - 10px);
+}
+
+@media (max-width:768px){
+
+    .slider-track{
+        gap:16px;
+    }
+
+    .store-card{
+        flex:0 0 100%;
+    }
+
+}
+/* ========================= */
+/* ROLLING TEXT BANNER */
+/* ========================= */
+
+.rolling-banner {
+  width: 100%;
+  overflow: hidden;
+  border-top:
+    1px solid rgba(255,0,0,0.08);
+  border-bottom:
+    1px solid rgba(255,0,0,0.08);
+  padding:
+    0.9rem 0;
+  white-space: nowrap;
+}
+.rolling-track {
+  display: flex;
+  width: max-content;
+  animation:
+    rollingText 24s linear infinite;
+}
+.rolling-track span {
+  font-family: 'Jalnan', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.45em;
+  color: #ff5a6b;
+  text-transform: uppercase;
+  margin-right: 4rem;
+}
+
+@keyframes rollingText {
+
+  0% {
+    transform:
+      translateX(0);
+  }
+
+  100% {
+    transform:
+      translateX(-50%);
+  }
+}
+@media (max-width: 768px) {
+
+  .rolling-track span {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    margin-right: 2rem;
+  }
+
+}
+
+
+/* ─── FRANCHISE CTA ─── */
+#franchise {
+  background: hwb(0 92% 2%);
+  color: white;
+  text-align: center;
+}
+#franchise .section-title {
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+.franchise-inner {
+  max-width: 700px; margin: 0 auto;
+}
+#franchise .section-tag { color: rgba(255, 0, 0, 0.6); }
+#franchise .section-title { color: var(--red); margin-bottom: 1rem; }
+#franchise .section-desc { color: rgba(255, 0, 0, 0.7); margin-bottom: 3rem; }
+.franchise-form {
+  background: rgba(255, 255, 255, 0.349);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1rem;
+}
+.form-group {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.form-group label {
+  font-size: 0.8rem; font-weight: 500;
+  color: rgba(255, 0, 0, 0.8);
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(248, 2, 2, 0.12);
+  border: 1px solid rgba(255, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  color: rgba(255, 0, 0, 0.35);
+  font-size: 0.9rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 0, 0, 0.35);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(255, 206, 206, 0.6);
+  background: rgba(255, 184, 184, 0.18);
+}
+.form-group select option {
+  background: #C00000; color: white;
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%;
+  background: white;
+  color: var(--red);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 1rem;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.form-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+}
+@media (max-width:768px){
+
+  .franchise-form{
+    padding: 1.2rem;
+}
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    width:100%;
+    box-sizing:border-box;
+  }
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#franchise .section-title {
+  color: #111 !important;
+}
+#franchise .section-desc {
+  color:#555;
+}
+/* 웨이브 효과 */
+.wave{
+    width:100%;
+    height:70px;
+    overflow:hidden;
+    line-height:0;
+}
+.wave svg{
+    width:100%;
+    height:100%;
+    display:block;
+}
+.parallax use{
+    animation: moveWave 5s linear infinite;
+}
+.parallax use:nth-child(2){
+    animation-duration: 8s;
+}
+.parallax use:nth-child(3){
+    animation-duration: 11s;
+}
+@keyframes moveWave{
+    from{
+        transform:translate3d(-90px,0,0);
+    }
+    to{
+        transform:translate3d(85px,0,0);
+    }
+}
+
+
+/* ─── CONTACT ─── */
+#contact {
+  background: var(--off-white);
+}
+.contact-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.contact-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1.5px solid #F0F0F0;
+  transition: all 0.25s;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(241,3,3,0.2);
+  box-shadow: 0 10px 30px rgba(241,3,3,0.08);
+}
+.contact-icon {
+  width: 56px; height: 56px;
+  background: #FFF0F0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.5rem;
+  color: var(--red);
+}
+.contact-label {
+  font-size: 0.75rem; color: var(--red);
+  font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.contact-value {
+    font-family:    
+    'Jalnan',
+    'Pretendard',
+    'Noto Sans KR',
+    sans-serif;
+  font-size: 1rem; color: var(--black);
+  margin-bottom: 0.3rem;
+}
+.contact-detail {
+  font-size: 0.82rem; color: var(--gray);
+  font-weight: 300; line-height: 1.6;
+}
+/* ─── FOOTER ─── */
+footer {
+  background: var(--red);
+  color: rgba(255,255,255,0.35);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  width: 80px; margin: 0 auto 1.5rem;
+}
+.footer-links {
+  display: flex; justify-content: center; gap: 2rem;
+  list-style: none; margin-bottom: 1.5rem;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.82rem; transition: color 0.2s;
+}
+.footer-links a:hover { color: #ffffff; }
+.footer-copy {
+  font-size: 0.78rem; line-height: 1.8;
+}
+/* ─── SPOON CURSOR (right side custom) ─── */
+.spoon-cursor-area {
+  cursor: url("data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABgADASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAEFAgQGAwcI/8QASxABAAIBAgQDAwkFBQYDBwUAAAECAwQRBSExQRJRYQYTcSIygZGhscHR8BQjQlLhB2JygpIVM0NTovEkssIINVRjg5OzFjQ2c6P/xAAcAQEAAgMBAQEAAAAAAAAAAAAAAQUDBAYHAgj/xAA6EQEAAgECAwUGBQMEAQUBAAAAAQIDBBEFITEGEkFRYRMicZGx0YGhweHwFCMyB0JS8TMVQ2JyspL/2gAMAwEAAhEDEQA/APxkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD10+nzai/gwYrXnvtHT4+RM7dU1rNp2rG8vIdHw/2T12eIvnmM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48FMf+MOf1nFNVq+WW3Ly6QAMqvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/Z") 16 16, auto;
+}
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1; transform: translateY(0);
+}
+/* ─── MOBILE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .brand-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .brand-circle-bg { width: 260px; height: 260px; margin: 0 auto; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .cost-table-header, .cost-row { grid-template-columns: 1.5fr 1fr; }
+  .cost-table-header span:last-child,
+  .cost-row .cost-amount { display: none; }
+  section { padding: 4rem 1.5rem; }
+}
+
+/* ========================= */
+/* HAMBURGER */
+/* ========================= */
+
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 200;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: white;
+  margin: 6px auto;
+  transition: 0.3s ease;
+}
+
+
+@media (max-width: 768px) {
+
+  nav {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    padding: 0 1.2rem;
+  }
+
+  /* 햄버거 왼쪽 고정 */
+  .hamburger {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 300;
+  }
+  /* 로고 중앙 */
+  .nav-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .nav-logo img {
+    width: 160px;
+  }
+  /* desktop 메뉴 숨김 */
+  .nav-links {
+    margin-right: 0;
+  }
+}
+/* ========================= */
+/* MOBILE NAV 햄버거 메뉴 */
+/* ========================= */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    rgba(255, 0, 0, 0.432);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 140;
+}
+.nav-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 768px) {
+
+  nav {
+    height: 80px;
+    padding: 0 1.2rem;
+  }
+  .hamburger {
+    display: block;
+  }
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 70%;
+    max-width: 340px;
+    height: calc(100vh - 80px);
+    background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.986) 0%,
+      rgba(255, 255, 255, 0.993) 100%
+    );
+
+    backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-top: 4rem;
+    padding-left: 3rem;
+    gap: 1.2rem;
+    margin: 0;
+    list-style: none;
+    z-index: 150;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    border-right:
+    1px solid rgba(255,255,255,0.08);
+    box-shadow:
+    0 0 40px rgba(0,0,0,0.35);
+  }
+  .nav-links.active {
+    transform: translateX(0);
+  }
+  .nav-links a {
+    position: relative;
+    color: #ff2d2d;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: 0.25s ease;
+    margin-top: 30px;
+  }
+  .nav-links li{
+    margin-top: 10px;
+  }
+.nav-links a:hover {
+  color: #ff1f1f;
+  transform: scale(1.03);
+}
+  .nav-links li {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: 0.4s ease;
+}
+.nav-links.active li {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav-cta {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(
+      135deg,
+      #ff4d4d,
+      #ff1f1f
+    );
+  color: white !important;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow:
+    0 10px 25px rgba(255,0,0,0.25);
+}
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.mobile-menu-footer {
+  width: 100%;
+  margin-top: auto;
+  margin-left: -30px;
+  border-top:
+    1px solid rgba(255,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 50px;
+}
+.mobile-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.6rem;
+  font-weight: 500;
+  transition: 0.25s ease;
+  margin-left: 10px;
+}
+.mobile-contact:hover i {
+  background:
+    #ff2d2d;
+  color: white;
+}
+.mobile-contact i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background:
+    rgba(255,0,0,0.08);
+  color: #ff2d2d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.95rem;
+  transition: 0.8s ease;
+  transform: none !important;
+}
+.mobile-contact,
+.mobile-contact:hover {
+  text-decoration: none;
+}
+}
+/* ========================= */
+/* DESKTOP */
+/* ========================= */
+
+@media (min-width: 769px) {
+  .mobile-menu-footer {
+    display: none;
+  }
+}
+
+/* ========================= */
+/* FLOATING BUTTONS */
+/* ========================= */
+
+.floating-buttons {
+  position: fixed;
+  right: 2rem;
+  bottom: 3rem;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 2.0rem;
+  text-align: center;
+  align-items: center;
+  margin-right: 30px;
+}
+/* 모바일 */
+@media (max-width: 768px) {
+
+  .floating-buttons {
+  margin-bottom: 10px;
+  gap: 1.0rem;
+  }
+}
+.floating-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    all 0.3s ease;
+}
+
+/* 창업문의 버튼 */
+.floating-contact {
+  flex-direction: column;
+  background:
+    linear-gradient(
+      135deg,
+      #ff4d4d,
+      #ff1f1f
+    );
+
+  color: white;
+  box-shadow:
+    0 12px 30px rgba(255,0,0,0.3);
+}
+
+.floating-contact span {
+  margin: 0;
+  line-height: 1.2;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.floating-contact i {
+  font-size: 3rem;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .floating-contact i {
+    font-size: 1.1rem;
+  }
+}
+/* 위로 가기 버튼 */
+.floating-top {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.12);
+}
+.floating-top i {
+  margin: 0;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ff2d2d;
+  font-size: 2rem;
+}
+/* 모바일 */
+@media (max-width: 768px) {
+
+  .floating-top i {
+    font-size: 1.1rem;
+  }
+}
+.floating-top:hover{
+  transform:
+    translateY(-4px);
+  color: white;
+}
+.floating-btn:hover {
+  transform:
+    translateY(-4px)
+    scale(1.05);
+}
+@media (max-width: 768px) {
+  .floating-buttons {
+    right: 1rem;
+    bottom: 1rem;
+  }
+  .floating-btn {
+    width: 56px;
+    height: 56px;
+  }
+    .floating-top {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ========================= */
+/* BRAND SWITCHER */
+/* ========================= */
+
+.brand-switcher {
+  position: fixed;
+  left: 3em;
+  bottom: 3rem;
+  z-index: 999;
+  display: flex;
+  gap: 0.8rem;
+}
+.brand-btn {
+
+  padding:
+    0.9rem 1.4rem;
+  border-radius: 999px;
+  background:
+    rgba(255,255,255,0.14);
+  backdrop-filter:
+    blur(18px);
+  -webkit-backdrop-filter:
+    blur(18px);
+  border:
+    1px solid rgba(255,255,255,0.22);
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.12);
+  transition:
+    all 0.3s ease;
+    text-shadow:
+    0 1px 8px rgba(0,0,0,0.18);
+}
+.brand-btn.active {
+  background:
+    linear-gradient(
+      135deg,
+      #ff5a5a,
+      #ff2d2d
+    );
+
+  box-shadow:
+    0 10px 24px rgba(255,0,0,0.25);
+}
+.brand-btn:hover {
+  transform:
+    translateY(-3px);
+  color: var(--red);
+  background:
+    rgba(255,255,255,0.14);
+}
+@media (max-width: 768px) {
+
+  .brand-switcher {
+   display: none;
+  }
+
+  .brand-btn {
+    font-size: 0.72rem;
+    padding:
+      0.7rem 1rem;
+  }
+
+}
+
+/* 기본 텍스트 폰트 고정 */
+body, input, select, textarea, button {
+  font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
+}
+
+/* 잘난체 타이틀 폰트 고정 */
+.nav-logo-text,
+.hero-title,
+.hero-content h1,
+.section-title,
+.brand-text h2,
+.menu-card-name,
+.menu-tab,
+.operation-card h3,
+.operation-cta h3,
+.cost-total-label,
+.cost-total-amount,
+.rolling-track span,
+.form-submit {
+  font-family: 'Jalnan', 'Pretendard', sans-serif;
+}
+
+
+/* ===================================================================== */
+/* ✦ LINI FUN FX — 추가 효과 (기존 레이아웃/이미지/규격은 건드리지 않음) ✦ */
+/* ===================================================================== */
+
+/* 1. 로딩 인트로 */
+.fx-loader{
+  position:fixed; inset:0; z-index:99999;
+  background:radial-gradient(circle at 50% 45%, #ff4d4d 0%, #f10303 60%, #c00000 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4rem;
+  transition:clip-path .9s cubic-bezier(.77,0,.18,1), opacity .4s ease .7s;
+  clip-path:circle(150% at 50% 50%);
+}
+.fx-loader.done{ clip-path:circle(0% at 50% 50%); opacity:0; pointer-events:none; }
+.fx-loader img{
+  width:min(220px,50vw);
+  animation:fxLoaderBounce .9s cubic-bezier(.28,.84,.42,1) infinite;
+  filter:drop-shadow(0 18px 20px rgba(0,0,0,.25));
+  transform-origin:50% 100%;
+}
+.fx-loader-text{
+  font-family:'Jalnan','Pretendard',sans-serif; color:#fff; font-size:1.1rem; letter-spacing:.15em;
+}
+.fx-loader-text i{ display:inline-block; font-style:normal; animation:fxDotJump 1s ease-in-out infinite; }
+.fx-loader-text i:nth-child(2){ animation-delay:.12s } .fx-loader-text i:nth-child(3){ animation-delay:.24s }
+.fx-loader-text i:nth-child(4){ animation-delay:.36s } .fx-loader-text i:nth-child(5){ animation-delay:.48s }
+.fx-loader-text i:nth-child(6){ animation-delay:.6s }  .fx-loader-text i:nth-child(7){ animation-delay:.72s }
+@keyframes fxLoaderBounce{
+  0%  { transform:translateY(0) scale(1.15,.85); }
+  30% { transform:translateY(-60px) scale(.92,1.08); }
+  50% { transform:translateY(-75px) scale(1,1); }
+  80% { transform:translateY(0) scale(1.05,.95); }
+  100%{ transform:translateY(0) scale(1.15,.85); }
+}
+@keyframes fxDotJump{ 0%,100%{transform:translateY(0)} 40%{transform:translateY(-8px)} }
+
+/* 2. 상단 스크롤 진행바 (모찌가 따라감) */
+.fx-progress{
+  position:fixed; top:0; left:0; height:4px; width:100%; z-index:1001;
+  background:linear-gradient(90deg,#ffb9b9,#ff2d2d,#ffb9b9);
+  background-size:200% 100%;
+  transform-origin:0 50%; transform:scaleX(0);
+  animation:fxBarFlow 2s linear infinite;
+  pointer-events:none;
+}
+@keyframes fxBarFlow{ to{ background-position:-200% 0; } }
+
+/* 3. 클릭 팡! 파티클 + 커서 반짝이 */
+.fx-particle{
+  position:fixed; left:0; top:0; z-index:100000; pointer-events:none;
+  font-size:16px; line-height:1; will-change:transform,opacity;
+  user-select:none;
+}
+.fx-trail{
+  position:fixed; left:0; top:0; z-index:100000; pointer-events:none;
+  width:10px; height:10px; border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#ffb9b9 45%,rgba(255,45,45,0) 72%);
+  animation:fxTrail .7s ease-out forwards;
+}
+@keyframes fxTrail{
+  from{ opacity:.95; scale:1; }
+  to  { opacity:0; scale:.2; translate:0 14px; }
+}
+
+/* 4. 히어로 — 슬라이드 바뀔 때 텍스트 쫀득 등장 */
+.hero-slide.active .hero-tag{ animation:fxTagDrop .8s cubic-bezier(.34,1.56,.64,1) both; }
+.hero-slide.active .hero-content h1{ animation:fxJellyIn 1s cubic-bezier(.34,1.56,.64,1) .15s both; }
+.hero-slide.active .hero-content p{ animation:fxFadeUp .8s ease .45s both; }
+@keyframes fxTagDrop{
+  0%{ opacity:0; translate:0 -40px; scale:.6; }
+  100%{ opacity:1; translate:0 0; scale:1; }
+}
+@keyframes fxJellyIn{
+  0%  { opacity:0; scale:.6 .6; }
+  40% { opacity:1; scale:1.12 .9; }
+  60% { scale:.94 1.06; }
+  80% { scale:1.03 .98; }
+  100%{ opacity:1; scale:1 1; }
+}
+@keyframes fxFadeUp{ from{ opacity:0; translate:0 20px; } to{ opacity:1; translate:0 0; } }
+.fx-hero-canvas{
+  position:absolute; inset:0; width:100%; height:100%;
+  z-index:5; pointer-events:none;
+}
+.hero-slide img, .hero-slide video{ transition:translate .6s ease-out; }
+.hero-content{ transition:translate .6s ease-out; }
+
+/* 5. 스크롤 등장 효과 (다양한 방향) */
+[data-fx].fx-wait{ opacity:0; }
+[data-fx].fx-go{ animation-duration:.9s; animation-fill-mode:both; animation-timing-function:cubic-bezier(.22,1,.36,1); }
+[data-fx="up"].fx-go    { animation-name:fxRevealUp; }
+[data-fx="left"].fx-go  { animation-name:fxRevealLeft; }
+[data-fx="right"].fx-go { animation-name:fxRevealRight; }
+[data-fx="pop"].fx-go   { animation-name:fxRevealPop; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+[data-fx="flip"].fx-go  { animation-name:fxRevealFlip; }
+[data-fx="drop"].fx-go  { animation-name:fxRevealDrop; animation-timing-function:cubic-bezier(.34,1.56,.64,1); }
+@keyframes fxRevealUp   { from{opacity:0; translate:0 60px;} to{opacity:1; translate:0 0;} }
+@keyframes fxRevealLeft { from{opacity:0; translate:-80px 0; rotate:-4deg;} to{opacity:1; translate:0 0; rotate:0deg;} }
+@keyframes fxRevealRight{ from{opacity:0; translate:80px 0; rotate:4deg;} to{opacity:1; translate:0 0; rotate:0deg;} }
+@keyframes fxRevealPop  { 0%{opacity:0; scale:.5;} 60%{opacity:1; scale:1.06;} 100%{opacity:1; scale:1;} }
+@keyframes fxRevealFlip { from{opacity:0; rotate:x 70deg; translate:0 40px;} to{opacity:1; rotate:x 0deg; translate:0 0;} }
+@keyframes fxRevealDrop { 0%{opacity:0; translate:0 -70px; scale:1 1;} 60%{opacity:1; translate:0 0; scale:1.08 .92;} 80%{scale:.97 1.03;} 100%{opacity:1; translate:0 0; scale:1 1;} }
+
+/* 6. 섹션 타이틀 — 글자별 젤리 웨이브 */
+.fx-word{ display:inline-block; white-space:nowrap; }
+.fx-char{ display:inline-block; transform-origin:50% 100%; }
+.fx-title-go .fx-char{ animation:fxCharJelly .7s cubic-bezier(.34,1.56,.64,1) both; animation-delay:calc(var(--i) * 45ms); }
+.section-title:hover .fx-char{ animation:fxCharWave .6s ease both; animation-delay:calc(var(--i) * 35ms); }
+@keyframes fxCharJelly{
+  0%{ opacity:0; translate:0 30px; scale:.4 1.4; }
+  60%{ opacity:1; translate:0 -6px; scale:1.15 .85; }
+  100%{ opacity:1; translate:0 0; scale:1 1; }
+}
+@keyframes fxCharWave{
+  0%,100%{ translate:0 0; scale:1 1; color:inherit; }
+  40%{ translate:0 -12px; scale:.9 1.15; color:#f10303; }
+  70%{ translate:0 2px; scale:1.1 .9; }
+}
+.section-tag{ animation:fxTagShimmer 3s ease-in-out infinite; }
+@keyframes fxTagShimmer{ 0%,100%{ text-shadow:0 0 0 rgba(241,3,3,0); } 50%{ text-shadow:0 0 14px rgba(241,3,3,.45); } }
+
+/* 7. 모찌 롤링 — 호버/클릭 시 말랑 스퀴시 */
+.mochi-item{ cursor:pointer; }
+.mochi-item.fx-squish{ animation:fxSquish .7s cubic-bezier(.34,1.56,.64,1); }
+.mochi-item:nth-child(odd){ animation:fxBob 3.2s ease-in-out infinite; }
+.mochi-item:nth-child(even){ animation:fxBob 3.2s ease-in-out -1.6s infinite; }
+.mochi-item.fx-squish:nth-child(n){ animation:fxSquish .7s cubic-bezier(.34,1.56,.64,1); }
+@keyframes fxBob{ 0%,100%{ translate:0 0; rotate:-3deg; } 50%{ translate:0 -10px; rotate:3deg; } }
+@keyframes fxSquish{
+  0%{ scale:1 1; } 25%{ scale:1.25 .75; } 45%{ scale:.85 1.2; }
+  65%{ scale:1.08 .92; } 85%{ scale:.98 1.03; } 100%{ scale:1 1; }
+}
+.mochi-marquee2:hover .mochi-track{ animation-play-state:paused; }
+
+/* 8. 카드 3D 틸트 + 반짝 광택 */
+.menu-card, .insta-card, .operation-card, .contact-card, .store-card{ position:relative; }
+.store-card{ transition:transform .3s ease, box-shadow .3s ease; }
+.fx-glare{
+  position:absolute; inset:0; z-index:6; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 55%);
+  opacity:0; transition:opacity .3s ease;
+  mix-blend-mode:soft-light;
+}
+.fx-tilting .fx-glare{ opacity:1; }
+
+/* 9. 메뉴 카드 내부 디테일 */
+.menu-card-top img{ transition:scale .5s cubic-bezier(.34,1.56,.64,1), rotate .5s ease; }
+.menu-card:hover .menu-card-top img{ scale:1.1; rotate:-4deg; }
+.menu-card-badge{ animation:fxBadge 1.6s ease-in-out infinite; }
+@keyframes fxBadge{ 0%,100%{ scale:1; rotate:0deg; } 50%{ scale:1.12; rotate:6deg; } }
+.tag{ transition:translate .25s cubic-bezier(.34,1.56,.64,1), background .25s, color .25s; display:inline-block; }
+.tag:hover{ translate:0 -4px; background:var(--red); color:#fff; }
+
+/* 10. 브랜드 로고 원 — 클릭하면 모찌 폭죽 */
+.brand-circle-bg{ cursor:pointer; transition:scale .4s cubic-bezier(.34,1.56,.64,1); }
+.brand-circle-bg:hover{ scale:1.04; }
+.brand-circle-bg:active{ scale:.94; }
+.brand-circle-bg::after{
+  content:'클릭해보세요 🍡'; position:absolute; bottom:-14px; left:50%; translate:-50% 0;
+  background:#fff; color:var(--red); font-size:.75rem; font-weight:700;
+  padding:.35rem .8rem; border-radius:999px; box-shadow:0 6px 18px rgba(241,3,3,.2);
+  white-space:nowrap; animation:fxDotJump 1.8s ease-in-out infinite;
+}
+.highlight-num{ font-variant-numeric:tabular-nums; }
+
+/* 11. 운영 아이콘 흔들 */
+.operation-card:hover .operation-icon{ animation:fxWiggle .6s ease; }
+.operation-card:hover .operation-icon i{ animation:fxSpinOnce .6s ease; }
+@keyframes fxWiggle{ 0%,100%{rotate:0} 20%{rotate:-12deg} 40%{rotate:10deg} 60%{rotate:-6deg} 80%{rotate:4deg} }
+@keyframes fxSpinOnce{ from{ scale:1 } 50%{ scale:1.3 } to{ scale:1 } }
+
+/* 12. 인스타 하트 좋아요 */
+.left-actions .fa-heart.fx-liked{ color:var(--red); animation:fxHeartPop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes fxHeartPop{ 0%{ scale:1 } 40%{ scale:1.5 } 100%{ scale:1 } }
+.fx-big-heart{
+  position:absolute; left:50%; top:45%; z-index:7; pointer-events:none;
+  font-size:5rem; color:#fff; translate:-50% -50%;
+  text-shadow:0 8px 30px rgba(241,3,3,.6);
+  animation:fxBigHeart .9s ease forwards;
+}
+@keyframes fxBigHeart{
+  0%{ opacity:0; scale:.2; } 30%{ opacity:1; scale:1.2; } 50%{ scale:.95; } 70%{ opacity:1; scale:1.05; }
+  100%{ opacity:0; scale:1; translate:-50% -90%; }
+}
+
+/* 13. 롤링 배너 — 스크롤 속도에 따라 기울어짐 */
+.rolling-banner{ will-change:transform; }
+
+/* 14. 창업비용 행 — 마우스 올리면 밀림 + 강조 */
+.cost-row{ transition:background .2s, translate .3s cubic-bezier(.34,1.56,.64,1); }
+.cost-row:hover{ translate:10px 0; }
+.cost-row:hover .cost-amount{ color:var(--red); }
+
+/* 15. 자석 버튼 + 반짝이 */
+.fx-magnet{ transition:translate .25s ease-out; }
+.form-submit, .operation-btn{ position:relative; overflow:hidden; }
+.form-submit::before, .operation-btn::before{
+  content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform:skewX(-20deg);
+  animation:fxBtnShine 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes fxBtnShine{ 0%,60%{ left:-120%; } 100%{ left:160%; } }
+
+/* 16. 플로팅 문의 버튼 — 두근두근 링 */
+.floating-contact{ position:relative; }
+.floating-contact::before, .floating-contact::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border:2px solid rgba(255,45,45,.55);
+  animation:fxRing 2.2s ease-out infinite; pointer-events:none;
+}
+.floating-contact::after{ animation-delay:1.1s; }
+@keyframes fxRing{ from{ scale:1; opacity:.9; } to{ scale:1.7; opacity:0; } }
+.floating-contact i{ animation:fxIconTalk 4s ease-in-out infinite; }
+@keyframes fxIconTalk{ 0%,85%,100%{ rotate:0deg; } 88%{ rotate:-14deg; } 92%{ rotate:12deg; } 96%{ rotate:-6deg; } }
+
+/* 17. 연락처 아이콘 통통 */
+.contact-card:hover .contact-icon{ animation:fxSquish .7s cubic-bezier(.34,1.56,.64,1); }
+
+/* 18. 푸터 로고 흔들 */
+.footer-logo{ transition:rotate .4s cubic-bezier(.34,1.56,.64,1), scale .4s; }
+.footer-logo:hover{ rotate:-10deg; scale:1.15; }
+
+/* 모션 줄이기 설정을 켠 사용자 배려 */
+@media (prefers-reduced-motion: reduce){
+  .fx-loader, .fx-progress, .fx-hero-canvas, .fx-trail, .fx-particle{ display:none !important; }
+  [data-fx].fx-wait{ opacity:1 !important; }
+  *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+}
+
+
+/* ========================= */
+/* 네이버 스마트스토어 온라인 주문 */
+/* ========================= */
+.n-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; border-radius:5px;
+  background:#03C75A; color:#fff;
+  font-family:Arial, sans-serif; font-weight:900; font-size:13px; line-height:1;
+  flex:none;
+}
+.n-badge.big{ width:28px; height:28px; font-size:18px; border-radius:7px; }
+
+/* 상단 메뉴 버튼 */
+@media (min-width:769px){ .nav-links{ align-items:center; } }
+.nav-links a.nav-store{
+  display:inline-flex; align-items:center; gap:.45rem;
+  background:#03C75A; color:#fff;
+  padding:.55rem 1.1rem .55rem .6rem; border-radius:50px;
+  font-weight:700; font-size:.85rem;
+  box-shadow:0 6px 18px rgba(3,199,90,.35);
+  animation:storeNudge 3s ease-in-out infinite;
+}
+.nav-links a.nav-store .n-badge{ background:#fff; color:#03C75A; }
+.nav-links a.nav-store::after{ display:none; }
+.nav-links a.nav-store:hover{ color:#fff; background:#02b350; }
+@keyframes storeNudge{ 0%,80%,100%{ rotate:0deg; } 84%{ rotate:-4deg; } 88%{ rotate:4deg; } 92%{ rotate:-2deg; } }
+@media (max-width:768px){
+  .nav-links a.nav-store{ font-size:1.05rem; padding:.7rem 1.3rem .7rem .8rem; margin-top:30px; }
+}
+
+/* 메뉴 아래 큰 배너 */
+#online-store{ padding:0 2rem 6rem; background:var(--white); }
+.store-cta{
+  position:relative; overflow:hidden;
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:2rem;
+  padding:3.2rem 3.5rem;
+  border-radius:32px;
+  background:linear-gradient(120deg,#ff2d2d 0%,#f10303 45%,#ff5a5a 100%);
+  background-size:200% 200%;
+  animation:storeBg 6s ease infinite;
+  box-shadow:0 25px 60px rgba(241,3,3,.28);
+  color:#fff;
+  transition:translate .3s ease, box-shadow .3s ease;
+}
+.store-cta:hover{ translate:0 -6px; box-shadow:0 35px 70px rgba(241,3,3,.38); }
+@keyframes storeBg{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
+.store-cta::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.22) 0 8%,transparent 9%),
+             radial-gradient(circle at 85% 80%,rgba(255,255,255,.15) 0 12%,transparent 13%),
+             radial-gradient(circle at 60% 10%,rgba(255,255,255,.12) 0 5%,transparent 6%);
+  pointer-events:none;
+}
+.store-cta-mochis{ position:absolute; inset:0; pointer-events:none; }
+.store-cta-mochis .sm{
+  position:absolute; width:110px; height:auto;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.25));
+  animation:smFloat 4s ease-in-out infinite;
+}
+.sm1{ left:-20px; bottom:-30px; rotate:-15deg; }
+.sm2{ left:38%; top:-40px; width:80px !important; animation-delay:-1s !important; opacity:.9; }
+.sm3{ right:28%; bottom:-45px; width:90px !important; animation-delay:-2s !important; opacity:.9; }
+.sm4{ right:-25px; top:-25px; rotate:20deg; animation-delay:-3s !important; }
+@keyframes smFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -14px; } }
+.store-cta-text{ position:relative; z-index:2; padding-left:4rem; }
+.store-cta-tag{ font-size:.75rem; font-weight:700; letter-spacing:.2em; opacity:.85; }
+.store-cta-text h2{
+  font-family:'Jalnan','Pretendard',sans-serif;
+  font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.35; margin:.6rem 0 .7rem;
+}
+.store-cta-text h2 span{ color:#fff2b3; }
+.store-cta-text p{ font-size:.95rem; opacity:.9; }
+.store-cta-btn{
+  position:relative; z-index:2; overflow:hidden; flex:none;
+  display:inline-flex; align-items:center; gap:.7rem;
+  background:#fff; color:#03C75A;
+  padding:1.15rem 1.8rem 1.15rem 1.2rem; border-radius:999px;
+  font-family:'Jalnan','Pretendard',sans-serif; font-size:1.1rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+  margin-right:4rem;
+  animation:storeBtnPulse 2s ease-in-out infinite;
+  transition:scale .25s cubic-bezier(.34,1.56,.64,1);
+}
+.store-cta:hover .store-cta-btn{ scale:1.06; }
+.store-cta-btn i{ transition:translate .25s ease; }
+.store-cta:hover .store-cta-btn i{ translate:5px 0; }
+.store-cta-btn::before{
+  content:''; position:absolute; top:0; left:-120%; width:50%; height:100%;
+  background:linear-gradient(100deg,transparent,rgba(3,199,90,.18),transparent);
+  transform:skewX(-20deg); animation:fxBtnShine 2.6s ease-in-out infinite;
+}
+@keyframes storeBtnPulse{
+  0%,100%{ box-shadow:0 12px 30px rgba(0,0,0,.18), 0 0 0 0 rgba(255,255,255,.7); }
+  50%{ box-shadow:0 12px 30px rgba(0,0,0,.18), 0 0 0 12px rgba(255,255,255,0); }
+}
+@media (max-width:768px){
+  #online-store{ padding:0 1.2rem 4rem; }
+  .store-cta{ flex-direction:column; text-align:center; padding:2.6rem 1.4rem 2.2rem; gap:1.5rem; border-radius:24px; }
+  .store-cta-text{ padding-left:0; }
+  .store-cta-btn{ margin-right:0; font-size:1rem; padding:1rem 1.4rem 1rem 1rem; }
+  .store-cta-mochis .sm{ width:70px; }
+  .sm2{ width:55px !important; } .sm3{ width:60px !important; right:5%; }
+}
+
+/* 플로팅 온라인 주문 버튼 */
+.floating-store{
+  position:relative; flex-direction:column; gap:.25rem;
+  background:linear-gradient(135deg,#19d36c,#03C75A);
+  color:#fff;
+  box-shadow:0 12px 30px rgba(3,199,90,.35);
+}
+.floating-store .n-badge{ background:#fff; color:#03C75A; width:30px; height:30px; font-size:20px; border-radius:8px; }
+.floating-store span:last-child{ font-size:.72rem; font-weight:700; line-height:1.2; }
+.floating-store::before{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border:2px solid rgba(3,199,90,.55);
+  animation:fxRing 2.2s ease-out .5s infinite; pointer-events:none;
+}
+@media (max-width:768px){
+  .floating-store .n-badge{ width:20px; height:20px; font-size:13px; border-radius:5px; }
+  .floating-store span:last-child{ font-size:.55rem; }
+}
+
+
+/* 온라인 배너 — 눈 편한 버전으로 톤다운 */
+.store-cta{
+  background:linear-gradient(135deg,#fff8f8 0%,#ffeeee 100%);
+  animation:none;
+  color:var(--black);
+  border:1.5px solid rgba(241,3,3,.12);
+  box-shadow:0 14px 40px rgba(241,3,3,.08);
+}
+.store-cta:hover{ box-shadow:0 20px 50px rgba(241,3,3,.13); }
+.store-cta::before{
+  background:radial-gradient(circle at 12% 25%,rgba(255,185,185,.35) 0 7%,transparent 8%),
+             radial-gradient(circle at 88% 78%,rgba(255,185,185,.25) 0 10%,transparent 11%);
+}
+.store-cta-tag{ color:var(--red); opacity:1; }
+.store-cta-text h2{ color:var(--black); }
+.store-cta-text h2 span{ color:var(--red); }
+.store-cta-text p{ color:#777; opacity:1; }
+.store-cta-mochis .sm{ filter:drop-shadow(0 10px 14px rgba(0,0,0,.1)); }
+.store-cta-btn{
+  background:#03C75A; color:#fff;
+  animation:none;
+  box-shadow:0 10px 24px rgba(3,199,90,.25);
+}
+.store-cta-btn .n-badge{ background:#fff; color:#03C75A; }
+.store-cta-btn::before{ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); animation-duration:4s; }
+
+
+/* 온라인 배너 — 차분한 버전 (움직임 최소화) */
+.store-cta{
+  background:#fff0f0 !important; animation:none !important;
+  color:var(--black) !important;
+  border:1.5px solid rgba(241,3,3,.12);
+  box-shadow:0 12px 30px rgba(241,3,3,.08) !important;
+}
+.store-cta:hover{ translate:0 -2px !important; box-shadow:0 16px 36px rgba(241,3,3,.12) !important; }
+.store-cta::before{ display:none; }
+.store-cta-mochis .sm{ animation:none !important; opacity:.55 !important; filter:none !important; }
+.store-cta-tag{ color:var(--red); opacity:1 !important; }
+.store-cta-text h2 span{ color:var(--red) !important; }
+.store-cta-text p{ color:#666; opacity:1 !important; }
+.store-cta-btn{
+  background:#03C75A !important; color:#fff !important;
+  animation:none !important;
+  box-shadow:0 8px 20px rgba(3,199,90,.25) !important;
+}
+.store-cta-btn .n-badge{ background:#fff; color:#03C75A; }
+.store-cta-btn::before{ display:none !important; }
+.store-cta:hover .store-cta-btn{ scale:1.02 !important; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <button class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+  </button>
+
+  <a href="#" class="nav-logo">
+    <img src="images/logo_top.png">
+      <span></span> 
+  </a>
+  <div class="nav-overlay" id="navOverlay"></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#brand">브랜드 소개</a></li>
+    <li><a href="#menu">메뉴</a></li>
+    <li><a href="#cost">창업 비용</a></li>
+    <li><a href="https://smartstore.naver.com/liniofficial" target="_blank" rel="noopener" class="nav-store"><span class="n-badge">N</span>온라인 주문</a></li>
+    <li><a href="#franchise" class="nav-cta">창업 문의</a></li>
+
+    <div class="mobile-menu-footer">
+
+      <a href="tel:01076882681"
+      class="mobile-contact mobile-contact-phone">
+      <i class="fa-solid fa-phone"></i>
+      <span>1660-0108</span>
+      </a>
+      <a href="mailto:1tlme@naver.com"
+        class="mobile-contact mobile-contact-email">
+        <i class="fa-regular fa-envelope"></i>
+        <span>1tlme@naver.com</span>
+      </a>
+      <a href="https://instagram.com/lini_mochi"
+        target="_blank"
+        class="mobile-contact">
+        <i class="fa-brands fa-instagram"></i>
+        <span>@lini_mochi</span>
+      </a>
+
+    </div>
+  </ul>
+</nav>
+
+<!-- 메인 슬라이드 -->
+<section id="hero">
+  <!-- 왼쪽 버튼 -->
+  <button class="hero-arrow prev">
+    &#10094;
+  </button>
+
+  <!-- 오른쪽 버튼 -->
+  <button class="hero-arrow next">
+    &#10095;
+  </button>
+
+  <ul class="hero-slider">
+    <li class="hero-slide active">
+      <video src="images/mochi1.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-content">
+        <span class="hero-tag">
+          PREMIUM MOCHI
+        </span>
+        <h1>
+          매일 직접 빚는<br>
+          <span>프리미엄 수제 모찌</span>
+        </h1>
+        <p>
+          리니모찌만의 특별한 달콤함
+        </p>
+      </div>
+    </li>
+
+    <li class="hero-slide">
+      <picture>
+    <source media="(max-width: 768px)" srcset="images/main1_m.webp">
+    <img src="images/main1.webp" alt="디저트 브랜드">
+  </picture>
+      <div class="hero-content">
+        <span class="hero-tag">
+          FRESH DESSERT
+        </span>
+        <h1>
+          쫀득함 위에<br>
+          <span>신선함을 더하다</span>
+        </h1>
+        <p>
+          매일 신선한 재료로 만드는 모찌
+        </p>
+      </div>
+    </li>
+
+    <li class="hero-slide">
+            <picture>
+    <source media="(max-width: 768px)" srcset="images/main3_m.webp">
+    <img src="images/main3.webp" alt="디저트 브랜드">
+  </picture>
+      <div class="hero-content">
+        <span class="hero-tag">
+          BIG/SMALL
+        </span>
+        <h1>
+          취향에 따라서<br>
+          <span>한입/대왕 모찌</span>
+        </h1>
+        <p>
+          맛별로 즐겨먹는 과일 디저트
+        </p>
+      </div>
+    </li>
+  </ul>
+
+    <!-- 도트 -->
+  <div class="hero-dots">
+
+    <button class="hero-dot active"></button>
+    <button class="hero-dot"></button>
+    <button class="hero-dot"></button>
+
+  </div>
+</section>
+<!-- ========================= -->
+<!-- MOCHI ROLLING BANNER -->
+<!-- ========================= -->
+
+<section class="mochi-marquee2">
+
+  <div class="mochi-track">
+    <!-- 1 -->
+    <div class="mochi-item">
+      <img src="images/Strawberry_mochi.webp" alt="">
+    </div>
+    <!-- 2 -->
+    <div class="mochi-item">
+      <img src="images/Chocolate_mochi.webp" alt="">
+    </div>
+    <!-- 3 -->
+    <div class="mochi-item">
+      <img src="images/Blueberry_mochi.webp" alt="">
+    </div>
+    <!-- 4 -->
+    <div class="mochi-item">
+      <img src="images/mango_mochi.webp" alt="">
+    </div>
+    <!-- 5 -->
+    <div class="mochi-item">
+      <img src="images/matcha_mochi.webp" alt="">
+    </div>
+
+    <!-- 무한 반복용 복제 -->
+    <div class="mochi-item">
+      <img src="images/Strawberry_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/Chocolate_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/Blueberry_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/mango_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/matcha_mochi.webp" alt="">
+    </div>
+  </div>
+
+</section>
+
+<!-- BRAND STORY -->
+<section id="brand">
+  <div class="brand-inner">
+    <div class="brand-visual reveal visible">
+      <div class="brand-circle-bg">
+        <div class="brand-circle-dots"></div>
+          <img src="images/logo.png" alt="로고">  
+      </div>
+    </div>
+    <div class="brand-text reveal visible">
+      <h2>작은 모찌 한 입에<br><span>담긴 진심</span></h2>
+      <p>리니모찌는 매일 아침 신선한 재료로 직접 만드는 수제 모찌 브랜드입니다. 쫄깃한 찹쌀 반죽과 풍성한 속재료의 조화로 매 순간 특별한 경험을 선사합니다.</p>
+      <p>인공색소, 인공향 없이 자연 그대로의 맛을 담았습니다. 아이부터 어른까지 온 가족이 함께 즐길 수 있는 건강한 디저트를 추구합니다.</p>
+      <div class="brand-highlights">
+        <div class="highlight-item">
+          <span class="highlight-num">21</span>
+          <span class="highlight-label">메뉴 종류</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">100%</span>
+          <span class="highlight-label">수제 제조</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">300~</span>
+          <span class="highlight-label">하루 한정 판매</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </section>
+</section>
+<!-- ========================= -->
+<!-- MOCHI ROLLING BANNER -->
+<!-- ========================= -->
+
+<section class="mochi-marquee2">
+
+  <div class="mochi-track">
+    <!-- 1 -->
+    <div class="mochi-item">
+      <img src="images/Strawberry_mochi.webp" alt="">
+    </div>
+    <!-- 2 -->
+    <div class="mochi-item">
+      <img src="images/Chocolate_mochi.webp" alt="">
+    </div>
+    <!-- 3 -->
+    <div class="mochi-item">
+      <img src="images/Blueberry_mochi.webp" alt="">
+    </div>
+    <!-- 4 -->
+    <div class="mochi-item">
+      <img src="images/mango_mochi.webp" alt="">
+    </div>
+    <!-- 5 -->
+    <div class="mochi-item">
+      <img src="images/matcha_mochi.webp" alt="">
+    </div>
+
+    <!-- 무한 반복용 복제 -->
+    <div class="mochi-item">
+      <img src="images/Strawberry_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/Chocolate_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/Blueberry_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/mango_mochi.webp" alt="">
+    </div>
+    <div class="mochi-item">
+      <img src="images/matcha_mochi.webp" alt="">
+    </div>
+  </div>
+
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-inner">
+    <!-- 제목 -->
+    <div class="section-header reveal visible">
+      <div class="section-tag">
+        ✦ Menu ✦
+      </div>
+      <h2 class="section-title">
+        리니 메뉴
+      </h2>
+      <p class="section-desc">
+        매일 신선하게 만들어지는 다양한 디저트를 만나보세요
+      </p>
+    </div>
+
+    <!-- 탭 버튼 -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="mochi">
+        대왕 모찌
+      </button>
+      <button class="menu-tab" data-tab="minimochi">
+        한입 모찌
+      </button>
+      <button class="menu-tab" data-tab="yangz">
+        양쯔깐루
+      </button>
+    </div>
+
+    <!-- ======================= -->
+    <!-- 모찌 메뉴 -->
+    <!-- ======================= -->
+
+    <div class="menu-group active" id="mochi">
+      <div class="menu-grid">
+        <!-- 딸기 -->
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/Strawberry.webp" alt="딸기 크림 속 모찌" width="350">
+            <span class="menu-card-badge">
+              BEST
+            </span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              딸기 크림 속 모찌
+            </div>
+            <div class="menu-card-desc">
+              신선한 생딸기를 통째로 넣은 리니모찌의 시그니처 메뉴
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#시그니처</span>
+              <span class="tag">#생딸기</span>
+              <span class="tag">#생크림</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 초코 -->
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/Chocolate.webp" alt="바나나 티라 꿀조합 모찌" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              바나나 티라 꿀조합 모찌
+            </div>
+            <div class="menu-card-desc">
+              달콤한 바나나와 티라미수 크림의 부드러운 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#초콜릿</span>
+              <span class="tag">#바나나</span>
+              <span class="tag">#진한맛</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 망고 -->
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/mango.webp" alt="망고 코코넛 한입 모찌" width="300">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              망고 코코넛 한입 모찌
+            </div>
+            <div class="menu-card-desc">
+              달콤한 망고와 코코넛의 이국적인 맛
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#코코넛</span>
+              <span class="tag">#열대과일</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 블루베리 -->
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/Blueberry.webp" alt="블루베리 치케 듬뿍 모찌" width="330">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              블루베리 치케 듬뿍 모찌
+            </div>
+            <div class="menu-card-desc">
+              진한 블루베리와 치즈의 달콤한 만남
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#블루베리</span>
+              <span class="tag">#치즈케이크</span>
+              <span class="tag">#웰빙</span>
+            </div>
+          </div>
+        </div>
+
+    <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/watermelon.webp" alt="딸기 크림 속 모찌" width="350">
+            <span class="menu-card-badge">
+              SEASON MENU
+            </span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              수박 과즙 폭탄 모찌
+            </div>
+            <div class="menu-card-desc">
+              과즙 가득한 시원한 수박과 달콤한 크림치즈의 만남
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#여름디저트</span>
+              <span class="tag">#수박</span>
+              <span class="tag">#치즈크림</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/Strawberrymango.webp" alt="딸기 크림 속 모찌" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              망고 딸기 썸머 모찌
+            </div>
+            <div class="menu-card-desc">
+              신선한 생딸기와 망고의 실패 없는 조합
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#생딸기</span>
+              <span class="tag">#치즈크림</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/melon.webp" alt="딸기 크림 속 모찌" width="350">
+            <span class="menu-card-badge">
+              SEASON MENU
+            </span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              멜론 달콤 천국 모찌
+            </div>
+            <div class="menu-card-desc">
+              달콤한 멜론과 크림치즈의 만남
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#멜론</span>
+              <span class="tag">#여름과일</span>
+              <span class="tag">#크림치즈</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/berryberry.webp" alt="딸기 크림 속 모찌" width="350">
+            <span class="menu-card-badge">
+              NEW
+            </span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              베리 베리 크림 모찌
+            </div>
+            <div class="menu-card-desc">
+              딸기와 블루베리의 달콤한 조합
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#스트로베리</span>
+              <span class="tag">#블루베리</span>
+              <span class="tag">#크림치즈</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 한입모찌 -->
+
+    <div class="menu-group" id="minimochi">
+        <div class="menu-grid">
+            <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_Strawberry.webp" alt="딸기 크림 속 모찌" width="350">
+                <span class="menu-card-badge">
+                  BEST
+                </span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  딸기 크림 속 한입 모찌
+                </div>
+                <div class="menu-card-desc">
+                  신선한 생딸기를 통째로 넣은 리니모찌의 시그니처 메뉴
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#시그니처</span>
+                  <span class="tag">#생딸기</span>
+                  <span class="tag">#생크림</span>
+                </div>
+              </div>
+           </div>
+
+          <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_Chocolate.webp" alt="딸기 크림 속 모찌" width="350">
+              </div>
+              <div class="menu-card-body">
+            <div class="menu-card-name">
+              바나나 티라 꿀조합 모찌
+            </div>
+            <div class="menu-card-desc">
+              달콤한 바나나와 티라미수 크림의 부드러운 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#초콜릿</span>
+              <span class="tag">#바나나</span>
+              <span class="tag">#진한맛</span>
+            </div>
+              </div>
+           </div>
+
+            <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_mango.webp" alt="딸기 크림 속 모찌" width="350">
+                <span class="menu-card-badge">
+                  BEST
+                </span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  망고 코코넛 한입 모찌
+                </div>
+                <div class="menu-card-desc">
+                  달콤한 망고와 코코넛의 이국적인 맛
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#망고</span>
+                  <span class="tag">#코코넛</span>
+                  <span class="tag">#열대과일</span>
+                </div>
+                </div>
+              </div>
+
+           <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_Blueberry.webp" alt="딸기 크림 속 모찌" width="350">
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  블루베리 치케 듬뿍 모찌
+                </div>
+                <div class="menu-card-desc">
+                  진한 블루베리와 치즈의 달콤한 만남
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#블루베리</span>
+                  <span class="tag">#치즈케이크</span>
+                  <span class="tag">#웰빙</span>
+                </div>
+              </div>
+           </div>
+
+           <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_watermelon.webp" alt="딸기 크림 속 모찌" width="350">
+                <span class="menu-card-badge">
+                  SEASON MENU
+                </span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  수박 과즙 폭탄 모찌
+                </div>
+                <div class="menu-card-desc">
+                  과즙 가득한 시원한 수박과 달콤한 크림치즈의 만남
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#여름디저트</span>
+                  <span class="tag">#수박</span>
+                  <span class="tag">#치즈크림</span>
+                </div>
+              </div>
+            </div>
+
+           
+           <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_Strawberrymango.webp" alt="딸기 크림 속 모찌" width="350">
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  망고 딸기 썸머 모찌
+                </div>
+              <div class="menu-card-desc">
+                신선한 생딸기와 망고의 실패 없는 조합
+              </div>
+              <div class="menu-card-tags">
+                <span class="tag">#망고</span>
+                <span class="tag">#생딸기</span>
+                <span class="tag">#치즈크림</span>
+              </div>
+              </div>
+           </div>
+
+           
+           <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_melon.webp" alt="멜론달콤천국모찌" width="350">
+                <span class="menu-card-badge">
+                  SEASON MENU
+                </span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  멜론 달콤 천국 모찌
+                </div>
+                <div class="menu-card-desc">
+                  달콤한 멜론과 크림치즈의 만남
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#멜론</span>
+                  <span class="tag">#여름과일</span>
+                  <span class="tag">#크림치즈</span>
+                </div>
+              </div>
+           </div>
+
+          <div class="menu-card reveal visible">
+              <div class="menu-card-top">
+                <img src="images/mini_berryberry.webp" alt="딸기 크림 속 모찌" width="350">
+                <span class="menu-card-badge">
+                  NEW
+                </span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-card-name">
+                  베리 베리 크림 모찌
+                </div>
+                <div class="menu-card-desc">
+                  딸기와 블루베리의 달콤한 조합
+                </div>
+                <div class="menu-card-tags">
+                  <span class="tag">#스트로베리</span>
+                  <span class="tag">#블루베리</span>
+                  <span class="tag">#크림치즈</span>
+                </div>
+              </div>
+           </div>
+        
+      </div>
+    </div>
+    <!-- ======================= -->
+    <!-- 양쯔깐루 메뉴 -->
+    <!-- ======================= -->
+
+    <div class="menu-group" id="yangz">
+      <div class="menu-grid">
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/yangtze.webp" alt="양쯔깐루" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              기본 양쯔깐루
+            </div>
+            <div class="menu-card-desc">
+              통망고와 크림치즈, 자몽의 중독성 있는 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#자몽</span>
+              <span class="tag">#그릭요거트</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/yangtze_blueberry.webp" alt="블루베리양쯔깐루" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              블루베리 양쯔깐루
+            </div>
+            <div class="menu-card-desc">
+              블루베리, 통망고와 크림치즈, 자몽의 중독성 있는 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#블루베리</span>
+              <span class="tag">#그릭요거트</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/yangtze_raspberry.webp" alt="산딸기 양쯔깐루" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              산딸기 양쯔깐루
+            </div>
+            <div class="menu-card-desc">
+              산딸기, 통망고와 크림치즈, 자몽의 중독성 있는 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#산딸기</span>
+              <span class="tag">#그릭요거트</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal visible">
+          <div class="menu-card-top">
+            <img src="images/yangtze_orange.webp" alt="오렌지 양쯔깐루" width="350">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-name">
+              오렌지 양쯔깐루
+            </div>
+            <div class="menu-card-desc">
+              오렌지, 통망고와 크림치즈, 자몽의 중독성 있는 조화
+            </div>
+            <div class="menu-card-tags">
+              <span class="tag">#망고</span>
+              <span class="tag">#오렌지</span>
+              <span class="tag">#그릭요거트</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ONLINE STORE (네이버 스마트스토어) -->
+<section id="online-store">
+  <a class="store-cta" href="https://smartstore.naver.com/liniofficial" target="_blank" rel="noopener">
+    <div class="store-cta-mochis" aria-hidden="true">
+      <img src="images/Strawberry_mochi.webp" alt="" class="sm sm1">
+      <img src="images/mango_mochi.webp" alt="" class="sm sm2">
+      <img src="images/matcha_mochi.webp" alt="" class="sm sm3">
+      <img src="images/Chocolate_mochi.webp" alt="" class="sm sm4">
+    </div>
+    <div class="store-cta-text">
+      <span class="store-cta-tag">✦ ONLINE STORE ✦</span>
+      <h2>매장까지 못 오셨나요?<br><span>리니모찌, 이제 온라인으로!</span></h2>
+      <p>네이버 스마트스토어에서 간편하게 주문하세요</p>
+    </div>
+    <span class="store-cta-btn">
+      <span class="n-badge big">N</span>
+      스마트스토어에서 주문하기
+      <i class="fa-solid fa-arrow-right"></i>
+    </span>
+  </a>
+</section>
+
+<!-- <section class="slide">
+  <img src="images/background1.webp" class="bg">
+    <div class="left">
+    <img src="images/small.webp" alt="">
+    <span class="shine"></span>
+</div>
+
+<div class="right">
+    <img src="images/big.webp" alt="">
+    <span class="shine"></span>
+</div>
+</section> -->
+
+
+<section id="story-slide">
+
+  <div class="section-header">
+    <div class="section-tag">THE BEGINNING</div>
+
+    <h2 class="section-title">
+      오픈 전부터 시작되는 줄
+    </h2>
+
+    <p class="section-desc">
+      기다림마저 추억이 되는 브랜드
+    </p>
+  </div>
+
+  <!-- 바깥 컨테이너 -->
+  <div class="story-container">
+    <!-- 슬라이더 -->
+    <div class="story-slider">
+
+      <div class="story-track">
+
+        <div class="story-card large">
+          <img src="./images/main2.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_2.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_3.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_4.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_5.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_6.webp">
+        </div>
+
+        <div class="story-card">
+          <img src="./images/story_7.webp">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section><div class="wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#fff8f8"
+d="
+M0,60
+C120,120 240,0 360,60
+C480,120 600,0 720,60
+C840,120 960,0 1080,60
+C1200,120 1320,0 1440,60
+L1440,120
+L0,120
+Z"/>
+    </svg>
+</div>
+<!-- 운영 안내 -->
+<section id="operation-info">
+
+  <div class="section-header">
+    <div class="section-tag">✦ Information ✦</div>
+    <h2 class="section-title">운영 안내</h2>
+  </div>
+
+  <div class="operation-grid">
+
+    <div class="operation-card">
+      <div class="operation-icon orange">
+        <i class="fa-regular fa-clock"></i>
+      </div>
+
+      <h3>오픈 시간</h3>
+      <p>매일 오전 11시 오픈</p>
+    </div>
+
+    <div class="operation-card">
+      <div class="operation-icon red">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+
+      <h3>조기 마감 안내</h3>
+      <p>재료 소진 시 조기 마감됩니다</p>
+    </div>
+
+    <div class="operation-card">
+      <div class="operation-icon green">
+        <i class="fa-solid fa-cube"></i>
+      </div>
+
+      <h3>운영 방식</h3>
+      <p>테이크아웃 전문 매장</p>
+    </div>
+
+  </div>
+
+  <div class="operation-cta">
+
+    <div class="operation-cta-text">
+      <h3>
+        <i class="fa-brands fa-instagram"></i>
+        방문 전 확인해주세요
+      </h3>
+
+      <p>
+        당일 운영 상황은 인스타그램을 통해 확인하실 수 있습니다.
+      </p>
+    </div>
+
+    <a href="https://www.instagram.com/lini._.mochi" class="operation-btn">
+      오늘 운영 확인하기
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+  </div>
+
+</section>
+
+<section id="instagram">
+  <div class="insta-inner">
+    
+    <div class="section-header reveal visible">
+      <div class="section-tag">✦ Instagram ✦</div>
+      <h2 class="section-title">@lini._.mochi</h2>
+      <p class="section-desc">매일의 준비 과정과 당일 판매 상황을 공유합니다.</p>
+    </div>
+
+    <div class="insta-grid">
+      
+      <div class="insta-card reveal visible">
+        <div class="insta-card-header">
+          <div class="insta-profile">
+            <img src="images/logo_2.png" alt="리니모찌 프로필">
+            <div class="insta-user-info">
+              <span class="username">lini._.mochi</span>
+              <span class="audio-info">오리지널 오디오</span>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/lini._.mochi" target="_blank" class="insta-follow-btn">프로필 보기</a>
+        </div>
+        
+        <div class="insta-media-wrap">
+          <video src="images/insta_1.mp4" loop playsinline preload="metadata"
+            poster="./images/insta_4.webp">
+           <source src="./images/insta1.mp4" type="video/mp4">
+          </video>
+          <div class="insta-play-overlay">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div class="insta-text-overlay">
+            <p>신선하고 상큼한 생과일 가득<br><span>상하이 모찌 🔥</span></p>
+          </div>
+        </div>
+        
+        <div class="insta-card-footer">
+          <div class="insta-actions">
+            <div class="left-actions">
+              <i class="fa-regular fa-heart"></i>
+              <i class="fa-regular fa-comment"></i>
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+          <div class="insta-likes">좋아요 4,501개</div>
+        </div>
+      </div>
+
+      <div class="insta-card reveal visible">
+        <div class="insta-card-header">
+          <div class="insta-profile">
+            <img src="images/logo_2.png" alt="리니모찌 프로필">
+            <div class="insta-user-info">
+              <span class="username">lini._.mochi</span>
+              <span class="audio-info">오리지널 오디오</span>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/lini._.mochi" target="_blank" class="insta-follow-btn">프로필 보기</a>
+        </div>
+        
+        <div class="insta-media-wrap">
+          <video src="images/insta_2.mp4" loop playsinline preload="metadata" 
+            poster="./images/insta_5.webp">
+           <source src="./images/insta1.mp4" type="video/mp4">
+          </video>
+          <div class="insta-play-overlay">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div class="insta-text-overlay">
+            <p>쫀득함의 지옥!<br><span>댄스 폭발 모찌 메이킹 🍡</span></p>
+          </div>
+        </div>
+        
+        <div class="insta-card-footer">
+          <div class="insta-actions">
+            <div class="left-actions">
+              <i class="fa-regular fa-heart"></i>
+              <i class="fa-regular fa-comment"></i>
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+          <div class="insta-likes">좋아요 5652개</div>
+        </div>
+      </div>
+
+      <div class="insta-card reveal visible">
+        <div class="insta-card-header">
+          <div class="insta-profile">
+            <img src="images/logo_2.png" alt="리니모찌 프로필">
+            <div class="insta-user-info">
+              <span class="username">lini._.mochi</span>
+              <span class="audio-info">오리지널 오디오</span>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/lini._.mochi" target="_blank" class="insta-follow-btn">프로필 보기</a>
+        </div>
+        
+        <div class="insta-media-wrap">
+          <video src="images/insta_3.mp4" loop playsinline            
+            poster="./images/insta_6.webp">
+           <source src="./images/insta1.mp4" type="video/mp4">>
+          </video>
+          <div class="insta-play-overlay">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div class="insta-text-overlay">
+            <p>요즘 제일 핫한 디저트!?<br><span>실시간 역대급 웨이팅 중 🚀</span></p>
+          </div>
+        </div>
+        
+        <div class="insta-card-footer">
+          <div class="insta-actions">
+            <div class="left-actions">
+              <i class="fa-regular fa-heart"></i>
+              <i class="fa-regular fa-comment"></i>
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+          <div class="insta-likes">좋아요 3296개</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="rolling-banner">
+
+  <div class="rolling-track">
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+  </div>
+
+</div>
+
+<!-- 지점 소개 -->
+<section class="stores">
+  <div class="section-header reveal visible">
+    <div class="section-tag">✦ Store ✦</div>
+    <h2 class="section-title">지점 안내</h2>
+    <p class="section-desc">
+      가까운 리니 매장을 만나보세요.
+    </p>
+  </div>
+
+  <div class="slider">
+
+    <button class="store-prev">&#10094;</button>
+
+    <div class="slider-track">
+
+      <div class="store-card">
+        <img src="images/story_2.webp" alt="대구 동성로점">
+        <div class="store-info">
+          <h3>대구 동성로점</h3>
+          <p>대구 중구 동성로5길 7 1층</p>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <img src="images/chimsan.webp" alt="대구 침산직영점">
+        <div class="store-info">
+          <h3>대구 침산직영점</h3>
+          <p>대구 북구 침산로 158 1층</p>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="store-next">&#10095;</button>
+
+  </div>
+</section>
+
+<!-- COST -->
+<section id="cost">
+  <div class="cost-inner">
+    <div class="section-header reveal visible">
+      <div class="section-tag">✦ Franchise Cost ✦</div>
+      <h2 class="section-title">창업 비용 안내</h2>
+      <p class="section-desc">합리적인 비용으로 시작하는 리니모찌 창업</p>
+    </div>
+    <div class="cost-table-wrap reveal visible">
+      <div class="cost-table-header">
+        <span>항목</span>
+        <span>필수 여부</span>
+        <span style="text-align:right">비용</span>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">가맹비<small>브랜드 사용권</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">300만원</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">교육비<small>본사 운영 교육 · 1주 과정</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">300만원</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">인테리어<small>08~15평 기준 표준 설계</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">150만원~</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">설비·집기<small>냉장장비, 제조기기 등</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">2,000만원~</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">초도 식자재<small>오픈 1개월분 재료비</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">1,000만원</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">홍보·마케팅<small>오픈 마케팅 패키지</small></div>
+        <span class="cost-required case">선택</span>
+        <div class="cost-amount">100만원~</div>
+      </div>
+      <div class="cost-row">
+        <div class="cost-name">권리금<small>별도 사항</small></div>
+        <span class="cost-required yes">필수</span>
+        <div class="cost-amount">별도 금액</div>
+      </div>
+      <div class="cost-total">
+        <span class="cost-total-label">예상 총 창업 비용</span>
+        <span class="cost-total-amount">약 6,000만원~</span>
+      </div>
+    </div>
+    <p class="cost-note reveal visible">
+      ※ 위 금액은 표준 창업 기준이며, 점포 규모·지역·인테리어 수준에 따라 달라질 수 있습니다.<br>
+      ※ 로열티: 월 매출의 10% (매월 정산) · 부가세 별도<br>
+      ※ 정확한 견적은 창업 상담 후 별도 안내 드립니다.
+    </p>
+  </div>
+</section>
+
+
+
+<div class="rolling-banner">
+
+  <div class="rolling-track">
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+    <span>
+      Soft Mochi ✦ Premium Dessert ✦ Handmade Daily ✦
+    </span>
+
+  </div>
+
+</div>
+
+<!-- FRANCHISE INQUIRY -->
+<section id="franchise">
+  <div class="franchise-inner">
+    <div class="section-header reveal visible">
+      <div class="section-tag">✦ Franchise Inquiry ✦</div>
+      <h2 class="section-title">창업 문의</h2>
+      <p class="section-desc">지금 바로 문의하시면 전담 매니저가 상세히 안내해 드립니다</p>
+    </div>
+    <form 
+      class="franchise-form reveal visible"
+      action="https://formspree.io/f/xvzygqda"
+      method="POST"
+      >
+      <div class="form-row">
+        <div class="form-group">
+          <label>성함 *</label>
+          <input type="text" name="name" placeholder="홍길동" required>
+        </div>
+        <div class="form-group">
+          <label>연락처 *</label>
+          <input type="tel" name="phone" placeholder="010-0000-0000" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>이메일</label>
+          <input type="email" name="email" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label>희망 지역 *</label>
+          <input type="text" name="region" placeholder="예) 서울 강남구" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>창업 예정 시기</label>
+        <select name="schedule">
+          <option value="">선택해 주세요</option>
+          <option>1개월 이내</option>
+          <option>3개월 이내</option>
+          <option>6개월 이내</option>
+          <option>1년 이내</option>
+          <option>미정</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>문의 내용</label>
+        <textarea 
+          name="message"
+          placeholder="궁금하신 내용을 자유롭게 작성해 주세요."
+          ></textarea>
+      </div>
+      <button type="submit" class="form-submit" onclick="alert(&#39;문의가 접수되었습니다! 빠른 시일 내에 연락드리겠습니다 🍡&#39;)">창업 문의 보내기 →</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-header reveal visible">
+      <div class="section-tag">✦ Contact ✦</div>
+      <h2 class="section-title">연락처</h2>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-card reveal visible">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">1660-0108</div>
+        <div class="contact-detail">평일 09:00 – 18:00<br>연락 혹은 문자 남겨주시면<br>확인 후 연락드리겠습니다.</div>
+      </div>
+      <div class="contact-card reveal visible">
+        <div class="contact-icon">💬</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">liniofficial@naver.com</div>
+        <div class="contact-detail">이메일 문의<br>빠른 답변 가능</div>
+      </div>
+      <div class="contact-card reveal visible">
+        <a href="https://www.instagram.com/lini._.mochi">
+        <div class="contact-icon"><img src="images/icon_insta.webp" alt="" width="60"></div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@lini._.mochi</div>
+        <div class="contact-detail">신메뉴 &amp; 이벤트 소식<br>팔로우 해주세요!</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo" src="images/logo.png">
+    <ul class="footer-links">
+    <li><a href="#brand">브랜드 소개</a></li>
+    <li><a href="#menu">메뉴</a></li>
+    <li><a href="#cost">창업 비용</a></li>
+    <li><a href="#franchise">창업 문의</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+  <div class="footer-copy">
+    상호명 : ㈜리니 ｜ 대표 : <br>
+    사업자등록번호 :   ｜ 법인등록번호 :  <br>
+    대표번호 : 1660-0108 ｜ 팩스 : 0504-061-2681<br>
+<br><br>
+    © 2026 LiNi. All rights reserved.<br>
+    리니는 수제 디저트 프랜차이즈 브랜드입니다.
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+
+  <!-- 온라인 주문 (스마트스토어) -->
+  <a href="https://smartstore.naver.com/liniofficial" target="_blank" rel="noopener" class="floating-btn floating-store">
+    <span class="n-badge">N</span>
+    <span>온라인<br>주문</span>
+  </a>
+
+  <!-- 창업 문의 -->
+  <a href="#franchise" class="floating-btn floating-contact">
+
+    <i class="fa-solid fa-comment-dots"></i>
+
+    <span>창업문의</span>
+
+  </a>
+
+  <!-- 맨 위로 -->
+  <button class="floating-btn floating-top" id="scrollTopBtn">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+  </button>
+
+</div>
+
+<!-- BRAND SWITCHER -->
+
+<div class="brand-switcher">
+
+  <a href="#"
+     class="brand-btn active">
+
+    Lini Mochi
+
+  </a>
+
+  <a href="#"
+     class="brand-btn">
+
+    Lini Yogurt
+
+  </a>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* SCROLL REVEAL */
+/* ========================= */
+
+const revealEls =
+  document.querySelectorAll('.reveal');
+
+const observer =
+  new IntersectionObserver((entries) => {
+
+    entries.forEach(e => {
+
+      if (e.isIntersecting) {
+
+        e.target.classList.add('visible');
+
+        const siblings =
+          e.target.parentElement.querySelectorAll('.reveal');
+
+        siblings.forEach((s, i) => {
+
+          setTimeout(() => {
+
+            s.classList.add('visible');
+
+          }, i * 100);
+
+        });
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.1
+  });
+
+revealEls.forEach(el =>
+  observer.observe(el)
+);
+
+/* ========================= */
+/* MENU TAB */
+/* ========================= */
+
+const tabs =
+  document.querySelectorAll('.menu-tab');
+
+const groups =
+  document.querySelectorAll('.menu-group');
+
+tabs.forEach(tab => {
+
+  tab.addEventListener('click', () => {
+
+    const target =
+      tab.dataset.tab;
+
+    tabs.forEach(t =>
+      t.classList.remove('active')
+    );
+
+    groups.forEach(g =>
+      g.classList.remove('active')
+    );
+
+    tab.classList.add('active');
+
+    document
+      .getElementById(target)
+      .classList.add('active');
+
+  });
+
+});
+
+/* ========================= */
+/* HERO SLIDE */
+/* ========================= */
+
+const slides =
+  document.querySelectorAll('.hero-slide');
+
+const dots =
+  document.querySelectorAll('.hero-dot');
+
+const prevBtn =
+  document.querySelector('.hero-arrow.prev');
+
+const nextBtn =
+  document.querySelector('.hero-arrow.next');
+
+let current = 0;
+
+/* 슬라이드 표시 */
+
+function showSlide(index) {
+
+  slides.forEach(slide =>
+    slide.classList.remove('active')
+  );
+
+  dots.forEach(dot =>
+    dot.classList.remove('active')
+  );
+
+  slides[index].classList.add('active');
+
+  dots[index].classList.add('active');
+
+}
+
+/* 다음 슬라이드 */
+
+function nextSlide() {
+
+  current =
+    (current + 1) % slides.length;
+
+  showSlide(current);
+
+}
+
+/* 이전 슬라이드 */
+
+function prevSlide() {
+
+  current =
+    (current - 1 + slides.length)
+    % slides.length;
+
+  showSlide(current);
+
+}
+
+/* 자동 슬라이드 */
+
+setInterval(() => {
+
+  nextSlide();
+
+}, 4500);
+
+/* 화살표 버튼 */
+
+if(nextBtn) {
+
+  nextBtn.addEventListener(
+    'click',
+    nextSlide
+  );
+
+}
+
+if(prevBtn) {
+
+  prevBtn.addEventListener(
+    'click',
+    prevSlide
+  );
+
+}
+
+/* 도트 버튼 */
+
+dots.forEach((dot, index) => {
+
+  dot.addEventListener('click', () => {
+
+    current = index;
+
+    showSlide(current);
+
+  });
+
+});
+
+
+/* ======================================================================== */
+/* INSTAGRAM FEED - 비디오 인터랙션 제어 스크립트                             */
+/* ======================================================================== */
+const instaCards = document.querySelectorAll('.insta-card');
+
+instaCards.forEach(card => {
+  const video = card.querySelector('video');
+  const overlay = card.querySelector('.insta-play-overlay');
+  const playIcon = card.querySelector('.insta-play-overlay i');
+
+  if(video && overlay) {
+    card.addEventListener('click', () => {
+      if(video.paused) {
+        // 비디오 재생 시작시
+        video.play();
+        playIcon.className = 'fa-solid fa-pause';
+        overlay.style.opacity = '0'; // 오버레이 숨김
+      } else {
+        // 비디오 일시정지 시
+        video.pause();
+        playIcon.className = 'fa-solid fa-play';
+        overlay.style.opacity = '1'; // 오버레이 복원
+      }
+    });
+
+    // 재생 중일 때 카드에 마우스를 올리거나 내릴 때의 엣지 스타일 피드백 추가
+    card.addEventListener('mouseenter', () => {
+      if(!video.paused) {
+        overlay.style.opacity = '0.4'; // 은은한 일시정지 힌트 오버레이 노출
+      }
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      if(!video.paused) {
+        overlay.style.opacity = '0'; // 다시 숨김
+      }
+    });
+  }
+});
+
+
+
+// 자동 슬라이드
+
+/* (정의되지 않은 moveSlide 호출 제거 — 콘솔 에러 원인) */
+
+
+// 지점 안내 슬라이드 버튼
+const track = document.querySelector(".slider-track");
+const cards = document.querySelectorAll(".store-card");
+const storeNext = document.querySelector(".store-next");
+const storePrev = document.querySelector(".store-prev");
+
+let storeCurrent = 0;
+
+function moveStoreSlide() {
+
+    const visible = window.innerWidth <= 768 ? 1 : 2;
+    const max = Math.max(cards.length - visible, 0);
+
+    if(storeCurrent < 0) storeCurrent = max;
+    if(storeCurrent > max) storeCurrent = 0;
+
+    const cardWidth = cards[0].offsetWidth + 20;
+
+    track.style.transform =
+        `translateX(-${storeCurrent * cardWidth}px)`;
+}
+
+storeNext.addEventListener("click", () => {
+    storeCurrent++;
+    moveStoreSlide();
+});
+
+storePrev.addEventListener("click", () => {
+    storeCurrent--;
+    moveStoreSlide();
+});
+
+window.addEventListener("resize", moveStoreSlide);
+
+moveStoreSlide();
+
+setInterval(() => {
+    storeCurrent++;
+    moveStoreSlide();
+}, 5000);
+
+// 햄버거 메뉴
+
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+function openMenu() {
+
+  navLinks.classList.add('active');
+  navOverlay.classList.add('active');
+  hamburger.classList.add('open');
+
+}
+
+function closeMenu() {
+
+  navLinks.classList.remove('active');
+  navOverlay.classList.remove('active');
+  hamburger.classList.remove('open');
+
+}
+
+hamburger.addEventListener('click', () => {
+
+  if(navLinks.classList.contains('active')) {
+
+    closeMenu();
+
+  } else {
+
+    openMenu();
+
+  }
+
+});
+
+/* overlay 클릭 시 닫기 */
+navOverlay.addEventListener('click', closeMenu);
+
+/* 메뉴 클릭하면 자동 닫기 */
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+  link.addEventListener('click', closeMenu);
+
+});
+
+// 전화번호 복사
+const phoneLink = document.querySelector('.mobile-contact-phone');
+
+phoneLink.addEventListener('click', (e) => {
+
+  if(window.innerWidth > 768){
+
+    e.preventDefault();
+
+    navigator.clipboard.writeText('010-7688-2681');
+
+    alert('전화번호가 복사되었습니다.');
+
+  }
+
+});
+
+/* 이메일 복사 */
+const emailLink = document.querySelector('.mobile-contact-email');
+
+emailLink.addEventListener('click', (e) => {
+
+  /* PC일 때 */
+  if(window.innerWidth > 768){
+
+    e.preventDefault();
+
+    navigator.clipboard.writeText('1tlme@naver.com');
+
+    alert('이메일이 복사되었습니다.');
+
+  }
+
+});
+
+// 창업문의/위로가기 버튼
+
+const scrollTopBtn =
+document.getElementById('scrollTopBtn');
+
+scrollTopBtn.addEventListener('click', () => {
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: 'smooth'
+
+  });
+
+});
+
+// 리니모찌/요거트 버튼
+if(window.location.href.includes('mochi')){
+
+  // mochi active
+}
+/* ======================================================================== */
+/* STORY SLIDER - 자동 무한 스크롤 + 모바일 네이티브 관성(Flick) 드래그 통합 */
+/* ======================================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  const slider = document.querySelector('.story-slider');
+  const track = document.querySelector('.story-track');
+  const nextStoryBtn = document.querySelector('.story-arrow.next');
+  const prevStoryBtn = document.querySelector('.story-arrow.prev');
+
+  if(!slider || !track) return;
+
+  /* 카드 복제 (무한 루프용) */
+  track.innerHTML += track.innerHTML;
+
+  /* 물리 제어 변수 */
+  let speed = 1;        // 평소 자동으로 스크롤되는 기본 속도
+  let isDown = false;     // 클릭 또는 터치 다운 상태 플래그
+  let startX;             // 드래그 시작 시점의 기준점
+  let scrollLeftVar;      // 드래그 시작 시점의 슬라이더 스크롤 위치
+  
+  /* 스마트폰 피드 느낌의 정밀한 관성을 위한 변수 */
+  let velocity = 0;       // 마우스/손가락을 움직이는 순간의 가속도
+  let lastX = 0;          // 직전 프레임의 X 좌표
+  let lastTime = 0;       // 직전 프레임의 시간 기록
+
+  /* 애니메이션 루프 (멈춤 없이 계속 도는 심장 역할) */
+  function animate(){
+    if(!isDown){
+      // 1. 손을 떼었을 때 던진 속도(velocity)가 남아있다면 관성 시뮬레이션
+      if(Math.abs(velocity) > 0.2){
+        slider.scrollLeft += velocity;
+        velocity *= 0.95; // 마찰력 (0.95 비율로 속도가 자연스럽게 줄어듦)
+      } 
+      // 2. 관성이 끝나면 원래 부드럽게 흐르던 자동 스크롤 속도로 자연스럽게 연결
+      else {
+        slider.scrollLeft += speed;
+      }
+      
+      /* 무한 루프 체크 (절반 넘어가면 티 안 나게 0으로 리셋) */
+      if(slider.scrollLeft >= track.scrollWidth / 2){
+        slider.scrollLeft = 0;
+      }
+    } else {
+      // 누르고 멈춰있을 때는 이전 속도가 쌓이지 않도록 실시간 감쇠
+      velocity *= 0.5;
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // [기존 호버(mouseenter, mouseleave) 제어 이벤트리스너 완전 삭제 처리]
+
+  /* ─── 1. PC 마우스 드래그 (정확한 1:1 매칭) ─── */
+  slider.addEventListener('mousedown', (e) => {
+    isDown = true;
+    slider.classList.add('dragging');
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeftVar = slider.scrollLeft;
+    lastX = e.pageX;
+    lastTime = Date.now();
+    velocity = 0; 
+  });
+
+  window.addEventListener('mouseup', () => {
+    if(!isDown) return;
+    isDown = false;
+    slider.classList.remove('dragging');
+    // 마우스를 멈춘 채로 뗐다면 던지기(Flick)가 아니므로 속도를 0으로 가둠
+    if (Date.now() - lastTime > 100) velocity = 0; 
+  });
+
+  slider.addEventListener('mouseleave', () => {
+    if(isDown){
+      isDown = false;
+      slider.classList.remove('dragging');
+    }
+  });
+
+  slider.addEventListener('mousemove', (e) => {
+    if(!isDown) return;
+    e.preventDefault();
+    
+    const currentX = e.pageX;
+    const currentTime = Date.now();
+    const dt = currentTime - lastTime; // 시간 간격 계산
+    
+    // 순간 이동 거리와 걸린 시간을 계산하여 실제 '넘기는 힘(속도)'을 정밀 추출
+    if (dt > 0) {
+      velocity = ((lastX - currentX) / dt) * 16; 
+      lastX = currentX;
+      lastTime = currentTime;
+    }
+
+    const x = currentX - slider.offsetLeft;
+    const walk = x - startX; // 배율 제거하여 정직한 1:1 이동 구현
+    slider.scrollLeft = scrollLeftVar - walk;
+  });
+
+  /* ─── 2. 모바일 터치 스와이프 (스마트폰 보편적 물리 적용) ─── */
+  slider.addEventListener('touchstart', (e) => {
+    isDown = true;
+    startX = e.touches[0].pageX - slider.offsetLeft;
+    scrollLeftVar = slider.scrollLeft;
+    lastX = e.touches[0].pageX;
+    lastTime = Date.now();
+    velocity = 0;
+  });
+
+  window.addEventListener('touchend', () => {
+    if(!isDown) return;
+    isDown = false;
+    if (Date.now() - lastTime > 100) velocity = 0;
+  });
+
+  slider.addEventListener('touchmove', (e) => {
+    if(!isDown) return;
+    
+    const currentX = e.touches[0].pageX;
+    const currentTime = Date.now();
+    const dt = currentTime - lastTime;
+    
+    if (dt > 0) {
+      velocity = ((lastX - currentX) / dt) * 16; // 터치 속도 계산
+      lastX = currentX;
+      lastTime = currentTime;
+    }
+
+    const x = currentX - slider.offsetLeft;
+    const walk = x - startX;
+
+    // 좌우 스와이프 도중 모바일 브라우저 뷰포트가 엉뚱하게 위아래로 꿀렁이는 현상 차단
+    if (Math.abs(walk) > 5) {
+      e.preventDefault(); 
+    }
+    slider.scrollLeft = scrollLeftVar - walk;
+  });
+
+  /* ─── 3. 화살표 버튼 (클릭 시 부드럽게 한 칸 이동) ─── */
+  if(nextStoryBtn){
+    nextStoryBtn.addEventListener('click', () => {
+      slider.scrollTo({ left: slider.scrollLeft + 600, behavior: 'smooth' });
+    });
+  }
+  if(prevStoryBtn){
+    prevStoryBtn.addEventListener('click', () => {
+      slider.scrollTo({ left: slider.scrollLeft - 600, behavior: 'smooth' });
+    });
+  }
+});
+
+/* ===================================================================== */
+/* ✦ LINI FUN FX — 추가 인터랙션 스크립트                                   */
+/* ===================================================================== */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduce) return;
+
+  const EMOJIS = ['🍓','🍡','🥭','🍫','🍵','🫐','💗','✨'];
+  const SPARKS = ['✦','♥','✧','●'];
+  const COLORS = ['#ff2d2d','#ffb9b9','#ff8a8a','#ffffff','#f10303'];
+
+  /* ---------- 공통: 파티클 터뜨리기 ---------- */
+  function burst(x, y, opt){
+    opt = opt || {};
+    const n = opt.count || 10;
+    const list = opt.emoji ? EMOJIS : SPARKS;
+    for (let i = 0; i < n; i++){
+      const el = document.createElement('span');
+      el.className = 'fx-particle';
+      el.textContent = list[Math.floor(Math.random()*list.length)];
+      if (!opt.emoji) el.style.color = COLORS[Math.floor(Math.random()*COLORS.length)];
+      el.style.fontSize = (opt.emoji ? 18 + Math.random()*16 : 8 + Math.random()*10) + 'px';
+      document.body.appendChild(el);
+      const ang = (Math.PI*2) * (i/n) + Math.random()*.6;
+      const dist = (opt.power || 60) * (0.6 + Math.random()*0.8);
+      const dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist - (opt.emoji ? 40 : 10);
+      const rot = (Math.random()-.5)*360;
+      el.animate([
+        { transform:`translate(${x}px,${y}px) translate(-50%,-50%) scale(.3) rotate(0deg)`, opacity:1 },
+        { transform:`translate(${x+dx}px,${y+dy}px) translate(-50%,-50%) scale(1) rotate(${rot/2}deg)`, opacity:1, offset:.55 },
+        { transform:`translate(${x+dx*1.15}px,${y+dy+ (opt.emoji?120:30)}px) translate(-50%,-50%) scale(.6) rotate(${rot}deg)`, opacity:0 }
+      ], { duration: opt.emoji ? 1400 + Math.random()*500 : 700 + Math.random()*300, easing:'cubic-bezier(.2,.7,.3,1)' })
+      .onfinish = () => el.remove();
+    }
+  }
+  window.liniBurst = burst;
+
+  /* ---------- 1. 로딩 인트로 ---------- */
+  const loader = document.createElement('div');
+  loader.className = 'fx-loader';
+  loader.innerHTML = '<img src="images/logo.png" alt=""><div class="fx-loader-text">' +
+    '쫀득쫀득…'.split('').map(c => '<i>'+c+'</i>').join('') + '</div>';
+  document.body.appendChild(loader);
+  let loaderDone = false;
+  function hideLoader(){
+    if (loaderDone) return; loaderDone = true;
+    loader.classList.add('done');
+    setTimeout(() => loader.remove(), 1400);
+  }
+  window.addEventListener('load', () => setTimeout(hideLoader, 600));
+  setTimeout(hideLoader, 3000); // 느린 네트워크 대비 최대 3초
+
+  /* ---------- 2. 스크롤 진행바 ---------- */
+  const bar = document.createElement('div');
+  bar.className = 'fx-progress';
+  document.body.appendChild(bar);
+
+  /* ---------- 4. 히어로: 둥실 떠오르는 비눗방울 + 마우스 패럴랙스 ---------- */
+  const heroSlider = document.querySelector('.hero-slider');
+  if (heroSlider){
+    if (finePointer){
+      const hero = document.getElementById('hero');
+      hero.addEventListener('mousemove', (e) => {
+        const rx = (e.clientX / window.innerWidth - .5);
+        const ry = (e.clientY / window.innerHeight - .5);
+        hero.querySelectorAll('.hero-slide img, .hero-slide video').forEach(m => m.style.translate = `${rx*-24}px ${ry*-16}px`);
+        hero.querySelectorAll('.hero-content').forEach(c => c.style.translate = `${rx*20}px ${ry*14}px`);
+      });
+      hero.addEventListener('mouseleave', () => {
+        hero.querySelectorAll('.hero-slide img, .hero-slide video, .hero-content').forEach(m => m.style.translate = '');
+      });
+    }
+  }
+
+  /* ---------- 5. 섹션 타이틀 글자 쪼개기 ---------- */
+  document.querySelectorAll('.section-title').forEach(t => {
+    if (t.children.length) return;
+    const txt = t.textContent.trim();
+    let i = 0;
+    t.innerHTML = txt.split(' ').map(w =>
+      '<span class="fx-word">' + Array.from(w).map(c => `<span class="fx-char" style="--i:${i++}">${c}</span>`).join('') + '</span>'
+    ).join(' ');
+  });
+
+  /* ---------- 6. 스크롤 등장 (다양한 방향) ---------- */
+  const fxMap = [
+    ['.section-header', 'up'],
+    ['.brand-visual', 'left'],
+    ['.brand-text', 'right'],
+    ['.menu-card', 'pop'],
+    ['.operation-card', 'drop'],
+    ['.operation-cta', 'up'],
+    ['.insta-card', 'flip'],
+    ['.store-card', 'pop'],
+    ['.cost-table-wrap', 'up'],
+    ['.cost-note', 'up'],
+    ['.franchise-form', 'flip'],
+    ['.contact-card', 'drop'],
+  ];
+  const fxObs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const sibs = Array.from(el.parentElement.children).filter(c => c.hasAttribute('data-fx'));
+      const idx = Math.max(sibs.indexOf(el), 0);
+      el.style.animationDelay = (idx * 0.12) + 's';
+      el.classList.remove('fx-wait');
+      el.classList.add('fx-go');
+      const title = el.querySelector('.section-title');
+      if (title) title.classList.add('fx-title-go');
+      fxObs.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  fxMap.forEach(([sel, type]) => {
+    document.querySelectorAll(sel).forEach(el => {
+      el.setAttribute('data-fx', type);
+      el.classList.add('fx-wait');
+      fxObs.observe(el);
+    });
+  });
+  // 등장 애니메이션이 끝나면 정리 (hover 등 기존 효과와 충돌 방지)
+  document.addEventListener('animationend', (e) => {
+    const el = e.target;
+    if (el.hasAttribute && el.hasAttribute('data-fx') && e.animationName.startsWith('fxReveal')){
+      el.classList.remove('fx-go'); el.removeAttribute('data-fx'); el.style.animationDelay = '';
+    }
+  });
+
+  /* 메뉴 탭 전환 시 카드 다시 팝! */
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      const r = tab.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2, { count: 6, emoji: true, power: 50 });
+      const g = document.getElementById(tab.dataset.tab);
+      if (!g) return;
+      g.querySelectorAll('.menu-card').forEach((c, i) => {
+        fxObs.unobserve(c);
+        c.classList.remove('fx-wait');
+        c.setAttribute('data-fx', 'pop');
+        c.classList.remove('fx-go'); void c.offsetWidth;
+        c.style.animationDelay = (i * 0.08) + 's';
+        c.classList.add('fx-go');
+      });
+    });
+  });
+
+  /* ---------- 7. 카운트 업 숫자 ---------- */
+  function countUp(el, dur){
+    const raw = el.textContent.trim();
+    const m = raw.match(/^(\D*)([\d,]+)(.*)$/);
+    if (!m) return;
+    const target = parseInt(m[2].replace(/,/g,''), 10);
+    const comma = m[2].includes(',');
+    const t0 = performance.now();
+    (function step(t){
+      const p = Math.min((t - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      let v = Math.round(target * e);
+      el.textContent = m[1] + (comma ? v.toLocaleString('ko-KR') : v) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const countObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting){ countUp(en.target, 1600); countObs.unobserve(en.target); }
+  }), { threshold: .6 });
+  document.querySelectorAll('.highlight-num, .cost-total-amount').forEach(el => countObs.observe(el));
+
+  /* ---------- 8. 모찌 롤링 스퀴시 ---------- */
+  document.querySelectorAll('.mochi-item').forEach(m => {
+    const squish = () => {
+      m.classList.remove('fx-squish'); void m.offsetWidth; m.classList.add('fx-squish');
+    };
+    m.addEventListener('mouseenter', squish);
+    m.addEventListener('click', (e) => { squish(); burst(e.clientX, e.clientY, { count: 8, emoji: true, power: 70 }); });
+    m.addEventListener('animationend', (e) => { if (e.animationName === 'fxSquish') m.classList.remove('fx-squish'); });
+  });
+
+  /* ---------- 9. 로고 원 클릭 = 모찌 폭죽 / 5번 연타 = 모찌 비 ---------- */
+  const circle = document.querySelector('.brand-circle-bg');
+  let taps = 0, tapTimer;
+  function mochiRain(){
+    for (let i = 0; i < 40; i++){
+      setTimeout(() => {
+        const el = document.createElement('span');
+        el.className = 'fx-particle';
+        el.textContent = EMOJIS[Math.floor(Math.random()*6)];
+        el.style.fontSize = (22 + Math.random()*22) + 'px';
+        document.body.appendChild(el);
+        const x = Math.random()*window.innerWidth;
+        const drift = (Math.random()-.5)*160;
+        el.animate([
+          { transform:`translate(${x}px,-60px) rotate(0deg)`, opacity:1 },
+          { transform:`translate(${x+drift}px,${window.innerHeight+60}px) rotate(${(Math.random()-.5)*720}deg)`, opacity:1 }
+        ], { duration: 2200 + Math.random()*1500, easing:'cubic-bezier(.4,.1,.7,1)' }).onfinish = () => el.remove();
+      }, i * 60);
+    }
+  }
+  if (circle){
+    circle.addEventListener('click', (e) => {
+      const r = circle.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2, { count: 16, emoji: true, power: 160 });
+      taps++; clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => taps = 0, 1500);
+      if (taps >= 5){ taps = 0; mochiRain(); }
+    });
+  }
+
+  /* ---------- 10. 카드 3D 틸트 + 광택 (PC) ---------- */
+  if (finePointer){
+    const LIFT = { 'menu-card':-8, 'insta-card':-8, 'operation-card':-8, 'contact-card':-5, 'store-card':-6 };
+    document.querySelectorAll('.menu-card, .insta-card, .operation-card, .contact-card, .store-card').forEach(card => {
+      const glare = document.createElement('div');
+      glare.className = 'fx-glare';
+      card.appendChild(glare);
+      const key = Object.keys(LIFT).find(k => card.classList.contains(k));
+      const lift = LIFT[key] || -6;
+      const max = card.classList.contains('insta-card') ? 5 : 9;
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.classList.add('fx-tilting');
+        card.style.transform = `perspective(900px) rotateX(${(.5-py)*max}deg) rotateY(${(px-.5)*max}deg) translateY(${lift}px)`;
+        card.style.setProperty('--gx', px*100 + '%');
+        card.style.setProperty('--gy', py*100 + '%');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('fx-tilting');
+        card.style.transform = '';
+      });
+    });
+
+    /* 자석 버튼 */
+    document.querySelectorAll('.operation-btn, .form-submit, .nav-cta, .floating-contact, .menu-tab').forEach(b => {
+      b.classList.add('fx-magnet');
+      b.addEventListener('mousemove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(e.clientX - r.left - r.width/2)*.25}px ${(e.clientY - r.top - r.height/2)*.35}px`;
+      });
+      b.addEventListener('mouseleave', () => b.style.translate = '');
+    });
+  }
+
+  /* ---------- 11. 인스타 하트 좋아요 / 더블클릭 ---------- */
+  document.querySelectorAll('.insta-card').forEach(card => {
+    const heart = card.querySelector('.left-actions .fa-heart');
+    const likes = card.querySelector('.insta-likes');
+    const media = card.querySelector('.insta-media-wrap');
+    if (!heart || !likes) return;
+    let n = parseInt(likes.textContent.replace(/[^\d]/g,''), 10) || 0;
+    function setLiked(on){
+      if (heart.classList.contains('fx-liked') === on) return;
+      heart.classList.toggle('fx-liked', on);
+      heart.classList.toggle('fa-regular', !on);
+      heart.classList.toggle('fa-solid', on);
+      n += on ? 1 : -1;
+      likes.textContent = '좋아요 ' + n.toLocaleString('ko-KR') + '개';
+    }
+    heart.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLiked(!heart.classList.contains('fx-liked'));
+      const r = heart.getBoundingClientRect();
+      if (heart.classList.contains('fx-liked')) burst(r.left + r.width/2, r.top + r.height/2, { count: 10, power: 40 });
+    });
+    if (media){
+      media.addEventListener('dblclick', (e) => {
+        setLiked(true);
+        const h = document.createElement('i');
+        h.className = 'fa-solid fa-heart fx-big-heart';
+        media.appendChild(h);
+        setTimeout(() => h.remove(), 950);
+      });
+    }
+  });
+
+  /* ---------- 12. 스크롤: 진행바 + 롤링배너 기울기 ---------- */
+  const banners = document.querySelectorAll('.rolling-banner');
+  let lastY = window.scrollY, skew = 0;
+  (function scrollLoop(){
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    const v = y - lastY; lastY = y;
+    skew += (Math.max(-12, Math.min(12, v * .25)) - skew) * .12;
+    banners.forEach(b => b.style.transform = `skewX(${-skew}deg)`);
+    requestAnimationFrame(scrollLoop);
+  })();
+
+  /* ---------- 13. 창업 문의 제출 버튼 축하 ---------- */
+  const submit = document.querySelector('.form-submit');
+  if (submit){
+    submit.addEventListener('pointerdown', () => {
+      const r = submit.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2, { count: 18, emoji: true, power: 140 });
+    });
+  }
+})();
+
+</script>
+
+
+</body></html>

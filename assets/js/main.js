@@ -11,6 +11,9 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- placeholder / image ---------- */
+  // project type badge — same markup on cards and case pages
+  const kindTag = p => p.kind ? `<span class="kind kind--${p.kind === 'work' ? 'work' : 'personal'}">${p.kind === 'work' ? '실무 프로젝트' : '개인 프로젝트'}</span>` : '';
+
   function media(src, label, mono, alt) {
     if (src) return `<img src="${esc(src)}" alt="${esc(alt || label)}" loading="lazy" decoding="async">`;
     return `<div class="ph" role="img" aria-label="${esc(alt || label)} (placeholder)">
@@ -93,21 +96,17 @@
         <dl>${rows.map(([k, v]) => `<div class="spec__row" data-reveal><dt>${esc(k)}</dt><dd>${val(v)}</dd></div>`).join('')}</dl>
       </section>`).join('');
 
-    $('#caps').innerHTML = S.capabilities.map((c, i) => `
-      <li class="cap" tabindex="0" data-reveal>
-        <span class="cap__no mono">${pad(i + 1)}</span>
-        <h3 class="cap__title"><span class="cap__i">I</span><span class="cap__verb" data-text="${esc(c.verb)}">${esc(c.verb)}</span></h3>
-        <span class="cap__arrow" aria-hidden="true">↗</span>
-        <div class="cap__body"><div><div class="cap__inner">
-          <p>${esc(c.text)}</p>
-          <ul class="mono">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        </div></div></div>
-      </li>`).join('');
-
     const n = S.projects.length;
     $('#workCount').textContent = `${pad(n)} FILES`;
-    $('#workSup').textContent = `(${pad(n)})`;
-    $('#projects').innerHTML = S.projects.map((p, i) => `
+    // category groups: a heading where each category starts
+    const cats = [...new Set(S.projects.map(p => p.category).filter(Boolean))];
+    const catCount = c => S.projects.filter(p => p.category === c).length;
+    const groupHead = (p, i) => {
+      if (!p.category || (i && S.projects[i - 1].category === p.category)) return '';
+      const k = cats.indexOf(p.category), n = catCount(p.category);
+      return `<div class="proj-group" id="cat-${k}" data-cat="${k}"><span class="mono">${pad(k + 1)}</span><h3>${esc(p.category)}</h3><span class="mono">${pad(n)} ${n > 1 ? 'Projects' : 'Project'}</span></div>`;
+    };
+    $('#projects').innerHTML = S.projects.map((p, i) => groupHead(p, i) + `
       <article class="proj${i % 2 ? ' proj--alt' : ''}" data-reveal>
         <button class="proj__link" type="button" data-id="${esc(p.id)}" data-cursor="VIEW" aria-label="${esc(p.title)} — open case">
           <span class="proj__visual">
@@ -115,6 +114,7 @@
             <span class="proj__flip mono"><span>Open case file</span><span>↗</span></span>
           </span>
           <span class="proj__info">
+            ${kindTag(p)}
             <span class="proj__kick mono"><span class="proj__no">${pad(i + 1)}</span>
               <span class="swap"><span>${esc(p.kicker)}</span><span>View case ↗</span></span></span>
             <span class="proj__name" data-text="${esc(p.title)}">${esc(p.title)}</span>
@@ -243,6 +243,40 @@
     $$('main > section').forEach(s => so.observe(s));
   }
 
+  /* ---------- projects: sticky category bar — jump + scroll spy, sliding indicator ---------- */
+  function workCats() {
+    const bar = $('#workCats'), heads = $$('.proj-group');
+    if (!bar || heads.length < 2) { bar && bar.remove(); return; }
+    bar.innerHTML = `<span class="wcat__label">Category</span><div class="wcat__list">${heads.map((h, k) =>
+      `<button type="button" data-k="${k}"><span>${pad(k + 1)}</span>${esc($('h3', h).textContent)}<sup>${parseInt($('.mono:last-child', h).textContent, 10)}</sup></button>`).join('')}<i class="wcat__ind" aria-hidden="true"></i></div>`;
+    const list = $('.wcat__list', bar), btns = $$('button', bar), ind = $('.wcat__ind', bar);
+    let cur = -1;
+    const mark = k => {
+      if (k === cur) return; cur = k;
+      btns.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-current', i === k ? 'true' : 'false'); });
+      const b = btns[k];
+      ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+      list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    btns.forEach((b, k) => b.addEventListener('click', () => {
+      // land the group heading just under the bar in its pinned position
+      const y = heads[k].getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(bar).top) - bar.offsetHeight - 28;
+      scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+      mark(k);
+    }));
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      const line = bar.getBoundingClientRect().bottom + innerHeight * .25;
+      let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) k = i; });
+      mark(k);
+      bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 1);
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+    addEventListener('resize', () => { const k = cur; cur = -1; mark(Math.max(0, k)); });
+    requestAnimationFrame(() => { mark(0); spy(); });
+  }
+
   /* ---------- about: scan reveal, line-by-line title, decode, tilt ---------- */
   function aboutFx() {
     const fig = $('#aboutPortrait'), sys = $('#aboutSys');
@@ -343,8 +377,9 @@
       el.dataset.theme = p.theme || '';
       body.innerHTML = `
         <header class="case__hero">
+          ${kindTag(p)}
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
-          <h2 class="case__title" id="caseTitle">${esc(p.title)}</h2>
+          <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : esc(p.title)}</h2>
           <p class="case__lead">${esc(p.lead || p.summary)}</p>
         </header>
         <dl class="case__meta">
@@ -365,7 +400,7 @@
         </div>
         ${(() => {
           const L = p.links || (p.link ? [{ label: p.linkLabel || 'Visit live project ↗', url: p.link }] : []);
-          return L.length ? `<div class="case__live">${L.map(l => `<a href="${esc(l.url)}" data-magnetic class="mono"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}</div>` : '';
+          return L.length ? `<div class="case__live">${L.map(l => `<a href="${esc(l.url)}" data-magnetic class="mono"${!/^(#|mailto:|tel:)/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}</div>` : '';
         })()}
         <button class="case__next" type="button" data-id="${esc(next.id)}" data-cursor="NEXT">
           <span class="mono">Next project</span><span class="case__nextname">${esc(next.title)}<i>→</i></span>
@@ -382,14 +417,67 @@
       igFx(p);
       logoFx();
       storeFx();
+      shotFx(p);
+      kioskFx(p);
       liniFx(p);
       webFx();
       caseNav();
     }
 
     // optional detail blocks: stats / timeline / stores (rendered only when the project has the data)
+    // row of whole images at one height; click opens the viewer
+    const shots = (imgs, name) => `<div class="sh">${imgs.map(im => `<button type="button" class="sh__i" style="--r:${im.r || .8}" data-src="${esc(im.src)}" data-cap="${esc(im.caption)}" aria-label="${esc(im.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(im.src)}" alt="${esc(name)} ${esc(im.caption)}" loading="lazy" decoding="async"><span>${esc(im.caption)}</span></button>`).join('')}</div>`;
     function caseBlocks(p) {
       const B = {};
+      if (p.popups) B.popups = `
+        <section class="cs-sec" data-nav="Pop-up" aria-label="Pop-up stores">
+          <p class="cs-head mono"><span>Pop-up stores</span><span>백화점 팝업 디자인</span></p>
+          <div class="st cs-reveal">
+            <div class="st__bar">
+              <div class="st__tabs" role="tablist" aria-label="팝업 선택">${p.popups.map((st, k) => `<button type="button" class="st__tab${k ? '' : ' is-on'}" role="tab" aria-selected="${k ? 'false' : 'true'}" data-k="${k}"><span class="mono">${pad(k + 1)}</span>${esc(st.ko)}</button>`).join('')}</div>
+              <div class="st__nav"><span class="st__count mono"><b>01</b> / ${pad(p.popups.length)}</span><button type="button" class="st__arrow" data-dir="-1" aria-label="이전 팝업" disabled>&larr;</button><button type="button" class="st__arrow" data-dir="1" aria-label="다음 팝업">&rarr;</button></div>
+            </div>
+            <div class="cs-stores st__track" tabindex="0" aria-label="팝업 목록 — 좌우로 드래그">${p.popups.map((st, k) => `
+              <article class="cs-store" aria-label="${esc(st.ko)}">
+                <header class="cs-store__head"><span class="mono">Pop-up ${pad(k + 1)}</span><h3>${esc(st.ko)}</h3><p class="mono">${esc(st.en)}<span>${esc(st.city)}</span></p></header>
+                <p class="cs-store__concept"><span class="mono">Period</span><span>${esc(st.when)} · ${esc(st.place)}</span></p>
+                <div class="pu__btns" role="group" aria-label="${esc(st.ko)} 디자인 자료">${[['poster', '포스터'], ['map', '위치 안내'], ['menu', '메뉴판']].map(([ty, nm]) => { const g = st.images.filter(im => im.type === ty), c = g.length; return c ? `<button type="button" class="pu__btn" data-p="${k}" data-type="${ty}" aria-label="${esc(st.ko)} ${nm} ${c}장 크게 보기" data-cursor="VIEW"><span class="pu__thumbs">${g.map(im => `<img src="${esc(im.src)}" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="pu__name">${nm}${c > 1 ? `<sup>${c}</sup>` : ''}<i aria-hidden="true">↗</i></span></button>` : ''; }).join('')}</div>
+                <div class="pu__photos">${st.photos.map((ph, x) => `<div class="g__m">${media(ph.src, `SITE PHOTO ${pad(x + 1)}`, pad(x + 1), `${st.ko} 팝업 현장 사진 ${x + 1}`)}</div>`).join('')}</div>
+              </article>`).join('')}</div>
+          </div>
+        </section>`;
+      if (p.kiosk) {
+        const K = p.kiosk;
+        B.kiosk = `
+        <section class="cs-sec" data-nav="Kiosk" aria-label="Kiosk">
+          <p class="cs-head mono"><span>Kiosk</span><span>화면을 눌러 주문해 보세요</span></p>
+          <div class="kk cs-reveal">
+            <div class="kk__body">
+              <div class="kk__screen">
+                <div class="kk__view kk__home is-on" data-v="home"><img src="${esc(K.main)}" alt="${esc(p.title)} 키오스크 메인 화면" loading="lazy" decoding="async"><button type="button" class="kk__start" data-go="menu">주문하기</button></div>
+                <div class="kk__view kk__menu" data-v="menu" inert>
+                  <header class="kk__top"><img src="${esc(K.logo)}" alt="${esc(p.title)}"><button type="button" data-go="home">처음으로</button></header>
+                  <div class="kk__tabs" role="group" aria-label="메뉴 분류">${K.categories.map((g, a) => `<button type="button" data-cat="${a}" aria-pressed="${!a}">${esc(g.name)}</button>`).join('')}</div>
+                  <div class="kk__list">${K.categories.map((g, a) => `<div class="kk__grid" data-g="${a}"${a ? ' hidden' : ''}>${g.items.map((it, b) => `<button type="button" class="kk__item" data-id="${a}-${b}" aria-label="${esc(it.name || `${g.name} ${pad(b + 1)}`)} ${it.price.toLocaleString('ko-KR')}원 담기"><span class="kk__pic">${it.src ? `<img src="${esc(it.src)}" alt="" loading="lazy" decoding="async">` : '<em>메뉴 사진</em>'}<b class="kk__n" hidden></b></span><span class="kk__name${it.name ? '' : ' is-empty'}">${esc(it.name || '메뉴 이름')}</span><strong>${it.price.toLocaleString('ko-KR')}원</strong></button>`).join('')}</div>`).join('')}</div>
+                  <div class="kk__cart">
+                    <div class="kk__chead"><span>담은 메뉴 <b class="kk__cnt">0</b></span><button type="button" class="kk__clear" disabled>전체 삭제</button></div>
+                    <ul class="kk__lines"></ul>
+                    <button type="button" class="kk__pay" data-go="done" disabled><span>주문하기</span><strong class="kk__sum" aria-live="polite">0원</strong></button>
+                  </div>
+                </div>
+                <div class="kk__view kk__done" data-v="done" inert><i aria-hidden="true">✓</i><p>주문이 완료되었습니다</p><strong class="kk__total"></strong><button type="button" data-go="home">처음으로</button></div>
+              </div>
+              <div class="kk__deck" aria-hidden="true"><span class="kk__scan"></span><span class="kk__card"></span></div>
+            </div>
+            <div class="kk__stand" aria-hidden="true"></div><div class="kk__base" aria-hidden="true"></div>
+          </div>
+        </section>`;
+      }
+      if (p.menus) B.menus = `
+        <section class="cs-sec" data-nav="Menu" aria-label="Menu boards">
+          <p class="cs-head mono"><span>Menu boards</span><span>메뉴판 디자인</span></p>
+          <div class="cs-reveal">${shots(p.menus, p.title)}</div>
+        </section>`;
       if (p.logoDesign) {
         const L = p.logoDesign, A = L.anatomy;
         B.logo = `
@@ -498,7 +586,7 @@
           </div>
         </section>`;
       if (p.website) {
-        const W = p.website, host = W.url ? W.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+        const W = p.website, host = W.host || (W.url ? W.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '');
         const screen = (mode, w) => W.url
           ? `<iframe data-src="${esc(W.url)}" data-w="${w}" title="${esc(W.title || p.title)} — ${mode}" loading="lazy" referrerpolicy="no-referrer"></iframe>`
           : `<div class="web__ph web__ph--${mode}" aria-label="${esc(W.title || p.title)} 미리보기 자리">
@@ -528,7 +616,7 @@
           </div>
         </section>`;
       }
-      return ['stats', 'timeline', 'logo', 'stores', 'posters', 'website', 'instagram'].map(k => B[k] || '').join('');
+      return ['stats', 'timeline', 'logo', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
     // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
@@ -561,7 +649,7 @@
           if (reduced) return;
           const dx = R * Math.sin(a) - off, dz = R * (Math.cos(a) - 1);
           c.style.transform = `perspective(1300px) translate3d(${dx.toFixed(1)}px,0,${dz.toFixed(1)}px) rotateY(${(a * 57.3).toFixed(2)}deg)`;
-          inners[i].style.transform = `translate3d(${(off / tw * -10).toFixed(2)}%,0,0) scale(1.18)`;
+          if (inners[i].firstElementChild.tagName !== 'IMG') inners[i].style.transform = `translate3d(${(off / tw * -10).toFixed(2)}%,0,0) scale(1.18)`;
         });
         const b = x >= max - 2 ? n - 1 : nearest();
         count.textContent = `${pad(b + 1)} / ${pad(n)}`;
@@ -677,8 +765,74 @@
     }
 
     // stores: horizontal slider — tabs, arrows, keys, mouse drag; touch uses native scroll-snap
-    function storeFx() {
-      const wrap = $('.st', body); if (!wrap) return;
+    // kiosk mockup: home → menu → cart → done
+    function kioskFx(p) {
+      const k = $('.kk', body); if (!k) return;
+      const cats = p.kiosk.categories, cart = new Map(), won = n => n.toLocaleString('ko-KR') + '원';
+      const lines = $('.kk__lines', k), list = $('.kk__list', k);
+      const item = id => { const [a, b] = id.split('-').map(Number), it = cats[a].items[b]; return { price: it.price, name: it.name || `${cats[a].name} ${pad(b + 1)}` }; };
+      const total = () => [...cart].reduce((s, [id, q]) => s + item(id).price * q, 0);
+      const render = () => {
+        const n = [...cart.values()].reduce((s, q) => s + q, 0);
+        lines.innerHTML = cart.size ? [...cart].map(([id, q]) => { const it = item(id); return `<li data-id="${id}"><span>${esc(it.name)}</span><div><button type="button" data-d="-1" aria-label="${esc(it.name)} 하나 빼기">−</button><b>${q}</b><button type="button" data-d="1" aria-label="${esc(it.name)} 하나 더">+</button></div><strong>${won(it.price * q)}</strong></li>`; }).join('') : '<li class="is-empty">메뉴를 눌러 담아 주세요</li>';
+        $('.kk__cnt', k).textContent = n; $('.kk__sum', k).textContent = won(total());
+        $('.kk__pay', k).disabled = $('.kk__clear', k).disabled = !n;
+        $$('.kk__item', k).forEach(b => { const q = cart.get(b.dataset.id), e = $('.kk__n', b); e.hidden = !q; e.textContent = q || ''; });
+      };
+      const tab = a => { $$('[data-cat]', k).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === a)); $$('.kk__grid', k).forEach(g => (g.hidden = g.dataset.g !== a)); list.scrollTop = 0; };
+      const go = v => {
+        if (v === 'done') $('.kk__total', k).textContent = won(total());
+        if (v !== 'menu') { cart.clear(); render(); tab('0'); }
+        $$('.kk__view', k).forEach(x => { const on = x.dataset.v === v; x.classList.toggle('is-on', on); x.inert = !on; });
+        $(`[data-v="${v}"] button`, k).focus({ preventScroll: true });
+      };
+      k.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.go) go(b.dataset.go);
+        else if (b.dataset.cat) tab(b.dataset.cat);
+        else if (b.matches('.kk__clear')) { cart.clear(); render(); $('.kk__grid:not([hidden]) button', k).focus({ preventScroll: true }); }
+        else if (b.matches('.kk__item')) {
+          const id = b.dataset.id; cart.set(id, (cart.get(id) || 0) + 1); render();
+          const li = $(`li[data-id="${id}"]`, lines); lines.scrollTop = li.offsetTop - lines.offsetTop;
+        } else if (b.dataset.d) {
+          const id = b.closest('li').dataset.id, q = cart.get(id) + Number(b.dataset.d), y = lines.scrollTop;
+          if (q > 0) cart.set(id, q); else cart.delete(id);
+          render(); lines.scrollTop = y;
+          ($(`li[data-id="${id}"] [data-d="${b.dataset.d}"]`, lines) || $('.kk__grid:not([hidden]) button', k)).focus({ preventScroll: true });
+        }
+      });
+      render();
+    }
+    // image viewer for .sh rows (prev / next stay inside the same row)
+    function shotFx(p) {
+      if (!$('.sh, .pu__btn', body)) return;
+      const m = document.createElement('div');
+      m.className = 'igm vw'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이미지 크게 보기');
+      m.innerHTML = `<div class="igm__bg" data-x></div><figure class="vw__fig"><img alt=""><figcaption class="mono"></figcaption></figure>
+        <button class="igm__nav igm__prev" type="button" aria-label="이전 이미지">←</button><button class="igm__nav igm__next" type="button" aria-label="다음 이미지">→</button><button class="igm__close mono" type="button" data-x>Close ✕</button>`;
+      body.appendChild(m);
+      const img = $('img', m), cap = $('figcaption', m);
+      let set = [], cur = 0, back = null;
+      const show = k => { cur = (k + set.length) % set.length; const b = set[cur]; img.src = b.src; img.alt = b.caption; cap.textContent = `${pad(cur + 1)} / ${pad(set.length)} — ${b.caption}`; };
+      const shut = () => { m.classList.remove('is-open'); igKey = null; back.focus({ preventScroll: true }); setTimeout(() => { if (!m.classList.contains('is-open')) m.hidden = true; }, reduced ? 0 : 450); };
+      const openV = (list, k, from) => {
+        set = list; back = from; m.classList.toggle('is-single', list.length < 2); show(k); m.hidden = false;
+        requestAnimationFrame(() => m.classList.add('is-open'));
+        $('.igm__close', m).focus({ preventScroll: true });
+        igKey = e => {
+          if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); }
+          else if (e.key === 'ArrowRight') show(cur + 1);
+          else if (e.key === 'ArrowLeft') show(cur - 1);
+        };
+      };
+      $$('.sh', body).forEach(row => { const bs = $$('.sh__i', row); bs.forEach((b, k) => b.addEventListener('click', () => openV(bs.map(x => ({ src: x.dataset.src, caption: x.dataset.cap })), k, b))); });
+      $$('.pu__btn', body).forEach(b => b.addEventListener('click', () => openV(p.popups[b.dataset.p].images.filter(im => im.type === b.dataset.type), 0, b)));
+      $$('[data-x]', m).forEach(x => x.addEventListener('click', shut));
+      $('.igm__prev', m).addEventListener('click', () => show(cur - 1));
+      $('.igm__next', m).addEventListener('click', () => show(cur + 1));
+    }
+    function storeFx() { $$('.st', body).forEach(slider); }
+    function slider(wrap) {
       const track = $('.st__track', wrap), cards = $$('.cs-store', track), tabs = $$('.st__tab', wrap);
       const [prev, next] = $$('.st__arrow', wrap), num = $('.st__count b', wrap), n = cards.length;
       let cur = -1, raf = 0, drag = null, moved = 0;
@@ -706,10 +860,12 @@
       track.addEventListener('pointerdown', e => {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         drag = { x: e.clientX, sl: track.scrollLeft, from: cur }; moved = 0;
-        track.classList.add('is-drag'); track.setPointerCapture(e.pointerId);
+        
       });
       track.addEventListener('pointermove', e => {
-        if (!drag) return; moved = e.clientX - drag.x; track.scrollLeft = drag.sl - moved;
+        if (!drag) return; moved = e.clientX - drag.x;
+        if (Math.abs(moved) > 5 && !track.hasPointerCapture(e.pointerId)) { track.classList.add('is-drag'); track.setPointerCapture(e.pointerId); } // capture only once dragging, so images stay clickable
+        track.scrollLeft = drag.sl - moved;
       });
       const end = () => {
         if (!drag) return; const from = drag.from; drag = null; track.classList.remove('is-drag');
@@ -891,12 +1047,19 @@
   magnetic();
   clock();
   cases();
+  workCats();
+  // content slides away under the header once past the hero (header itself stays transparent)
+  (() => {
+    const sh = $('#hdrShade'); if (!sh) return;
+    let raf = 0;
+    const upd = () => { raf = 0; sh.classList.toggle('on', scrollY > innerHeight * .7); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  })();
   scrollMotion(metal);
   boot(() => {
     root.classList.add('is-ready');
     reveal();
     aboutFx();
   });
-  // capabilities: tap to toggle on touch
-  $('#caps').addEventListener('click', e => { const c = e.target.closest('.cap'); if (c && !fine) c.classList.toggle('is-on'); });
 })();

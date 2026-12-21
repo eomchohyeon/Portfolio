@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612132228">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222000401">
 </head>
 <body>
   <!-- 01 INTRO : BOOT -->
@@ -32,13 +32,13 @@
     <span class="cursor__ring"><span class="cursor__label"></span></span>
   </div>
 
+  <div class="hdr-shade" id="hdrShade" aria-hidden="true"></div>
   <header class="hdr" id="hdr">
     <a class="hdr__logo" href="#top" aria-label="CHOHYUN.OS home">CHOHYUN<span>.OS</span></a>
     <nav class="hdr__nav mono" aria-label="Primary">
       <a href="#about"><span class="n">01</span><span class="t">About</span></a>
-      <a href="#capabilities"><span class="n">02</span><span class="t">Expertise</span></a>
-      <a href="#work"><span class="n">03</span><span class="t">Projects</span></a>
-      <a href="#contact"><span class="n">04</span><span class="t">Contact</span></a>
+      <a href="#work"><span class="n">02</span><span class="t">Projects</span></a>
+      <a href="#contact"><span class="n">03</span><span class="t">Contact</span></a>
     </nav>
     <div class="hdr__right mono">
       <span class="hdr__status"><i></i><span id="status"></span></span>
@@ -76,7 +76,7 @@
     <section class="sec about" id="about">
       <header class="sec-head mono" data-reveal><span>(01)</span><span>About / Identity</span><span>SYS.PROFILE</span></header>
       <div class="about__grid">
-        <figure class="about__portrait" id="aboutPortrait"><div class="about__media" data-speed=".06" id="portrait"></div><i class="about__scan" aria-hidden="true"></i></figure>
+        <figure class="about__portrait" id="aboutPortrait"><div class="about__media" data-speed=".06" id="portrait"></div><i class="about__scan" aria-hidden="true"></i><i class="about__frame" aria-hidden="true"></i><figcaption class="about__cap mono" aria-hidden="true"><span>SYS.PROFILE</span><span>IMG 01</span><span>DAEGU</span><span>35.8714° N</span></figcaption></figure>
         <div class="about__body">
           <div class="about__sys mono" id="aboutSys"></div>
           <h2 class="about__title" id="aboutTitle" data-fit=".99"></h2>
@@ -88,29 +88,16 @@
       </div>
     </section>
 
-    <!-- 04 CAPABILITIES -->
-    <section class="sec caps" id="capabilities">
-      <header class="sec-head mono" data-reveal><span>(02)</span><span>Capabilities / Modes</span><span>04 PROCESSES</span></header>
-      <h2 class="caps__intro reveal-lines">
-        <span class="line"><span>FOUR MODES.</span></span>
-        <span class="line"><span><em>ONE</em> SYSTEM.</span></span>
-      </h2>
-      <ol class="caps__list" id="caps"></ol>
-    </section>
-
     <!-- 05 PROJECTS -->
     <section class="sec work" id="work">
-      <header class="sec-head mono" data-reveal><span>(03)</span><span>Selected Work / Index</span><span id="workCount">00 FILES</span></header>
-      <h2 class="work__title reveal-lines">
-        <span class="line"><span>SELECTED</span></span>
-        <span class="line line--i"><span>WORK<sup class="mono" id="workSup"></sup></span></span>
-      </h2>
+      <header class="sec-head mono" data-reveal><span>(02)</span><span>Selected Work / Index</span><span id="workCount">00 FILES</span></header>
+      <nav class="wcat mono" id="workCats" aria-label="프로젝트 분류"></nav>
       <div class="projects" id="projects"></div>
     </section>
 
     <!-- 06 CONTACT -->
     <section class="sec contact" id="contact">
-      <header class="sec-head mono" data-reveal><span>(04)</span><span>Contact / Open Channel</span><span id="avail"></span></header>
+      <header class="sec-head mono" data-reveal><span>(03)</span><span>Contact / Open Channel</span><span id="avail"></span></header>
       <h2 class="contact__title reveal-lines" data-fit=".98">
         <span class="line"><span>LET'S</span></span>
         <span class="line line--i"><span>CREATE</span></span>
@@ -143,8 +130,8 @@
     </div>
   </div>
 
-  <script src="assets/js/content.js?v=202612132228" defer></script>
-  <script src="assets/js/metal.js?v=202612132228" defer></script>
-  <script src="assets/js/main.js?v=202612132228" defer></script>
+  <script src="assets/js/content.js?v=20261222000401" defer></script>
+  <script src="assets/js/metal.js?v=20261222000401" defer></script>
+  <script src="assets/js/main.js?v=20261222000401" defer></script>
 </body>
 </html>
