@@ -434,7 +434,7 @@
           <p class="cs-head mono"><span>Pop-up stores</span><span>백화점 팝업 디자인</span></p>
           <div class="st cs-reveal">
             <div class="st__bar">
-              <div class="st__tabs" role="tablist" aria-label="팝업 선택">${p.popups.map((st, k) => `<button type="button" class="st__tab${k ? '' : ' is-on'}" role="tab" aria-selected="${k ? 'false' : 'true'}" data-k="${k}"><span class="mono">${pad(k + 1)}</span>${esc(st.ko)}</button>`).join('')}</div>
+              <div class="st__tabs" role="tablist" aria-label="팝업 선택">${p.popups.map((st, k) => `<button type="button" class="st__tab${k ? '' : ' is-on'}" role="tab" aria-selected="${k ? 'false' : 'true'}" data-k="${k}"><span class="mono">${pad(k + 1)}</span>${esc(st.tab || st.ko)}</button>`).join('')}</div>
               <div class="st__nav"><span class="st__count mono"><b>01</b> / ${pad(p.popups.length)}</span><button type="button" class="st__arrow" data-dir="-1" aria-label="이전 팝업" disabled>&larr;</button><button type="button" class="st__arrow" data-dir="1" aria-label="다음 팝업">&rarr;</button></div>
             </div>
             <div class="cs-stores st__track" tabindex="0" aria-label="팝업 목록 — 좌우로 드래그">${p.popups.map((st, k) => `
@@ -442,7 +442,7 @@
                 <header class="cs-store__head"><span class="mono">Pop-up ${pad(k + 1)}</span><h3>${esc(st.ko)}</h3><p class="mono">${esc(st.en)}<span>${esc(st.city)}</span></p></header>
                 <p class="cs-store__concept"><span class="mono">Period</span><span>${esc(st.when)} · ${esc(st.place)}</span></p>
                 <div class="pu__btns" role="group" aria-label="${esc(st.ko)} 디자인 자료">${[['poster', '포스터'], ['map', '위치 안내'], ['menu', '메뉴판']].map(([ty, nm]) => { const g = st.images.filter(im => im.type === ty), c = g.length; return c ? `<button type="button" class="pu__btn" data-p="${k}" data-type="${ty}" aria-label="${esc(st.ko)} ${nm} ${c}장 크게 보기" data-cursor="VIEW"><span class="pu__thumbs">${g.map(im => `<img src="${esc(im.src)}" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="pu__name">${nm}${c > 1 ? `<sup>${c}</sup>` : ''}<i aria-hidden="true">↗</i></span></button>` : ''; }).join('')}</div>
-                <div class="pu__photos">${st.photos.map((ph, x) => `<div class="g__m">${media(ph.src, `SITE PHOTO ${pad(x + 1)}`, pad(x + 1), `${st.ko} 팝업 현장 사진 ${x + 1}`)}</div>`).join('')}</div>
+                <div class="pu__photos${st.layout ? ` pu__photos--${st.layout}` : ''}">${st.photos.map((ph, x) => `<div class="g__m">${ph.src ? `<button type="button" class="pu__ph" data-p="${k}" data-k="${x}" aria-label="${esc(st.ko)} ${esc(ph.caption || '현장 사진')} 크게 보기" data-cursor="VIEW"><img src="${esc(ph.src)}" alt="${esc(st.ko)} 팝업 현장 — ${esc(ph.caption || '')}" loading="lazy" decoding="async"></button>` : media('', `SITE PHOTO ${pad(x + 1)}`, pad(x + 1), `${st.ko} 팝업 현장 사진 ${x + 1}`)}</div>`).join('')}</div>
               </article>`).join('')}</div>
           </div>
         </section>`;
@@ -504,6 +504,38 @@
             <ul class="ld__palette">${L.palette.map(c => `<li class="cs-reveal"><button type="button" class="ld__swatch" data-hex="${esc(c.hex)}" aria-label="${esc(c.name)} ${esc(c.hex)} 복사"><i style="background:${esc(c.hex)}"></i><em class="mono">Copy</em></button><span class="mono">${esc(c.name)}</span><b class="mono">${esc(c.hex)}</b><p>${esc(c.ko)}</p></li>`).join('')}</ul></div>
         </section>`;
       }
+      if (p.characters) {
+        const H = p.characters;
+        B.characters = `
+        <section class="cs-sec ch" data-nav="Character" aria-label="Character story">
+          <p class="cs-head mono"><span>Character story</span><span>로고 속 세 친구</span></p>
+          <div class="ch__eq cs-reveal" aria-label="린이, 모우, 찌우가 모여 LINI 심볼이 됩니다">
+            <div class="ch__three">${H.cast.map((c2, k) => `${k ? '<span class="ch__op" aria-hidden="true">+</span>' : ''}<figure class="ch__who" style="--d:${k * .25}s"><img src="${esc(c2.src)}" alt="${esc(c2.name)}" loading="lazy" decoding="async"><figcaption>${esc(c2.name)}</figcaption></figure>`).join('')}</div>
+            <span class="ch__op ch__op--eq" aria-hidden="true">=</span>
+            <figure class="ch__logo"><img src="${esc(H.logo)}" alt="${esc(p.title)} 심볼 — 세 친구" loading="lazy" decoding="async"><figcaption class="mono">LINI Symbol</figcaption></figure>
+          </div>
+          <div class="ch__story cs-reveal">
+            <span class="ch__tag">우리들의 이야기</span>
+            <h3>${esc(H.title)}</h3>
+            <p>${esc(H.story)}</p>
+            <p class="ch__note">${esc(H.logoNote)}</p>
+          </div>
+          <ul class="ch__cast">${H.cast.map((c2, k) => `
+            <li class="ch__card cs-reveal">
+              <div class="ch__pic"><img src="${esc(c2.src)}" alt="${esc(c2.name)} — ${esc(c2.role)}" loading="lazy" decoding="async"></div>
+              <div class="ch__body">
+                <p class="ch__name"><b>${esc(c2.name)}</b><span>${esc(c2.role)}</span></p>
+                <p class="ch__desc">${esc(c2.desc)}</p>
+                <p class="ch__likes"><span class="mono">Likes</span>${esc(c2.likes)}</p>
+              </div>
+            </li>`).join('')}</ul>
+          <div class="ch__day">
+            <span class="ch__tag">우리들의 하루</span>
+            <ol>${H.day.map((d, k) => `
+              <li class="cs-reveal"><div class="ch__scene"${d.scale ? ` style="--s:${d.scale}"` : ''}><img src="${esc(d.src)}" alt="" loading="lazy" decoding="async"></div><b><span class="mono">${pad(k + 1)}</span>${esc(d.title)}</b><p>${esc(d.line)}</p></li>`).join('')}</ol>
+          </div>
+        </section>`;
+      }
       if (p.stats) B.stats = `
         <section class="cs-sec" data-nav="Figures" aria-label="Key figures">
           <p class="cs-head mono"><span>Key figures</span><span>핵심 프로젝트 수치</span></p>
@@ -532,6 +564,7 @@
       if (p.instagram) {
         const ig = p.instagram, nm = ig.handle || ig.name;
         const ini = ig.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
+        const av = ig.avatar ? `<img src="${esc(ig.avatar)}" alt="" decoding="async">` : esc(ini);
         B.instagram = `
         <section class="cs-sec" data-nav="SNS" aria-label="Instagram feed">
           <p class="cs-head mono"><span>Instagram feed</span><span>인스타그램 피드</span></p>
@@ -540,13 +573,22 @@
               <div class="ig__screen">
                 <div class="ig__bar"><strong>${esc(nm)}</strong><span class="ig__dots" aria-hidden="true">···</span></div>
                 <div class="ig__profile">
-                  <span class="ig__avatar" aria-hidden="true"><span>${esc(ini)}</span></span>
-                  <div class="ig__count"><b>${ig.posts.length}</b><span>게시물</span></div>
+                  <span class="ig__avatar" aria-hidden="true"><span>${av}</span></span>
+                  <div class="ig__stats">
+                    <div class="ig__count"><b>${ig.posts.length}</b><span>게시물</span></div>
+                    ${ig.followers != null ? `<div class="ig__count"><b>${ig.followers.toLocaleString('ko-KR')}</b><span>팔로워</span></div>` : ''}
+                    ${ig.following ? `<button type="button" class="ig__count ig__follow" aria-haspopup="dialog"><b>${ig.following.length}</b><span>팔로잉</span></button>` : ''}
+                  </div>
                 </div>
                 <div class="ig__bio"><strong>${esc(ig.name)}</strong>${ig.bio ? `<span>${esc(ig.bio)}</span>` : ''}</div>
                 <div class="ig__tabs" aria-hidden="true"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 3.9-5 7-5s5.8 1.4 7 5"/></svg></span></div>
                 <div class="ig__grid">${ig.posts.map((po, k) => `<button class="ig__tile" type="button" data-k="${k}" style="--i:${k}" aria-label="게시물 ${k + 1} 열기"><span class="ig__img">${media(po.src, `POST ${pad(k + 1)}`, pad(k + 1), po.caption || `${ig.name} post ${k + 1}`)}</span><span class="ig__hover mono">View post</span></button>`).join('')}</div>
               </div>
+              ${ig.following ? `<div class="ig__fl" role="dialog" aria-label="팔로잉 목록" hidden>
+                <header class="ig__flbar"><button type="button" class="ig__back" aria-label="프로필로 돌아가기">←</button><strong>${esc(nm)}</strong></header>
+                <p class="ig__fltab">팔로잉 ${ig.following.length}</p>
+                <ul class="ig__fllist">${ig.following.map(f => `<li><span class="ig__avatar ig__avatar--sm" aria-hidden="true"><span>${av}</span></span><span class="ig__flname"><strong>${esc(f.handle)}</strong><span>${esc(f.name)}</span></span><span class="ig__flbtn">팔로잉</span></li>`).join('')}</ul>
+              </div>` : ''}
             </div>
           </div>
           <div class="igm" role="dialog" aria-modal="true" aria-label="Instagram post" hidden>
@@ -554,7 +596,7 @@
             <article class="igm__card">
               <div class="igm__media"></div>
               <div class="igm__side">
-                <header class="igm__head"><span class="ig__avatar ig__avatar--sm" aria-hidden="true"><span>${esc(ini)}</span></span><strong>${esc(nm)}</strong><span class="igm__idx mono"></span></header>
+                <header class="igm__head"><span class="ig__avatar ig__avatar--sm" aria-hidden="true"><span>${av}</span></span><strong>${esc(nm)}</strong><span class="igm__idx mono"></span></header>
                 <p class="igm__cap"></p>
                 <div class="igm__acts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4l-.6 4A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="r" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
               </div>
@@ -581,7 +623,35 @@
                 <p class="mono">${esc(st.en)}<span>${esc(st.city)}</span></p>
               </header>
               ${st.concept ? `<p class="cs-store__concept"><span class="mono">Concept</span><span>${esc(st.concept)}</span></p>` : ''}
-              <div class="cs-store__media">${(st.images || []).map(im => `<figure class="g"><div class="g__m">${media(im.src, im.label, pad(k + 1), `${st.ko} — ${im.label}`)}</div><figcaption class="mono">${esc(im.caption || im.label)}</figcaption></figure>`).join('')}</div>
+              ${st.photos || st.sim ? (() => {
+                const panes = [st.sim && ['sim', '3D 시뮬레이션', st.sim.tool], st.plan && ['plan', '사인 견적 도면', ''], st.photos && ['photos', '완성 매장', '']].filter(Boolean);
+                const ph = (st.photos || []).filter(x => x.src), n = ph.length;
+                return `
+              ${st.role ? `<div class="ss__role">
+                <span class="ss__label mono">My Role</span>
+                <ul class="ss__tags">${st.role.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+                ${st.role.note ? `<p class="ss__note">${esc(st.role.note)}</p>` : ''}
+              </div>` : ''}
+              ${panes.length > 1 ? `<div class="ss__tabs" role="tablist" aria-label="${esc(st.ko)} 작업 과정">${panes.map(([id, nm, tool], x) => `${x ? '<i class="ss__arrow" aria-hidden="true">→</i>' : ''}<button type="button" role="tab" class="ss__tab${x ? '' : ' is-on'}" data-pane="${id}" aria-selected="${x ? 'false' : 'true'}"><span class="mono">${pad(x + 1)}</span>${nm}${tool ? `<em class="mono">${esc(tool)}</em>` : ''}</button>`).join('')}</div>`
+                : `<p class="ss__single"><span class="ss__label mono">Completed Store</span><span class="mono">${pad(n)} Photos</span></p>`}
+              <div class="ss__panes">
+                ${st.sim ? `<div class="ss__pane${panes[0][0] === 'sim' ? ' is-on' : ''}" data-pane="sim" role="tabpanel">
+                  <div class="ss__sim${st.sim.layout === 'tall' ? ' ss__sim--tall' : ''}" data-s="${k}">
+                    <button type="button" class="ss__main" aria-label="${esc(st.ko)} ${esc(st.sim.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(st.sim.images[0].src)}" alt="${esc(st.ko)} ${esc(st.sim.caption)} — ${esc(st.sim.images[0].caption)}" loading="lazy" decoding="async"><span class="ss__cnt mono"><b>01</b> / ${pad(st.sim.images.length)}</span><span class="ss__plancap"><b>${esc(st.sim.images[0].caption)}</b><i aria-hidden="true">↗</i></span></button>
+                    <div class="ss__thumbs" role="group" aria-label="시뮬레이션 각도 선택">${st.sim.images.map((im, x) => `<button type="button" class="ss__thumb${x ? '' : ' is-on'}" data-k="${x}" aria-label="${esc(im.caption)}" aria-pressed="${x ? 'false' : 'true'}"><img src="${esc(im.src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
+                  </div>
+                </div>` : ''}
+                ${st.plan ? `<div class="ss__pane${panes[0][0] === 'plan' ? ' is-on' : ''}" data-pane="plan" role="tabpanel">
+                  <button type="button" class="ss__plan" data-s="${k}" aria-label="${esc(st.ko)} ${esc(st.plan.caption)} 크게 보기" data-cursor="VIEW">
+                    <img src="${esc(st.plan.src)}" alt="${esc(st.ko)} ${esc(st.plan.caption)}" loading="lazy" decoding="async">
+                    <span class="ss__plancap"><b>${esc(st.plan.caption)}</b><i aria-hidden="true">↗</i></span>
+                  </button>
+                </div>` : ''}
+                ${st.photos ? `<div class="ss__pane${panes[0][0] === 'photos' ? ' is-on' : ''}" data-pane="photos" role="tabpanel">
+                  <div class="ss__gal ss__gal--${Math.min(n, 5)}">${ph.map((p2, x) => `<button type="button" class="ss__ph" data-s="${k}" data-k="${st.photos.indexOf(p2)}" aria-label="${esc(st.ko)} ${esc(p2.caption || '매장 사진')} 크게 보기" data-cursor="VIEW"><img src="${esc(p2.src)}" alt="${esc(st.ko)} — ${esc(p2.caption || '')}" loading="lazy" decoding="async">${p2.caption ? `<span class="ss__cap">${esc(p2.caption)}</span>` : ''}</button>`).join('')}</div>
+                </div>` : ''}
+              </div>`; })() : `
+              <div class="cs-store__media">${(st.images || []).map(im => `<figure class="g"><div class="g__m">${media(im.src, im.label, pad(k + 1), `${st.ko} — ${im.label}`)}</div><figcaption class="mono">${esc(im.caption || im.label)}</figcaption></figure>`).join('')}</div>`}
             </article>`).join('')}</div>
           </div>
         </section>`;
@@ -616,7 +686,7 @@
           </div>
         </section>`;
       }
-      return ['stats', 'timeline', 'logo', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'website', 'instagram'].map(k => B[k] || '').join('');
+      return ['stats', 'logo', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
     // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
@@ -707,6 +777,13 @@
     document.addEventListener('keydown', e => igKey && igKey(e), true);
     function igFx(p) {
       igKey = null;
+      const fl = $('.ig__fl', body), fb = $('.ig__follow', body);
+      if (fl && fb) {
+        const shut = () => { fl.classList.remove('is-open'); fb.focus({ preventScroll: true }); setTimeout(() => { if (!fl.classList.contains('is-open')) fl.hidden = true; }, reduced ? 0 : 350); };
+        fb.addEventListener('click', () => { fl.hidden = false; requestAnimationFrame(() => fl.classList.add('is-open')); $('.ig__back', fl).focus({ preventScroll: true }); });
+        $('.ig__back', fl).addEventListener('click', shut);
+        fl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } });
+      }
       const m = $('.igm', body); if (!m) return;
       const posts = p.instagram.posts, mediaBox = $('.igm__media', m), cap = $('.igm__cap', m), idx = $('.igm__idx', m);
       let cur = 0, opener = null;
@@ -805,7 +882,7 @@
     }
     // image viewer for .sh rows (prev / next stay inside the same row)
     function shotFx(p) {
-      if (!$('.sh, .pu__btn', body)) return;
+      if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__sim, .ss__tabs', body)) return;
       const m = document.createElement('div');
       m.className = 'igm vw'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이미지 크게 보기');
       m.innerHTML = `<div class="igm__bg" data-x></div><figure class="vw__fig"><img alt=""><figcaption class="mono"></figcaption></figure>
@@ -827,6 +904,24 @@
       };
       $$('.sh', body).forEach(row => { const bs = $$('.sh__i', row); bs.forEach((b, k) => b.addEventListener('click', () => openV(bs.map(x => ({ src: x.dataset.src, caption: x.dataset.cap })), k, b))); });
       $$('.pu__btn', body).forEach(b => b.addEventListener('click', () => openV(p.popups[b.dataset.p].images.filter(im => im.type === b.dataset.type), 0, b)));
+      $$('.pu__ph', body).forEach(b => b.addEventListener('click', () => { const st = p.popups[b.dataset.p]; openV(st.photos.map(ph => ({ src: ph.src, caption: `${st.ko} · ${ph.caption || '현장 사진'}` })), +b.dataset.k, b); }));
+      $$('.ss__plan', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV([{ src: st.plan.src, caption: `${st.ko} · ${st.plan.caption}` }], 0, b); }));
+      $$('.ss__tabs', body).forEach(tabs => tabs.addEventListener('click', e => {
+        const t = e.target.closest('.ss__tab'); if (!t) return;
+        const card = tabs.closest('.cs-store'), id = t.dataset.pane;
+        $$('.ss__tab', tabs).forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
+        $$('.ss__pane', card).forEach(pn => pn.classList.toggle('is-on', pn.dataset.pane === id));
+      }));
+      $$('.ss__sim', body).forEach(sim => {
+        const st = p.stores[sim.dataset.s], main = $('.ss__main', sim), img = $('img', main), cap = $('.ss__plancap b', main), cnt = $('.ss__cnt b', sim), th = $$('.ss__thumb', sim); let cur = 0;
+        th.forEach(t => t.addEventListener('click', () => {
+          cur = +t.dataset.k; const im = st.sim.images[cur];
+          img.src = im.src; img.alt = `${st.ko} ${st.sim.caption} — ${im.caption}`; cap.textContent = im.caption; cnt.textContent = pad(cur + 1);
+          th.forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+        }));
+        main.addEventListener('click', () => openV(st.sim.images.map(im => ({ src: im.src, caption: `${st.ko} · ${st.sim.caption} · ${im.caption}` })), cur, main));
+      });
+      $$('.ss__ph', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV(st.photos.filter(ph => ph.src).map(ph => ({ src: ph.src, caption: `${st.ko} · ${ph.caption || '매장 사진'}` })), st.photos.filter(ph => ph.src).indexOf(st.photos[+b.dataset.k]), b); }));
       $$('[data-x]', m).forEach(x => x.addEventListener('click', shut));
       $('.igm__prev', m).addEventListener('click', () => show(cur - 1));
       $('.igm__next', m).addEventListener('click', () => show(cur + 1));

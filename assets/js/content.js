@@ -151,7 +151,7 @@ window.SITE = {
           points: [
             { x: 63, y: 11, title: 'Fresh fruit topping', ko: '과일 토핑', body: '토핑만 봐도 생과일 디저트임을 알 수 있게' },
             { x: 21, y: 30, title: 'Cream line', ko: '생크림 라인', body: '흰 물결로 생크림을 표현하고 심볼을 하나로 묶음' },
-            { x: 50, y: 41, title: 'Three smiling friends', ko: '웃는 캐릭터 세 개', body: '눈과 미소만 더한 친근한 캐릭터' },
+            { x: 50, y: 41, title: 'Three smiling friends', ko: '웃는 캐릭터 세 개', body: '크림구름 마을의 세 친구 린이·모우·찌우' },
             { x: 15, y: 66, title: 'Round wordmark', ko: '둥근 워드마크', body: '두툼하고 둥근 획으로 말랑한 질감 표현' },
             { x: 12, y: 83, title: 'Offset outline', ko: '오프셋 외곽선', body: '스티커 같은 입체감, 멀리서도 또렷하게' }
           ]
@@ -165,6 +165,25 @@ window.SITE = {
           { name: 'Cream White', hex: '#FFFFFF', ko: '로고 · 생크림' },
           { name: 'Soft Blush', hex: '#FFF0F0', ko: '보조 배경' },
           { name: 'Ink', hex: '#111111', ko: '본문 텍스트' }
+        ]
+      },
+      // 캐릭터 스토리텔링 — 세 친구가 모여 로고 심볼이 됨
+      characters: {
+        logo: 'assets/img/works/lini/character/logo-friends.webp',
+        title: '크림구름 마을에 사는 세 모찌 친구들!',
+        story: '세 친구는 세상에 흩어진 맛있는 과일을 찾아\n크림구름 위를 여행해요.\n찾은 과일로 가장 맛있는 과일 디저트를 만들어\n사람들에게 행복을 전하는 것이 우리의 꿈!',
+        logoNote: '로고 속 웃는 얼굴 셋은 린이·모우·찌우, 세 모찌 친구가 크림구름 위에 모인 모습입니다.',
+        cast: [
+          { name: '린이', role: '용감한 리더', src: 'assets/img/works/lini/character/rini.webp', desc: '새로운 과일을 제일 먼저\n발견하는 모험가예요.\n친구들을 이끌고\n용감하게 도전해요!', likes: '새로운 과일 찾기' },
+          { name: '모우', role: '먹잘알 푸드 전문가', src: 'assets/img/works/lini/character/mou.webp', desc: '맛을 느끼는 감각이 뛰어나\n최고의 조합을 찾아내요.\n신중하고 차분하지만\n먹을 때는 진심!', likes: '맛있는 조합 연구' },
+          { name: '찌우', role: '엉뚱한 발명가', src: 'assets/img/works/lini/character/jjiu.webp', desc: '기발한 아이디어로\n새로운 모찌를 만들어요.\n엉뚱하지만 누구보다\n창의적이에요!', likes: '신메뉴 만들기' }
+        ],
+        day: [
+          { src: 'assets/img/works/lini/character/day-01-meeting.webp', title: '과일 아이디어 회의', line: '오늘은 어떤 과일을 찾을까?' },
+          { src: 'assets/img/works/lini/character/day-02-departure.webp', title: '과일 여행 출발!', line: '크림구름 위를 신나게 출발~' },
+          { src: 'assets/img/works/lini/character/rini.webp', scale: .7, title: '맛있는 과일 발견!', line: '신선하고 맛있는 과일을 찾았다!' },
+          { src: 'assets/img/works/lini/character/day-04-research.webp', title: '최고의 조합 연구', line: '어떤 조합이 가장 맛있을까?' },
+          { src: 'assets/img/works/lini/character/day-05-complete.webp', title: '행복을 전하는 모찌 완성!', line: '우리의 모찌로 모두가 행복하길!' }
         ]
       },
       lead: '하나의 브랜드, 모든 고객 접점을 설계하다.',
@@ -188,7 +207,7 @@ window.SITE = {
       stats: [
         { value: 4, pad: 2, label: 'Retail stores', ko: '오프라인 매장 공간 디자인' },
         { value: 6, pad: 2, label: 'Pop-up projects', ko: '백화점 팝업 프로젝트' },
-        { value: 8, pad: 2, label: 'Design disciplines', ko: '8개 디자인 영역' },
+        { value: 100, suffix: '%', label: 'Designed by me', ko: '모든 디자인 직접 제작' },
         { value: 360, suffix: '°', label: 'Brand experience', ko: '온·오프라인 통합 브랜딩' }
       ],
       // 타임라인: when 이 비어 있으면 날짜를 표시하지 않음 (확인된 날짜만 입력)
@@ -205,20 +224,49 @@ window.SITE = {
         { src: 'assets/img/works/lini/poster/strawberry.webp', caption: '딸기 크림 속 모찌' },
         { src: 'assets/img/works/lini/poster/yangzhi-orange.webp', caption: '양쯔깐루 — 오렌지' },
         { src: 'assets/img/works/lini/poster/yangzhi-raspberry.webp', caption: '양쯔깐루 — 산딸기' },
-        { src: 'assets/img/works/lini/poster/yangzhi-blueberry.webp', caption: '양쯔깐루 — 블루베리' }
+        { src: 'assets/img/works/lini/poster/yangzhi-blueberry.webp', caption: '양쯔깐루 — 블루베리' },
+        { src: 'assets/img/works/lini/poster/popup-shinsegae-daegu.webp', caption: '팝업 스토어 — 신세계 대구' },
+        { src: 'assets/img/works/lini/poster/yogurt-bark.webp', caption: '요거트 바크' },
+        { src: 'assets/img/works/lini/poster/summer-ade.webp', caption: 'Color Your Summer — 에이드' },
+        { src: 'assets/img/works/lini/poster/tangerine.webp', caption: '귤 과즙 팡팡 모찌' },
+        { src: 'assets/img/works/lini/poster/peach-cream.webp', caption: '통복숭아 크림 모찌' },
+        { src: 'assets/img/works/lini/poster/fresh-fruit-mochi-orange.webp', caption: 'Fresh & Fruit Mochi — 오렌지' },
+        { src: 'assets/img/works/lini/poster/apple-cinnamon.webp', caption: '애플 시나몬 포근 모찌' },
+        { src: 'assets/img/works/lini/poster/red-bean-butter.webp', caption: '앙버터 모찌' },
+        { src: 'assets/img/works/lini/poster/chuseok-set.webp', caption: '한가위 모찌 세트' }
       ],
       // 인스타그램 피드: handle(계정 아이디)·bio 는 확인된 값만 입력, posts 의 src/caption 을 채우면 표시됨
       instagram: {
-        name: 'LINI', handle: '', bio: '',
+        name: 'LINI', handle: 'liniofficial_',
+        bio: '다양한 모찌의 세계\n리니 공식 계정입니다.',   // \n = 줄바꿈
+        followers: 4367,
+        // 팔로잉 목록 (클릭하면 표시) — 지점 계정
+        following: [
+          { handle: 'lini._.dongseongro', name: 'LINI 동성로 본점' },
+          { handle: 'lini._.chimsan', name: 'LINI 침산 직영점' },
+          { handle: 'lini._.suseong', name: 'LINI 수성구청점' },
+          { handle: 'lini._.seomyeon', name: 'LINI 서면점' }
+        ],
+        avatar: 'assets/img/works/lini/logo-stack.png',   // 프로필 사진
         posts: [
           { src: 'assets/img/works/lini/insta/strawberry.webp', caption: '딸기 크림 속 모찌' },
           { src: 'assets/img/works/lini/insta/tangerine.webp', caption: '귤 과즙 팡팡 모찌' },
           { src: 'assets/img/works/lini/insta/shine-muscat.webp', caption: '샤인 팥 품은 모찌' },
+          { src: 'assets/img/works/lini/insta/yangzhi-raspberry-pattern.webp', caption: '양쯔깐루 — 산딸기' },
+          { src: 'assets/img/works/lini/insta/yangzhi-raspberry.webp', caption: '산딸기 양쯔깐루' },
+          { src: 'assets/img/works/lini/insta/yangzhi-raspberry-info.webp', caption: '산딸기 양쯔깐루 — 구성' },
           { src: 'assets/img/works/lini/insta/churros.webp', caption: '츄러스맛 초코 모찌' },
           { src: 'assets/img/works/lini/insta/pineapple.webp', caption: '파인애플 모찌' },
+          { src: 'assets/img/works/lini/insta/baemin-collab.webp', caption: '리니 × 배달의민족' },
+          { src: 'assets/img/works/lini/insta/yangzhi-blueberry-pattern.webp', caption: '양쯔깐루 — 블루베리' },
+          { src: 'assets/img/works/lini/insta/yangzhi-blueberry.webp', caption: '블루베리 양쯔깐루' },
+          { src: 'assets/img/works/lini/insta/yangzhi-blueberry-info.webp', caption: '블루베리 양쯔깐루 — 구성' },
           { src: 'assets/img/works/lini/insta/dark-chocolate.webp', caption: '생초코 모찌' },
           { src: 'assets/img/works/lini/insta/peach-cream.webp', caption: '통복숭아 크림 모찌' },
           { src: 'assets/img/works/lini/insta/apple-cinnamon.webp', caption: '애플 시나몬 포근 모찌' },
+          { src: 'assets/img/works/lini/insta/yangzhi-orange-pattern.webp', caption: '양쯔깐루 — 오렌지' },
+          { src: 'assets/img/works/lini/insta/yangzhi-orange.webp', caption: '오렌지 양쯔깐루' },
+          { src: 'assets/img/works/lini/insta/yangzhi-orange-info.webp', caption: '오렌지 양쯔깐루 — 구성' },
           { src: 'assets/img/works/lini/insta/pigbar.webp', caption: '돼지바맛 모찌' },
           { src: 'assets/img/works/lini/insta/red-bean-butter.webp', caption: '앙버터 모찌' },
           { src: 'assets/img/works/lini/insta/chuseok-set.webp', caption: '한가위 모찌 세트' }
@@ -228,29 +276,58 @@ window.SITE = {
       // photos = 현장 사진 (첫 번째가 크게 보임, src 에 경로 입력) / images = 버튼으로 여는 자료 (type: poster 포스터, map 위치 안내, menu 메뉴판)
       popups: [
         { ko: '포항 롯데백화점', en: 'Lotte Department Store Pohang', city: 'Pohang', when: '7.24 (금) – 8.6 (목)', place: 'B1층 A행사장',
-          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          photos: [
+            { src: 'assets/img/works/lini/popup/pohang-lotte/photo-counter.webp', caption: '판매 카운터' },
+            { src: 'assets/img/works/lini/popup/pohang-lotte/photo-customers.webp', caption: '팝업 현장' },
+            { src: 'assets/img/works/lini/popup/pohang-lotte/photo-booth.webp', caption: '부스 전경' }
+          ],
           images: [
           { type: 'map', src: 'assets/img/works/lini/popup/pohang-lotte/poster-main.webp', caption: '팝업 일정 · 매장 위치 안내' },
           { type: 'poster', src: 'assets/img/works/lini/popup/pohang-lotte/poster-promotion.webp', caption: '인스타그램 프로모션' },
-          { type: 'menu', src: 'assets/img/works/lini/popup/pohang-lotte/menu-mochi-all.webp', caption: '모찌 메뉴판' },
-          { type: 'menu', src: 'assets/img/works/lini/popup/pohang-lotte/menu-yangzhi-ganlu.webp', caption: '양쯔깐루 메뉴판' }
+          { type: 'menu', src: 'assets/img/works/lini/popup/pohang-lotte/menu.webp', caption: '메뉴판' }
         ] },
         { ko: '부산 신세계백화점 센텀시티점', en: 'Shinsegae Centum City', city: 'Busan', when: '7.31 (금) – 8.6 (목)', place: 'B1층',
-          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          layout: 'quad',   // quad = 큰 사진 1 + 가로 1 + 세로 2
+          photos: [
+            { src: 'assets/img/works/lini/popup/busan-centum-shinsegae/photo-front.webp', caption: '부스 정면' },
+            { src: 'assets/img/works/lini/popup/busan-centum-shinsegae/photo-counter.webp', caption: '판매 카운터' },
+            { src: 'assets/img/works/lini/popup/busan-centum-shinsegae/photo-booth.webp', caption: '부스 전경' },
+            { src: 'assets/img/works/lini/popup/busan-centum-shinsegae/photo-side.webp', caption: '부스 측면' }
+          ],
           images: [
           { type: 'poster', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/poster-main.webp', caption: '메인 포스터' },
           { type: 'map', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/poster-location.webp', caption: '매장 위치 안내' },
           { type: 'menu', src: 'assets/img/works/lini/popup/busan-centum-shinsegae/menu.webp', caption: '메뉴판' }
         ] },
+        { ko: '대구 롯데백화점 상인점', tab: '대구 롯데백화점 상인점 (8월)', en: 'Lotte Department Store Sangin', city: 'Daegu', when: '8.21 (금) – 8.27 (목)', place: 'B1층',
+          layout: 'duo',   // duo = 사진 2장 나란히
+          photos: [
+            { src: 'assets/img/works/lini/popup/daegu-sangin-lotte-august/photo-counter.webp', caption: '판매 카운터' },
+            { src: 'assets/img/works/lini/popup/daegu-sangin-lotte-august/photo-front.webp', caption: '부스 정면' }
+          ],
+          images: [
+          { type: 'poster', src: 'assets/img/works/lini/popup/daegu-sangin-lotte-august/poster-main.webp', caption: '메인 포스터' },
+          { type: 'map', src: 'assets/img/works/lini/popup/daegu-sangin-lotte-august/poster-location.webp', caption: '매장 위치 안내' },
+          { type: 'menu', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/menu-beige.webp', caption: '메뉴판' }
+        ] },
         { ko: '울산 롯데백화점', en: 'Lotte Department Store Ulsan', city: 'Ulsan', when: '9.18 (금) – 10.1 (목)', place: '지하 1층',
-          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          layout: 'tall',   // tall = 세로 사진 3장 나란히
+          photos: [
+            { src: 'assets/img/works/lini/popup/ulsan-lotte/photo-side-left.webp', caption: '부스 왼쪽' },
+            { src: 'assets/img/works/lini/popup/ulsan-lotte/photo-front.webp', caption: '부스 정면' },
+            { src: 'assets/img/works/lini/popup/ulsan-lotte/photo-side-right.webp', caption: '부스 오른쪽' }
+          ],
           images: [
           { type: 'poster', src: 'assets/img/works/lini/popup/ulsan-lotte/poster-main.webp', caption: '메인 포스터' },
           { type: 'map', src: 'assets/img/works/lini/popup/ulsan-lotte/poster-location.webp', caption: '매장 위치 안내' },
           { type: 'menu', src: 'assets/img/works/lini/popup/ulsan-lotte/menu.webp', caption: '메뉴판' }
         ] },
-        { ko: '대구 롯데백화점 상인점', en: 'Lotte Department Store Sangin', city: 'Daegu', when: '10.9 (금) – 10.15 (목)', place: 'B1층',
-          photos: [{ src: '' }, { src: '' }, { src: '' }],
+        { ko: '대구 롯데백화점 상인점', tab: '대구 롯데백화점 상인점 (10월)', en: 'Lotte Department Store Sangin', city: 'Daegu', when: '10.9 (금) – 10.15 (목)', place: 'B1층',
+          photos: [
+            { src: 'assets/img/works/lini/popup/daegu-sangin-lotte/photo-booth.webp', caption: '팝업 부스 전경' },
+            { src: 'assets/img/works/lini/popup/daegu-sangin-lotte/photo-counter.webp', caption: '판매 카운터' },
+            { src: 'assets/img/works/lini/popup/daegu-sangin-lotte/photo-front.webp', caption: '부스 정면' }
+          ],
           images: [
           { type: 'poster', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/poster-main.webp', caption: '메인 포스터' },
           { type: 'map', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/poster-location.webp', caption: '매장 위치 안내' },
@@ -258,7 +335,11 @@ window.SITE = {
           { type: 'menu', src: 'assets/img/works/lini/popup/daegu-sangin-lotte/menu-beige.webp', caption: '메뉴판 — 베이지' }
         ] },
         { ko: '부산 롯데백화점 광복점', en: 'Lotte Department Store Gwangbok', city: 'Busan', when: '11.20 (금) – 12.3 (목)', place: '지하 1층 아쿠아틱쇼 광장 옆',
-          photos: [{ src: '' }, { src: '' }, { src: '' }],
+          photos: [
+            { src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/photo-booth.webp', caption: '팝업 부스 전경' },
+            { src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/photo-counter.webp', caption: '판매 카운터' },
+            { src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/photo-showcase.webp', caption: '쇼케이스' }
+          ],
           images: [
           { type: 'poster', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/poster-main.webp', caption: '메인 포스터' },
           { type: 'map', src: 'assets/img/works/lini/popup/busan-gwangbok-lotte/poster-location.webp', caption: '매장 위치 안내' },
@@ -274,31 +355,57 @@ window.SITE = {
         { src: 'assets/img/works/lini/menu/menu-character.webp', caption: '캐릭터 메뉴판', r: .707 },
         { src: 'assets/img/works/lini/menu/menu-one-bite.webp', caption: '한입 모찌 메뉴판', r: .707 }
       ],
-      // 키오스크 목업: 메뉴 사진은 src, 이름은 name 에 입력 (비어 있으면 자리표시). 가격은 메뉴판에 적힌 금액
+      // 키오스크 목업: 메뉴 사진 src, 이름 name, 가격 price (메뉴판에 적힌 금액)
       kiosk: {
         main: 'assets/img/works/lini/kiosk/kiosk-main.webp',
         logo: 'assets/img/works/lini/wordmark.png',
         categories: [
           { name: '대왕 모찌', items: [
-            { src: '', name: '', price: 9900 },
-            { src: '', name: '', price: 9900 },
-            { src: '', name: '', price: 9900 },
-            { src: '', name: '', price: 9900 },
-            { src: '', name: '', price: 9900 },
-            { src: '', name: '', price: 9900 }
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/strawberry-cream.webp', name: '딸기 크림 속 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/strawberry-red-bean.webp', name: '딸기 팥 속 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/tangerine-burst.webp', name: '귤 과즙 팡팡 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/tangerine-red-bean.webp', name: '귤 과즙 팥 달콤 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/banana-choco.webp', name: '바나나 초코 꿀조합 모찌', price: 7900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/strawberry-banana-choco.webp', name: '딸바 초코 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/strawberry-choco.webp', name: '딸기 초코 속 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/red-bean-butter.webp', name: '앙버터에 빠진 모찌', price: 7900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/shine-muscat-red-bean.webp', name: '샤인 팥 품은 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/apple-cinnamon.webp', name: '애플 시나몬 포근 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/whole-peach-cream.webp', name: '통복숭아 크림 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/whole-mango-coconut.webp', name: '통망고 코코넛 가득 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/mango-coconut.webp', name: '망고 코코넛 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/mango-strawberry-summer.webp', name: '망고 딸기 썸머 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/melon.webp', name: '멜론 달콤 천국 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/very-berry-cream.webp', name: '베리베리 크림 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/blueberry-cheesecake.webp', name: '블루베리 치케 듬뿍 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/watermelon.webp', name: '수박 과즙 폭탄 모찌', price: 9900 },
+            { src: 'assets/img/works/lini/kiosk/giant-mochi/pineapple.webp', name: '파인애플 상큼 달콤 모찌', price: 9900 }
           ] },
           { name: '한입 모찌', items: [
-            { src: '', name: '', price: 5500 },
-            { src: '', name: '', price: 5500 },
-            { src: '', name: '', price: 5500 },
-            { src: '', name: '', price: 5500 },
-            { src: '', name: '', price: 5500 },
-            { src: '', name: '', price: 5500 }
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/strawberry-cream.webp', name: '딸기 크림 속 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/strawberry-red-bean.webp', name: '딸기 팥 속 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/strawberry-choco.webp', name: '딸기 초코 속 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/strawberry-banana-choco.webp', name: '딸바 초코 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/banana-choco.webp', name: '바나나 초코 꿀조합 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/red-bean-butter.webp', name: '앙버터에 빠진 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/mango-coconut.webp', name: '망고 코코넛 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/mango-strawberry-summer.webp', name: '망고 딸기 썸머 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/melon.webp', name: '멜론 달콤 천국 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/very-berry-cream.webp', name: '베리베리 크림 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/blueberry-cheesecake.webp', name: '블루베리 치케 듬뿍 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/watermelon.webp', name: '수박 과즙 폭탄 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/dark-chocolate.webp', name: '다크 생초코 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/pigbar.webp', name: '돼지바맛 한입 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/churros-choco.webp', name: '츄러스맛 초코 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/persimmon-red-bean-cream.webp', name: '곶감 크림팥 짝꿍 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/yakgwa-red-bean-cream.webp', name: '약과 팥크림 모찌', price: 5500 },
+            { src: 'assets/img/works/lini/kiosk/mini-mochi/red-bean-nut.webp', name: '팥 견과 가득 모찌', price: 5500 }
           ] },
           { name: '양쯔깐루', items: [
-            { src: '', name: '', price: 10900 },
-            { src: '', name: '', price: 11900 },
-            { src: '', name: '', price: 11900 }
+            { src: 'assets/img/works/lini/kiosk/yangzhi-ganlu/original.webp', name: '기본 양쯔깐루', price: 10900 },
+            { src: 'assets/img/works/lini/kiosk/yangzhi-ganlu/raspberry.webp', name: '산딸기 양쯔깐루', price: 11900 },
+            { src: 'assets/img/works/lini/kiosk/yangzhi-ganlu/blueberry.webp', name: '블루베리 양쯔깐루', price: 11900 },
+            { src: 'assets/img/works/lini/kiosk/yangzhi-ganlu/orange.webp', name: '오렌지 양쯔깐루', price: 11900 }
           ] }
         ]
       },
@@ -307,13 +414,86 @@ window.SITE = {
       website: { url: '리니모찌/index.html', host: 'eomchohyeon.github.io/Portfolio/리니모찌', title: 'LINI 공식 홈페이지' },
       stores: [
         { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
-          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+          photos: [
+            { src: 'assets/img/works/lini/store/dongseongro/exterior-day.webp', caption: '매장 외관' },
+            { src: 'assets/img/works/lini/store/dongseongro/street-queue.webp', caption: '거리에서 본 매장' },
+            { src: 'assets/img/works/lini/store/dongseongro/storefront-queue.webp', caption: '매장 앞 대기 줄' },
+            { src: 'assets/img/works/lini/store/dongseongro/counter-sign.webp', caption: '카운터 사인' },
+            { src: 'assets/img/works/lini/store/dongseongro/exterior-night.webp', caption: '야간 간판' }
+          ] },
         { ko: '침산 직영점', en: 'Chimsan Direct-Operated Store', city: 'Daegu', concept: '',
-          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+          role: {
+            tags: ['3D 매장 시뮬레이션', '외관 사인 디자인', '시공 견적용 도면 작성', '시공 견적 진행'],
+            note: 'SketchUp으로 매장 내부를 3D 시뮬레이션하고, 외부 간판·시트 디자인과 시공 견적용 도면 작성, 견적 진행까지 직접 담당했습니다.'
+          },
+          sim: {
+            tool: 'SketchUp', caption: '3D 매장 시뮬레이션', layout: 'tall',
+            images: [
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-04-counter-kiosk.webp', caption: '카운터 · 키오스크' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-11-front-facade.webp', caption: '매장 정면 파사드' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-01-floor-plan.webp', caption: '평면도' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-02-plan-dimensions.webp', caption: '평면 배치 · 치수' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-03-counter-top.webp', caption: '카운터 · 탑뷰' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-08-overview-top.webp', caption: '매장 전체 · 탑뷰' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-09-overview-angle.webp', caption: '매장 전체 · 사선' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-10-counter-side.webp', caption: '카운터 · 측면' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-05-kitchen-sink.webp', caption: '주방 · 싱크' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-06-kitchen-workspace.webp', caption: '주방 · 작업 공간' },
+              { src: 'assets/img/works/lini/store/chimsan/3d/view-07-kitchen-prep.webp', caption: '주방 · 작업대' }
+            ]
+          },
+          plan: { src: 'assets/img/works/lini/store/chimsan/signage-plan.webp', caption: '외관 사인 시공 견적용 도면' },
+          photos: [
+            { src: 'assets/img/works/lini/store/chimsan/exterior.webp', caption: '매장 외관' },
+            { src: 'assets/img/works/lini/store/chimsan/interior-counter.webp', caption: '내부 카운터' },
+            { src: 'assets/img/works/lini/store/chimsan/interior-counter-front.webp', caption: '카운터 정면' },
+            { src: 'assets/img/works/lini/store/chimsan/interior-poster-wall.webp', caption: '양쯔깐루 포스터 월' },
+            { src: 'assets/img/works/lini/store/chimsan/interior-pop.webp', caption: '내부 POP' }
+          ] },
         { ko: '수성구청점', en: 'Suseong-Gucheong Store', city: 'Daegu', concept: '',
-          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] },
+          role: {
+            tags: ['3D 매장 시뮬레이션', '외관 사인 디자인', '시공 견적용 도면 작성', '시공 견적 진행'],
+            note: 'SketchUp으로 매장 내부를 3D 시뮬레이션하고, 외부 간판·시트 디자인과 시공 견적용 도면 작성, 견적 진행까지 직접 담당했습니다.'
+          },
+          sim: {
+            tool: 'SketchUp', caption: '3D 매장 시뮬레이션',
+            images: [
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-06-counter-wide.webp', caption: '카운터 · 쇼케이스' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-07-overview-front.webp', caption: '매장 전체 · 정면' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-01-top-plan.webp', caption: '평면 배치 · 탑뷰' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-05-kitchen-overview.webp', caption: '주방 동선' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-03-counter-close.webp', caption: '카운터 · 키오스크' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-02-kitchen-side.webp', caption: '주방 · 작업대' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-04-overview-left.webp', caption: '매장 전체 · 좌측' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-09-overview-entrance.webp', caption: '매장 전체 · 입구' },
+              { src: 'assets/img/works/lini/store/suseong-gucheong/3d/view-08-front-elevation.webp', caption: '정면 입면' }
+            ]
+          },
+          plan: { src: 'assets/img/works/lini/store/suseong-gucheong/signage-plan.webp', caption: '외관 사인 시공 견적용 도면' },
+          photos: [
+            { src: 'assets/img/works/lini/store/suseong-gucheong/facade-complete.webp', caption: '완성 파사드' },
+            { src: 'assets/img/works/lini/store/suseong-gucheong/exterior.webp', caption: '매장 외관' }
+          ] },
         { ko: '서면점', en: 'Seomyeon Store', city: 'Busan', concept: '',
-          images: [{ src: '', label: 'EXTERIOR' }, { src: '', label: 'INTERIOR' }] }
+          role: {
+            tags: ['3D 매장 시뮬레이션'],
+            note: 'SketchUp으로 매장 외관과 내부 레이아웃, 카운터·키오스크 배치를 3D로 시뮬레이션했습니다.'
+          },
+          sim: {
+            tool: 'SketchUp', caption: '3D 매장 시뮬레이션',
+            images: [
+              { src: 'assets/img/works/lini/store/seomyeon/3d/view-04-counter.webp', caption: '카운터 · 쇼케이스' },
+              { src: 'assets/img/works/lini/store/seomyeon/3d/view-02-entrance.webp', caption: '입구 · 카운터' },
+              { src: 'assets/img/works/lini/store/seomyeon/3d/view-01-overview.webp', caption: '매장 전체' },
+              { src: 'assets/img/works/lini/store/seomyeon/3d/view-03-interior-side.webp', caption: '내부 측면' },
+              { src: 'assets/img/works/lini/store/seomyeon/3d/view-05-counter-door.webp', caption: '카운터 · 출입문' }
+            ]
+          },
+          photos: [
+            { src: 'assets/img/works/lini/store/seomyeon/exterior.webp', caption: '매장 외관' },
+            { src: 'assets/img/works/lini/store/seomyeon/signboard.webp', caption: '간판' },
+            { src: 'assets/img/works/lini/store/seomyeon/interior-curtain.webp', caption: '내부 커튼' }
+          ] }
       ],
       gallery: [
         { src: '', label: 'PACKAGE 16:9', caption: 'Package' }
