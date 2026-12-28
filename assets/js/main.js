@@ -81,7 +81,8 @@
     $('#aboutTitle').setAttribute('aria-label', A.title.map(t => t.replace(/\*/g, '')).join(' '));
     $('#aboutTitle').innerHTML = A.title.map(t => `<span class="line" aria-hidden="true"><span>${esc(t.toUpperCase()).replace(/\s*\*(.+?)\*/g, ' <br class="about__br"><em>$1</em>')}</span></span>`).join('');
     $('#aboutKo').innerHTML = `<h3 class="about__head" data-reveal>${esc(A.heading)}</h3>` +
-      A.body.map((t, i) => `<p data-reveal style="--d:${(i + 1) * .14}s">${esc(t)}</p>`).join('');
+      A.body.map((t, i) => `<p data-reveal style="--d:${(i + 1) * .14}s">${esc(t)}</p>`).join('') +
+      (A.letterButton && S.letter ? `<button class="about__cv mono" type="button" data-reveal style="--d:.42s" data-letter data-magnetic aria-haspopup="dialog"><span>${esc(A.letterButton.label)}</span><span class="about__cv-ko">${esc(A.letterButton.ko)}</span><i aria-hidden="true">↗</i></button>` : '');
     $('#aboutKeys').innerHTML = A.keys.map((k, i) => `<li data-reveal style="--d:${i * .08}s"><span class="k__no">${pad(i + 1)}</span><span class="k__sl">/</span><span class="k__name">${esc(k)}</span></li>`).join('');
     // keyword list "A / B / C" -> unbreakable tokens with soft separators
     const kw = v => / \/ /.test(v) ? v.split(' / ').map(t => `<span class="kw">${esc(t)}</span>`).join(' <i class="sep" aria-hidden="true">/</i> ') : esc(v);
@@ -396,6 +397,180 @@
         </header>`;
     }
 
+    // OWNFIT first screen: product photo + white wordmark
+    function ownfitHero(p, i) {
+      const H = p.ofHero;
+      return `<header class="oh">
+          <figure class="oh__img"><img src="${esc(H.img)}" alt="${esc(H.alt)}" decoding="async" fetchpriority="high"></figure>
+          <div class="oh__body">
+            ${kindTag(p)}
+            <p class="oh__prod mono">${esc(H.product)}</p>
+            <h2 class="oh__title" id="caseTitle"><img src="${esc(H.logo)}" alt="${esc(p.title)}" decoding="async" draggable="false"></h2>
+            <p class="oh__tag">${esc(H.tagline)}</p>
+            <p class="oh__lead">${esc(p.lead || p.summary)}</p>
+            <p class="mono oh__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
+          </div>
+        </header>`;
+    }
+    // OWNFIT blocks: spec, logo, product, process, detail page, package, line-up
+    function ofBlocks(p) {
+      const O = p.of, z = (set, im, cls = '', inner = '') => `<button class="zz ${cls}" type="button" data-set="${set}" data-src="${esc(im.src)}" data-cap="${esc(im.caption)}" aria-label="${esc(im.caption)} 크게 보기">${inner || `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async">`}</button>`;
+      const head = (a, b) => `<p class="cs-head mono"><span>${esc(a)}</span><span>${esc(b)}</span></p>`;
+      const out = [];
+      if (O.spec) out.push(`
+        <section class="cs-sec of-spec" data-nav="Spec" aria-label="Product spec">
+          ${head('Product spec', O.spec.title)}
+          <ul class="of-spec__list">${O.spec.items.map(([v, u, l]) => `<li class="cs-reveal"><b>${esc(v)}<small>${esc(u)}</small></b><span>${esc(l)}</span></li>`).join('')}</ul>
+          ${O.spec.badge ? `<p class="of-badge mono"><i aria-hidden="true">✓</i>${esc(O.spec.badge)}</p>` : ''}
+        </section>`);
+      if (O.logo) { const L = O.logo; out.push(`
+        <section class="cs-sec of-logo" data-nav="Logo" aria-label="Logo">
+          ${head('Brand identity', L.title)}
+          <div class="of-logo__grid">
+            <figure class="of-logo__k cs-reveal"><img src="${esc(L.white)}" alt="OWNFIT 로고 화이트" loading="lazy"><figcaption class="mono">${esc(L.tagline)}</figcaption></figure>
+            <figure class="of-logo__w cs-reveal"><img src="${esc(L.black)}" alt="OWNFIT 로고 블랙" loading="lazy"><figcaption class="mono">Black</figcaption></figure>
+            <figure class="of-logo__r cs-reveal"><img src="${esc(L.round)}" alt="OWNFIT 원형 엠블럼" loading="lazy"><figcaption class="mono">Emblem</figcaption></figure>
+          </div>
+          <p class="of-note">${esc(L.note)}</p>
+        </section>`); }
+      if (O.product) { const R = O.product; out.push(`
+        <section class="cs-sec of-prod" data-nav="Product" aria-label="Main product">
+          ${head('Main product', '대표 제품')}
+          <div class="of-intro"><h3>${esc(R.title)}</h3><p>${esc(R.note)}</p></div>
+          <div class="of-bento">${R.images.map((im, k) => z('prod', im, `of-bento__i${k ? '' : ' is-tall'}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
+        </section>`); }
+      if (O.process) { const R = O.process; out.push(`
+        <section class="cs-sec of-proc" data-nav="Process" aria-label="Product development">
+          ${head('Product development', R.title)}
+          <p class="of-note of-note--top">${esc(R.note)}</p>
+          <ol class="of-steps">${R.steps.map(([t, d], k) => `<li class="cs-reveal" style="transition-delay:${k * .06}s"><span class="mono">${pad(k + 1)}</span><b>${esc(t)}</b><em>${esc(d)}</em></li>`).join('')}</ol>
+        </section>`); }
+      const det = (D, nav, a, b, set) => `
+        <section class="cs-sec of-det${set === 'suit' ? ' of-det--suit' : ''}" data-nav="${esc(nav)}" aria-label="${esc(nav)}">
+          ${head(a, b)}
+          <div class="of-det__wrap">
+            <div class="of-det__phone"><div class="of-det__frame" tabindex="0" aria-label="${esc(D.frame || '롤매트 상세페이지 — 스크롤해서 보기')}"><img src="${esc(D.src)}" alt="${esc(D.alt || 'OWNFIT 컴팩트 롤매트 상세페이지 전체')}" loading="lazy" decoding="async"></div><i class="of-det__bar" aria-hidden="true"><b></b></i></div>
+            <div class="of-det__side">
+              ${D.status ? `<span class="of-det__st mono"><i aria-hidden="true"></i>${esc(D.status)}</span>` : ''}
+              <h3>${esc(D.title)}</h3>
+              <p class="of-note">${esc(D.note)}</p>
+              <ol class="of-det__toc">${D.toc.map(([t, y], k) => `<li><button type="button" data-y="${y}"><span class="mono">${pad(k + 1)}</span>${esc(t)}</button></li>`).join('')}</ol>
+              ${D.more ? `<div class="of-det__more">${D.more.map(im => z(set, im, 'of-det__m', `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>` : ''}
+              <a class="of-det__open mono" href="${esc(D.src)}" target="_blank" rel="noopener">상세페이지 원본 크기로 보기 ↗</a>
+            </div>
+          </div>
+        </section>`;
+      if (O.detail) out.push(det(O.detail, 'Detail page', 'Detail page', '상세페이지', 'det'));
+      if (O.suit) out.push(det(O.suit, O.suit.nav, O.suit.nav, O.suit.label, 'suit'));
+      if (O.pack) { const K = O.pack; out.push(`
+        <section class="cs-sec of-pack" data-nav="Package" aria-label="Package and print">
+          ${head('Package & print', K.title)}
+          <p class="of-note of-note--top">${esc(K.note)}</p>
+          <div class="of-pack__grid">${K.items.map(im => z('pack', im, im.ghost ? 'is-ghost' : `of-pack__i${im.wide ? ' is-wide' : ''}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
+          ${K.leaflet ? (() => { const F = K.leaflet, bg = s => `background-image:url('${esc(s)}')`; return `<div class="of-leaf">
+            <div class="of-leaf__txt"><p class="mono">Leaflet</p><h4>${esc(F.title)}</h4><p>${esc(F.note)}</p>
+              <div class="of-leaf__tabs mono" role="group" aria-label="리플렛 보기"><button type="button" data-st="0" class="is-on" aria-pressed="true">Front</button><button type="button" data-st="1" aria-pressed="false">Inside</button><button type="button" data-st="2" aria-pressed="false">Back</button></div>
+              <span class="of-leaf__hint mono" aria-hidden="true"><i></i><b>Click to open</b></span>
+              ${z('leaf', { src: F.inner, caption: '리플렛 속지 · 사용 방법과 관리' }, 'of-leaf__zoom mono', '펼친 면 크게 보기 ↗')}${z('leaf', { src: F.outer, caption: '리플렛 겉면 · 앞 · 뒤 표지' }, 'is-ghost', ' ')}</div>
+            <div class="lf"><button class="lf__stage" type="button" aria-expanded="false" aria-label="리플렛 펼치기 (앞표지)">
+              <span class="lf__book">
+                <span class="lf__base"><span class="lf__face lf__in" style="${bg(F.inner)}"></span><span class="lf__face lf__rear" style="${bg(F.outer)}"></span></span>
+                <span class="lf__flap"><span class="lf__face lf__front lf__whole" style="${bg(F.outer)}"></span><span class="lf__face lf__back lf__whole" style="${bg(F.inner)}"></span>${(function seg(i) { if (i > 3) return ''; const fp = ((4 + i) / 7 * 100).toFixed(3), bp = ((3 - i) / 7 * 100).toFixed(3); return `<span class="lf__seg lf__seg--${i}"><span class="lf__face lf__front" style="${bg(F.outer)};background-position:${fp}% 0"></span><span class="lf__face lf__back" style="${bg(F.inner)};background-position:${bp}% 0"></span>${seg(i + 1)}</span>`; })(0)}</span>
+              </span>
+            </button></div>
+          </div>`; })() : ''}
+        </section>`); }
+      if (O.lineup) { const U = O.lineup; out.push(`
+        <section class="cs-sec of-line" data-nav="Line-up" aria-label="Line-up">
+          ${head('Line-up', 'In progress')}
+          <div class="of-intro"><h3>${esc(U.title)}</h3><p>${esc(U.note)}</p></div>
+          <div class="of-line__grid">${U.items.map((it, k) => `<article class="of-line__c cs-reveal">
+            ${z('line' + k, it.images[0], 'of-line__img', `<img src="${esc(it.images[0].src)}" alt="${esc(it.images[0].caption)}" loading="lazy" decoding="async">${it.images.length > 1 ? `<span class="of-line__n mono">+${it.images.length - 1}</span>` : ''}`)}
+            ${it.images.slice(1).map(im => z('line' + k, im, 'is-ghost', ' ')).join('')}
+            <div class="of-line__t"><p class="mono">${esc(it.name)}</p><h4>${esc(it.ko)}</h4><span class="of-line__st mono">순차 추가 중</span></div>
+          </article>`).join('')}</div>
+        </section>`); }
+      if (O.collab) { const C = O.collab, I = C.influencer;
+        out.push(`
+        <section class="cs-sec of-col" data-nav="Collab" aria-label="Collaboration">
+          <div class="of-col__page">
+            <div class="of-col__bar mono"><span>OWNFIT × Collaboration</span><span class="of-col__live"><i aria-hidden="true"></i>Ongoing</span></div>
+            <div class="of-col__intro"><h3>${C.title.map(esc).join('<br>')}</h3><p>${esc(C.note)}</p></div>
+
+            <article class="of-col__ch of-col__inf">
+              <div class="of-col__txt">
+                <p class="of-col__no mono"><b>01</b>Influencer</p>
+                <h4>${esc(I.name)}</h4>
+                <p class="of-col__role">${esc(I.role)}</p>
+                <span class="of-col__chip mono">${esc(I.product)}</span>
+                <p>${esc(I.text)}</p>
+                <ul class="of-col__made">${I.made.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+              </div>
+              <div class="of-col__pages">${I.pages.map(im => z('collab', im, 'of-col__pg cs-reveal', `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="of-col__pgl mono">${esc(im.caption)}<em>전체 보기 ↗</em></span>`)).join('')}</div>
+            </article>
+
+          </div>
+        </section>`); }
+      return out.join('');
+    }
+
+    // UI/UX case rebuilt from the Figma source: analysis, persona, flow, wireframe, before / after screens
+    function uxBlocks(p) {
+      const U = p.ux, A = U.analysis, R = U.review;
+      const z = (set, im, cls = '', inner = '') => `<button class="zz ${cls}" type="button" data-set="${set}" data-src="${esc(im.src)}" data-cap="${esc(im.caption)}" aria-label="${esc(im.caption)} 크게 보기">${inner || `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async">`}</button>`;
+      const head = (a, b) => `<p class="cs-head mono"><span>${esc(a)}</span><span>${esc(b)}</span></p>`;
+      const tabs = (list, name) => `<div class="ux-tabs mono" role="tablist" aria-label="${esc(name)}">${list.map((t, k) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${!k}"${k ? ' tabindex="-1"' : ''}>${esc(t)}</button>`).join('')}</div>`;
+      const phone = (src, cap, cls = '') => `<figure class="ux-ph ${cls}">${z('scr', { src, caption: cap }, 'ux-ph__f')}<figcaption class="mono">${cls.includes('is-before') ? 'Before' : 'After'}</figcaption></figure>`;
+      return `
+        <section class="cs-sec ux-an" data-nav="Analysis" aria-label="App analysis">
+          ${head('App analysis', '기존 앱 분석')}
+          <div class="ux-intro"><h3>${esc(A.title)}</h3><p>${esc(A.note)}</p></div>
+          <div class="ux-an__grid">${A.items.map((it, k) => `<article class="ux-an__c cs-reveal" style="transition-delay:${k * .05}s"><span class="mono">${pad(k + 1)}</span><h4>${esc(it.t)}</h4><ul>${it.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
+          <div class="ux-rv">
+            <div class="ux-rv__score"><p class="mono">${esc(R.label)}</p><b>${esc(R.score)}<small>/ 5</small></b><i class="ux-rv__bar" style="--v:${(+R.score / 5).toFixed(3)}" aria-hidden="true"></i><span class="mono">${esc(R.count)}</span></div>
+            <div class="ux-rv__list">${R.quotes.map(q => `<blockquote class="cs-reveal">${esc(q)}</blockquote>`).join('')}<p class="ux-rv__sum"><b class="mono">${esc(R.sumLabel)}</b>${esc(R.sum)}</p></div>
+          </div>
+        </section>
+        <section class="cs-sec ux-ps" data-nav="Persona" aria-label="Persona">
+          ${head('Persona', '사용자 시나리오')}
+          <div class="ux-ps__grid">${U.persona.map(P => `<article class="ux-ps__c cs-reveal">
+            <div class="ux-ps__who"><img src="${esc(P.img)}" alt="" loading="lazy" decoding="async"><div><h4>${esc(P.name)}</h4><dl>${P.info.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
+            <p class="ux-ps__q">${esc(P.quote)}</p>
+            <div class="ux-ps__sc"><p class="mono">Scenario</p><p>${esc(P.scene)}</p><ol>${P.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+          </article>`).join('')}</div>
+        </section>
+        <section class="cs-sec ux-fl" data-nav="Flow" aria-label="WorkFlow and SiteMap">
+          ${head('Information architecture', 'WorkFlow / SiteMap')}
+          <div class="ux-fl__top"><h3>흐름을 먼저 설계하고</h3>${tabs(U.flow.map(f => f.tab), '흐름도 보기')}</div>
+          ${U.flow.map((f, k) => `<div class="ux-pane ux-fl__pane" data-pane="${k}"${k ? ' hidden' : ''}>${z('flow', f, 'ux-fl__img', `<img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(f.caption)} · 크게 보기 ↗</span>`)}</div>`).join('')}
+        </section>
+        <section class="cs-sec ux-wf" data-nav="Wireframe" aria-label="Wireframe">
+          ${head('Wireframe', U.wire.length + ' screens')}
+          <div class="ux-wf__grid">${U.wire.map((w, k) => `<figure class="cs-reveal" style="transition-delay:${(k % 6) * .04}s">${z('wf', w, 'ux-wf__i')}<figcaption class="mono"><span>${pad(k + 1)}</span>${esc(w.caption)}</figcaption></figure>`).join('')}</div>
+        </section>
+        <section class="cs-sec ux-rd" data-nav="Redesign" aria-label="Redesign — before and after">
+          ${head('Redesign', 'Before / After')}
+          <div class="ux-rd__top"><h3>기존 화면과 비교해 보세요</h3>${tabs(U.screens.map(s => s.ko), '화면 선택')}</div>
+          ${U.screens.map((S, k) => `<div class="ux-pane ux-rd__pane" data-pane="${k}"${k ? ' hidden' : ''}>
+            <div class="ux-rd__phones${S.before ? '' : ' is-solo'}">${S.before ? phone(S.before, `기존 ${S.ko} 화면`, 'is-before') : `<div class="ux-rd__new"><p class="mono">New feature</p><h5>기존 앱에는<br>없던 화면</h5>${S.steps ? `<ol>${S.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`}${phone(S.after, `리디자인 ${S.ko} 화면`, 'is-after')}</div>
+            <div class="ux-rd__notes"><p class="mono">${pad(k + 1)} — ${esc(S.tab)}${S.badge ? `<em>${esc(S.badge)}</em>` : ''}</p><h4>${esc(S.ko)}</h4>${S.lead ? `<p class="ux-rd__lead">${esc(S.lead)}</p>` : ''}<ol>${S.notes.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>${S.parts ? `<div class="ux-rd__parts"><p class="mono">화면 구성</p><ul>${S.parts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>
+          </div>`).join('')}
+        </section>
+        ${U.mockup ? `<figure class="ux-mock cs-reveal"><img src="${esc(U.mockup.src)}" alt="${esc(U.mockup.alt)}" loading="lazy" decoding="async"></figure>` : ''}`;
+    }
+
+    // tab groups inside the UI/UX case (flow / redesign)
+    function uxFx() {
+      $$('.ux-fl, .ux-rd', body).forEach(sec => {
+        const bs = $$('.ux-tabs button', sec), panes = $$('.ux-pane', sec);
+        const go = n => { bs.forEach((b, k) => { b.setAttribute('aria-selected', k === n); b.tabIndex = k === n ? 0 : -1; }); panes.forEach((p, k) => { p.hidden = k !== n; }); };
+        bs.forEach((b, k) => {
+          b.addEventListener('click', () => go(k));
+          b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = (k + d + bs.length) % bs.length; go(n); bs[n].focus(); });
+        });
+      });
+    }
+
     function open(id) {
       const i = S.projects.findIndex(p => p.id === id);
       if (i < 0) return;
@@ -403,7 +578,7 @@
       $('#caseIdx').textContent = `CASE ${pad(i + 1)} / ${pad(S.projects.length)} — ${p.title}`;
       el.dataset.theme = p.theme || '';
       body.innerHTML = `
-        ${p.hero ? liniHero(p, i) : `<header class="case__hero">
+        ${p.hero ? liniHero(p, i) : p.ofHero ? ownfitHero(p, i) : `<header class="case__hero">
           ${kindTag(p)}
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
           <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : esc(p.title)}</h2>
@@ -413,7 +588,7 @@
           ${(p.meta || [['Client', p.client], ['Role', p.role], ['Year', p.year], ['Scope', p.tags.join(' / ')]])
             .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${Array.isArray(v) ? esc(v[0]) + v.slice(1).map(t => `<small>${esc(t)}</small>`).join('') : esc(v)}</dd></div>`).join('')}
         </dl>
-        ${p.hero ? '' : p.caseCover
+        ${p.hero || p.ofHero ? '' : p.caseCover
           ? `<figure class="case__cover case__cover--brand"><img src="${esc(p.caseCover.src)}" alt="${esc(p.caseCover.alt || p.title)}" decoding="async">${(p.caseCover.notes || []).map((n, k) => `<span class="bc-note bc-note--${k + 1} mono">${esc(n)}</span>`).join('')}</figure>`
           : `<figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>`}
         ${p.slogan ? `<p class="cs-slogan" aria-label="${esc(p.slogan.join(' '))}">${p.slogan.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</p>` : ''}
@@ -460,6 +635,8 @@
       crossFx(p);
       liniFx(p);
       webFx();
+      ofFx();
+      uxFx();
       caseNav();
     }
 
@@ -793,6 +970,8 @@
           </div>
         </section>`;
       }
+      if (p.of) return ofBlocks(p) + (B.website || '');
+      if (p.ux) return uxBlocks(p);
       return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
@@ -1051,7 +1230,7 @@
     }
     // image viewer for .sh rows (prev / next stay inside the same row)
     function shotFx(p) {
-      if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__pv, .ss__tabs, .gs__zoom', body)) return;
+      if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__pv, .ss__tabs, .gs__zoom, .zz', body)) return;
       const m = document.createElement('div');
       m.className = 'igm vw'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이미지 크게 보기');
       m.innerHTML = `<div class="igm__bg" data-x></div><figure class="vw__fig"><img alt=""><figcaption class="mono"></figcaption></figure>
@@ -1088,6 +1267,7 @@
       }
       $$('.ss__pv', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV(st.sim.images.map(im => ({ src: im.src, caption: `${st.ko} · ${st.sim.caption} · ${im.caption}` })), 0, b); }));
       $$('.ss__ph', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV(st.photos.filter(ph => ph.src).map(ph => ({ src: ph.src, caption: `${st.ko} · ${ph.caption || '매장 사진'}` })), st.photos.filter(ph => ph.src).indexOf(st.photos[+b.dataset.k]), b); }));
+      $$('.zz', body).forEach(b => b.addEventListener('click', () => { const set = $$(`.zz[data-set="${b.dataset.set}"]`, body); openV(set.map(x => ({ src: x.dataset.src, caption: x.dataset.cap })), set.indexOf(b), b); }));
       $$('[data-x]', m).forEach(x => x.addEventListener('click', shut));
       $('.igm__prev', m).addEventListener('click', () => show(cur - 1));
       $('.igm__next', m).addEventListener('click', () => show(cur + 1));
@@ -1182,6 +1362,31 @@
       };
       liniScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
       liniScroll();
+    }
+
+    function ofFx() {
+      $$('.of-leaf', body).forEach(w => {
+        const l = $('.lf', w), b = $('.lf__stage', w), h = $('.of-leaf__hint b', w);
+        const tabs = $$('.of-leaf__tabs button', w);
+        const hint = ['Click to open', 'Click to turn over', 'Click to flip back'], lab = ['리플렛 펼치기 (앞표지)', '리플렛 뒤집기 (속지)', '앞표지로 돌리기 (뒷표지)'];
+        let st = 0;
+        const go = n => { const was = st === 1, now = n === 1; if (was !== now && !reduced) { l.classList.remove('bend-o', 'bend-c'); void l.offsetWidth; l.classList.add(now ? 'bend-o' : 'bend-c'); } st = n; l.classList.toggle('is-open', n === 1); l.classList.toggle('is-back', n === 2); w.classList.toggle('is-open', n === 1); b.setAttribute('aria-expanded', n === 1); b.setAttribute('aria-label', lab[n]); h.textContent = hint[n]; tabs.forEach((t, i) => { t.classList.toggle('is-on', i === n); t.setAttribute('aria-pressed', i === n); }); };
+        b.addEventListener('click', () => go((st + 1) % 3));
+        tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+      });
+      $$('.of-det', body).forEach(sec => {
+      const fr = $('.of-det__frame', sec); if (!fr) return;
+      const img = $('img', fr), btns = $$('.of-det__toc button', sec), bar = $('.of-det__bar b', sec);
+      const ys = btns.map(b => +b.dataset.y);
+      btns.forEach(b => b.addEventListener('click', () => fr.scrollTo({ top: Math.max(0, +b.dataset.y * img.offsetHeight - 8), behavior: reduced ? 'auto' : 'smooth' })));
+      let raf = 0;
+      const upd = () => { raf = 0; const h = img.offsetHeight || 1, y = (fr.scrollTop + fr.clientHeight * .3) / h;
+        let on = -1; ys.forEach((v, k) => { if (y >= v) on = k; });
+        btns.forEach((b, k) => b.classList.toggle('is-on', k === on));
+        if (bar) bar.style.transform = `scaleY(${Math.min(1, fr.scrollTop / Math.max(1, h - fr.clientHeight)).toFixed(3)})`; };
+      fr.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+      img.addEventListener('load', upd); upd();
+      });
     }
 
     // official website: PC / mobile mockups, iframe scaled from a real desktop / phone width
@@ -1298,6 +1503,97 @@
     t(); setInterval(t, 1000);
   }
 
+  /* ---------- self introduction: floating sheet ---------- */
+  function letter() {
+    const L = S.letter; if (!L) return;
+    const print = /[?&]clprint\b/.test(location.search);
+    const dl = (L.downloads || []).map(d => `<a class="cl__dl" href="${esc(d.src)}" download><span>${esc(d.type)}</span><i aria-hidden="true">↓</i></a>`).join('');
+    const sec = (s, i) => `
+      <section class="cl__sec" id="cl-${i + 1}">
+        <header class="cl__sh">
+          <span class="cl__no">${pad(i + 1)}</span>
+          <p class="mono">${esc(s.en)}</p>
+          <h3>${esc(s.ko)}</h3>
+        </header>
+        <div class="cl__sb">
+          <p class="cl__lead">${esc(s.lead)}</p>
+          ${(s.body || []).map(t => `<p>${esc(t)}</p>`).join('')}
+          ${s.cards ? `<div class="cl__cards">${s.cards.map(k => `<article class="cl__card"><p class="mono">${esc(k.ko)}</p><h4>${esc(k.name)}</h4><p>${esc(k.text)}</p><ul class="mono">${k.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div>` : ''}
+          ${s.rows ? `<dl class="cl__rows">${s.rows.map(r => `<div><dt class="mono">${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>` : ''}
+          ${s.after ? `<p>${esc(s.after)}</p>` : ''}
+        </div>
+      </section>`;
+    const el = document.createElement('div');
+    el.className = 'cl'; el.hidden = !print;
+    el.innerHTML = `
+      <div class="cl__veil" data-close></div>
+      <div class="cl__panel" role="dialog" aria-modal="true" aria-labelledby="clTitle" tabindex="-1">
+        <div class="cl__bar mono">
+          <span class="cl__tag"><i></i><span>${esc(L.label)}</span></span>
+          <div class="cl__acts">${dl ? `<span class="cl__dlh">Download</span>${dl}` : ''}<button class="cl__x" type="button" data-close aria-label="자기소개서 닫기">Close <i aria-hidden="true">×</i></button></div>
+        </div>
+        <div class="cl__doc">
+          <header class="cl__hero">
+            <figure class="cl__ph">${L.portrait ? `<img src="${esc(L.portrait)}" alt="${esc(L.name)} 프로필 사진" loading="lazy" decoding="async">` : ''}</figure>
+            <div class="cl__hb">
+              <p class="cl__role mono">${esc(L.role)}</p>
+              <h2 class="cl__title" id="clTitle">${L.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+              <p class="cl__name"><b>${esc(L.name)}</b><span class="mono">${esc(L.english)}</span></p>
+              <p class="cl__hl">${esc(L.headline)}</p>
+              <p class="cl__intro">${esc(L.intro)}</p>
+            </div>
+          </header>
+          <dl class="cl__facts">${L.facts.map(f => `<div><dt class="mono">${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+          <nav class="cl__toc mono" aria-label="자기소개서 목차">${L.sections.map((s, i) => `<a href="#cl-${i + 1}"><span>${pad(i + 1)}</span>${esc(s.ko)}</a>`).join('')}</nav>
+          ${L.sections.map(sec).join('')}
+          <section class="cl__skills">
+            <p class="cl__kick mono">Core Skills <span>핵심 역량</span></p>
+            <ol>${L.skills.map((k, i) => `<li><span class="mono">${pad(i + 1)}</span><b>${esc(k[0])}</b><em>${esc(k[1])}</em></li>`).join('')}</ol>
+          </section>
+          ${L.history ? `<section class="cl__hist">
+            <p class="cl__kick mono">Education &amp; Certification <span>학력 · 교육 · 자격</span></p>
+            <div class="cl__hg">${L.history.map(g => `<div class="cl__hcol"><h4><span class="mono">${esc(g[0])}</span>${esc(g[1])}</h4><ul>${g[2].map(r => `<li><span class="mono">${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join('')}</ul></div>`).join('')}</div>
+          </section>` : ''}
+          <footer class="cl__end">
+            <p class="cl__thanks">${esc(L.closing)}</p>
+            <p class="cl__sign mono"><span>${esc(L.english)}</span><span>${esc(S.profile.email || '')}</span></p>
+          </footer>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+    const panel = $('.cl__panel', el), main = $('#main'), hdr = $('#hdr');
+    if (print) { root.classList.add('cl-print'); return; }
+    let last = null, t;
+    const open = () => {
+      clearTimeout(t); last = document.activeElement;
+      el.hidden = false; panel.scrollTop = 0; void el.offsetWidth;
+      el.classList.add('is-open'); root.classList.add('is-locked');
+      main.inert = true; hdr.inert = true;
+      panel.focus({ preventScroll: true });
+    };
+    const shut = () => {
+      if (!el.classList.contains('is-open')) return;
+      el.classList.remove('is-open'); root.classList.remove('is-locked');
+      main.inert = false; hdr.inert = false;
+      t = setTimeout(() => { el.hidden = true; }, reduced ? 0 : 500);
+      if (last) last.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-letter]')) { e.preventDefault(); open(); }
+      else if (e.target.closest('.cl [data-close]')) shut();
+      const a = e.target.closest('.cl__toc a');
+      if (a) { e.preventDefault(); const s = $(a.getAttribute('href'), el); panel.scrollTo({ top: s.offsetTop - $('.cl__bar', el).offsetHeight - 12, behavior: reduced ? 'auto' : 'smooth' }); }
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.stopPropagation(); shut(); }
+      if (e.key === 'Tab') {
+        const f = [...el.querySelectorAll('a[href], button')]; if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+
   /* ---------- init ---------- */
   addEventListener('pageshow', () => root.classList.remove('is-leaving'));
   render();
@@ -1315,6 +1611,7 @@
   clock();
   cases();
   workCats();
+  letter();
   // content slides away under the header once past the hero (header itself stays transparent)
   (() => {
     const sh = $('#hdrShade'); if (!sh) return;

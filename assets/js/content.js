@@ -35,8 +35,114 @@ window.SITE = {
 
   band: ['DESIGN', 'BUILD', 'CREATE', 'EXPERIMENT'],
 
+  // 자기소개서 (About 의 버튼으로 여는 떠 있는 창)
+  //  downloads: 파일을 바꾸려면 같은 이름으로 덮어쓰거나 경로를 수정하세요
+  letter: {
+    label: 'SYS.03 / Self Introduction',
+    title: ['Self', 'Introduction'],
+    name: '엄초현', english: 'EOM CHOHYEON',
+    role: '브랜딩 · UI/UX · 웹디자인',
+    portrait: 'assets/img/portrait-letter.jpg',
+    headline: '브랜드의 시작부터 성장까지, 디자인으로 연결합니다.',
+    intro: '사람에 대한 이해를 바탕으로 브랜드의 방향을 설계하고, 디자인과 기술로 실제 비즈니스를 구현하는 디자이너입니다.',
+    facts: [
+      ['Background', '대구대학교 재활심리학과'],
+      ['Role', 'UI/UX · 웹 · 그래픽 · 브랜딩 디자이너'],
+      ['Brands', 'RYUEN / LINI MOCHI / OWNFIT'],
+      ['Training', '디자인 · 개발 교육 5개 과정 이수']
+    ],
+    sections: [
+      {
+        en: 'About me', ko: '성장 과정',
+        lead: '사람을 이해하는 일에서 디자인을 시작했습니다.',
+        body: [
+          '심리학을 전공하며 사람의 행동과 사고방식에 관심을 가져왔습니다. 사용자의 입장에서 문제를 바라보는 습관은 보기 좋은 것을 넘어, 실제로 필요한 경험을 설계하는 디자인으로 저를 이끌었습니다.',
+          '학생회 임원과 부과대로 활동하며 서로 다른 의견을 조율하고 공동의 목표를 이끌어내는 과정에서 소통과 책임감의 중요성을 배웠습니다.',
+          '이후 그래픽디자인, 웹퍼블리싱, UI/UX 교육을 차례로 이수했습니다. 특히 720시간의 웹퍼블리셔 · UI/UX · 웹디자인 양성 과정에서 투썸플레이스 UI/UX, 한화솔루션 · 한솥도시락 웹사이트 리디자인 등의 프로젝트를 진행하며 기획부터 화면 설계, 웹 구현까지 이어지는 흐름을 익혔습니다.',
+          '최근에는 소프트웨어 개발 실무 과정과 생성형 AI 기반 웹 서비스 개발(바이브코딩) 과정까지 이수하며, 디자인을 직접 작동하는 서비스로 만드는 기술의 폭을 넓히고 있습니다.'
+        ]
+      },
+      {
+        en: 'Experience', ko: '주요 실무 경험',
+        lead: '브랜드의 시작부터 운영까지, 전 과정을 직접 경험했습니다.',
+        body: ['주식회사 류엔에서 디자이너로 근무하며 패션 쇼핑몰 RYUEN, 디저트 브랜드 리니모찌(LINI MOCHI), 스포츠 브랜드 온핏(OWNFIT)의 브랜딩과 디자인을 담당했습니다.'],
+        cards: [
+          { name: 'LINI MOCHI', ko: '디저트 브랜드', text: '로고, 패키지, 메뉴판, 홍보물부터 매장 공간, 웹사이트, SNS까지 온·오프라인 전반을 디자인했습니다. 직영점과 백화점 팝업스토어 운영에 필요한 디자인을 맡아, 어느 접점에서든 같은 브랜드 경험이 전달되도록 했습니다.', tags: ['Brand Identity', 'Package', 'Space', 'Web · SNS'] },
+          { name: 'OWNFIT', ko: '스포츠 브랜드', text: '스포츠용품과 의류의 브랜드 기획, 제품·패키지 디자인, 상세페이지, 자사몰 구축과 온라인 채널 운영을 담당했습니다. 중국 현지 공장 방문에 동행해 샘플 검토부터 생산, 상품화까지의 과정을 직접 경험했습니다.', tags: ['Brand Planning', 'Product', 'Detail Page', 'E-Commerce'] },
+          { name: 'RYUEN', ko: '패션 쇼핑몰', text: '자사몰과 스마트스토어의 상품 썸네일과 상세페이지를 디자인하고 쇼핑몰을 관리했습니다. 플레이오토 2.0으로 쿠팡, 11번가, G마켓, 옥션, 카카오스타일, 카카오스토어, 롯데ON 등 여러 마켓을 통합 관리했습니다.', tags: ['Thumbnail', 'Detail Page', 'Online Store', 'PlayAuto 2.0'] }
+        ],
+        after: '이 경험으로 디자인이 결과물을 만드는 일을 넘어, 브랜드의 방향과 제품의 경쟁력, 고객 경험을 잇는 일이라는 것을 배웠습니다.'
+      },
+      {
+        en: 'Competency', ko: '직무 역량 및 차별점',
+        lead: '디자인을 실제로 작동하는 결과물로 만듭니다.',
+        body: ['저의 강점은 디자인을 특정 매체에 한정하지 않고, 브랜드에 필요한 결과물을 직접 기획하고 구현할 수 있다는 점입니다.'],
+        rows: [
+          ['Design & Build', 'Photoshop, Illustrator, Figma로 그래픽과 UI/UX를 디자인하고, HTML·CSS·JavaScript로 직접 퍼블리싱합니다.'],
+          ['Commerce', '카페24 자사몰 구축·운영과 네이버 스마트스토어, 쿠팡, 11번가, G마켓 등 채널 운영 경험으로 디자인이 판매와 고객 경험으로 이어지는 구조를 이해합니다.'],
+          ['Space & Print', 'SketchUp 공간 디자인, 제품 패키지 설계, 인쇄물 제작까지 디지털과 오프라인을 아우릅니다.'],
+          ['AI Workflow', 'Claude, ChatGPT, VS Code, GitHub로 생성형 AI와 바이브코딩을 활용해 콘텐츠 제작과 웹 구현의 효율을 높이고 있습니다. 새로운 기술은 실무에 맞는 방식으로 적용해 완성도와 생산성을 함께 끌어올립니다.']
+        ]
+      },
+      {
+        en: 'Work attitude', ko: '업무 태도 및 문제 해결',
+        lead: '맡은 범위를 넘어, 필요한 해결책을 먼저 고민합니다.',
+        body: [
+          '실무에서는 정해진 디자인뿐 아니라 브랜드 운영 중 생기는 문제를 찾아 해결하는 경험을 쌓았습니다. 제품 제작 중의 수정 사항, 채널별 운영 환경, 디자인과 생산 사이의 차이를 고려해 상황에 맞는 방법을 찾았습니다.',
+          '여러 업무가 동시에 진행될 때는 우선순위를 정하고 목적과 진행 상황을 정리해 효율적으로 관리합니다. 새로운 분야도 필요한 지식을 스스로 익혀 업무에 바로 적용합니다.',
+          '디자인의 완성도와 함께 일정, 비용, 제작 가능성, 고객 경험까지 실제 업무에 영향을 주는 요소를 함께 보며 책임감 있게 일합니다.'
+        ]
+      },
+      {
+        en: 'Vision', ko: '지원 동기 및 입사 후 포부',
+        lead: '브랜드의 가치를 설계하고, 함께 성장하는 디자이너가 되겠습니다.',
+        body: [
+          '디자인은 브랜드의 정체성을 표현하는 것을 넘어 고객과 브랜드의 관계를 만들고, 기업의 성장에 기여하는 수단이라고 생각합니다. 브랜드 기획부터 그래픽, UI/UX, 웹 구축, 제품 개발과 온라인 운영까지 경험하며 디자인과 비즈니스가 하나로 연결되어 있다는 것을 배웠습니다.',
+          '앞으로는 체계적인 디자인 환경에서 다양한 구성원과 협업하며 전문성을 키우고 싶습니다. 사용자의 요구와 브랜드의 방향을 정확히 이해하고, 이를 일관된 디자인으로 구현해 조직의 목표에 기여하겠습니다.',
+          '장기적으로는 브랜드의 전략과 아이덴티티, 고객 경험 전반을 설계하는 브랜딩 디자이너로 성장하고자 합니다.'
+        ]
+      }
+    ],
+    skills: [
+      ['Branding', '브랜드 기획 및 BI/BX 디자인'],
+      ['UI/UX', '사용자 경험 및 인터페이스 설계'],
+      ['Web Design', '웹디자인 및 웹퍼블리싱'],
+      ['Graphic Design', '패키지, 인쇄물 및 홍보 콘텐츠'],
+      ['E-Commerce', '자사몰 및 온라인 판매 채널 운영'],
+      ['AI & Technology', '생성형 AI 및 바이브코딩']
+    ],
+    // 학력 · 교육 · 자격 (사람인 이력서 기준)
+    history: [
+      ['Education', '학력', [
+        ['2021.03–2025.02', '대구대학교 재활심리학과 졸업']
+      ]],
+      ['Training', '교육 이수', [
+        ['2024.08–2025.10', '그린컴퓨터아트학원 · 일러스트 활용 및 그래픽 디자인 과정'],
+        ['2024.10–2024.11', '이음컴퓨터디자인학원 · 웹퍼블리셔 활용 과정'],
+        ['2024.12–2025.06', '영진직업전문학교 · 웹퍼블리셔 · UI/UX · 웹디자인 양성 과정 (720시간)'],
+        ['2026.02–2026.03', '코리아IT아카데미 · 소프트웨어 개발 및 정보시스템 실무 과정'],
+        ['2026.11–2026.12', 'SBS아카데미컴퓨터AIX학원 · 생성형 AI 기반 웹 서비스 기획 및 개발 (Vibe Coding)']
+      ]],
+      ['Certification', '자격', [
+        ['2025.10', '컴퓨터활용능력 2급'],
+        ['2025.06', '정보처리기사 필기 합격'],
+        ['2025.04', '웹디자인개발기능사'],
+        ['2025.04', '컴퓨터그래픽스운용기능사'],
+        ['2025.01', 'GTQ 일러스트 1급'],
+        ['2024.08', 'GTQ 포토샵 1급'],
+        ['2023.12 · 2024.01', 'ITQ A등급 (아래한글 · 파워포인트)']
+      ]]
+    ],
+    closing: '읽어주셔서 감사합니다.',
+    downloads: [
+      { type: 'PDF', src: 'assets/doc/eom-chohyeon-self-introduction.pdf' },
+      { type: 'PNG', src: 'assets/doc/eom-chohyeon-self-introduction.png' },
+      { type: 'JPG', src: 'assets/doc/eom-chohyeon-self-introduction.jpg' }
+    ]
+  },
+
   about: {
-    portrait: 'assets/img/portrait.jpg',
+    portrait: 'assets/img/portrait-full.jpg',
     // 시스템 메타데이터 (디코딩 효과로 등장)
     sys: ['SYS.02 / About me', 'System active', 'EOM CHOHYEON', 'Multidisciplinary designer'],
     // 메인 타이틀: *단어* = 강조
@@ -46,18 +152,22 @@ window.SITE = {
       '브랜딩, UI/UX, 웹디자인과 그래픽 디자인을 아우르는 디자이너 엄초현입니다. 브랜드 아이덴티티 구축부터 제품 기획, 패키지 디자인, 웹사이트 구현 및 커머스 운영까지 경험하며 디자인이 실제 비즈니스로 연결되는 전 과정을 이해하고 있습니다.',
       '디자인과 기술의 경계를 넘어 생성형 AI, 바이브코딩, 3D 디자인, 인터랙티브 웹을 탐구합니다. 다양한 AI 도구와 개발 환경을 실무에 접목하여 작업의 효율과 표현의 가능성을 확장하고, 아이디어를 실제로 작동하는 결과물로 구현합니다.'
     ],
+    // About 의 '자기소개서 보기' 버튼 → 아래 letter 를 떠 있는 창으로 엽니다
+    letterButton: { label: 'Self Introduction', ko: '자기소개서 보기' },
     keys: ['Brand Identity', 'UI/UX & Web', 'Graphic Design', 'AI & Creative Coding'],
     experience: [
-      '브랜드 아이덴티티 및 비주얼 시스템 구축',
-      'UI/UX 디자인 및 반응형 웹사이트 구현',
-      '웹디자인 및 웹퍼블리싱',
-      '제품 기획 및 상품 디자인',
-      '패키지, 라벨, 인쇄물 디자인 및 제작',
-      '국내외 제조업체 커뮤니케이션 및 제품 제작 진행',
-      '자사몰 구축 및 이커머스 채널 운영',
-      '상품 상세페이지 및 마케팅 콘텐츠 제작',
-      '생성형 AI 기반 이미지 및 콘텐츠 제작',
-      'SNS 콘텐츠 기획 및 브랜드 운영'
+      '브랜드 기획 및 BI · 로고 · 패키지 통합 브랜딩',
+      '브랜드 로고, 슬로건 및 제품 네이밍 기획',
+      'Cafe24 자사몰 구축 및 UI 커스터마이징',
+      '상세페이지, 썸네일, 프로모션 배너 제작',
+      '제품 패키지 · 칼선 · 슬리브, 의류 행택 · 라벨 제작',
+      '신세계 · 롯데백화점 팝업스토어 디자인 기획 (약 6회)',
+      '한 · 중 · 일 다국어 메뉴판 및 키오스크 콘텐츠',
+      '지자체 연계 선물세트 기획 및 디자인 (ODM 생산)',
+      'SketchUp 매장 인테리어 디자인 및 3D 모델링',
+      '중국 제조공장 방문, 샘플부터 본생산까지 참여',
+      '플레이오토 기반 멀티채널 통합 운영',
+      '생성형 AI 상업 이미지 및 SNS 마케팅 콘텐츠'
     ],
     // 프로필 정보: [그룹명, 한국어 설명, [[항목, 값]]]
     //  값: 'A / B / C' = 키워드 나열, 배열 = 목록, ['라벨', '값'] = 용도별 구분
@@ -68,7 +178,7 @@ window.SITE = {
       ['Toolkit', '도구 및 기술', [
         ['Design Tools', 'Figma / Photoshop / Illustrator / InDesign / Adobe XD'],
         ['3D & Motion', 'SketchUp / After Effects / Premiere Pro / CapCut'],
-        ['Development', 'HTML / CSS / JavaScript / Web Publishing / VS Code / GitHub'],
+        ['Development', 'HTML / CSS / JavaScript / jQuery / Web Publishing / VS Code / Git · GitHub / Supabase'],
         ['AI & Technology', [
           ['AI Assistant', 'ChatGPT / Claude / Gemini'],
           ['AI Image Generation', 'Nano Banana'],
@@ -76,17 +186,26 @@ window.SITE = {
           'Vibe Coding / Creative Coding / Generative AI'
         ]],
         ['Productivity', 'Notion / Project Management / AI Workflow'],
-        ['Commerce', 'Cafe24 / Naver Smart Store / Coupang / PlayAuto']
+        ['Commerce', 'Cafe24 / Naver Smart Store / Coupang · Rocket Growth / 11st / Gmarket / Kakao Shopping / Zigzag / Ably / PlayAuto']
       ]],
       ['Background', '학력 · 교육 · 자격', [
-        ['Education', '대구대학교 (2021–2025)'],
+        ['Education', '대구대학교 재활심리학과 졸업 (2021.03–2025.02)'],
         ['Training', [
-          '영진직업전문학교 디지털 디자인 양성 과정 (2024.12–2025.06)',
-          '소프트웨어 개발 및 데이터베이스 학습',
-          'Claude 기반 AI 바이브코딩 과정'
+          ['2024.08–2025.10', '그린컴퓨터아트학원 · 일러스트 활용 및 그래픽 디자인 과정'],
+          ['2024.10–2024.11', '이음컴퓨터디자인학원 · 웹퍼블리셔 활용 과정'],
+          ['2024.12–2025.06', '영진직업전문학교 · 웹퍼블리셔 · UI/UX · 웹디자인 양성 과정 (720시간)'],
+          ['2026.02–2026.03', '코리아IT아카데미 · 소프트웨어 개발 및 정보시스템 실무 과정'],
+          ['2026.11–2026.12', 'SBS아카데미컴퓨터AIX학원 · 생성형 AI 기반 웹 서비스 기획 및 개발 (Vibe Coding)']
         ]],
-        ['Certifications', ['웹디자인개발기능사', '컴퓨터그래픽스운용기능사', 'GTQ 1급', 'GTQi 1급', '컴퓨터활용능력 2급', 'ITQ A등급 (한글, 파워포인트)']],
-        ['Exam Passed', '정보처리기사 필기 합격']
+        ['Certifications', [
+          ['2025.10', '컴퓨터활용능력 2급'],
+          ['2025.04', '웹디자인개발기능사'],
+          ['2025.04', '컴퓨터그래픽스운용기능사'],
+          ['2025.01', 'GTQ 일러스트 1급'],
+          ['2024.08', 'GTQ 포토샵 1급'],
+          ['2023.12 · 2024.01', 'ITQ A등급 (아래한글 · 파워포인트)']
+        ]],
+        ['Exam Passed', '정보처리기사 필기 합격 (2025.06)']
       ]],
       ['Process', '작업 프로세스', [
         ['Mode', 'Research → Plan → Design → Build → Launch → Evolve']
@@ -587,24 +706,148 @@ window.SITE = {
       id: 'ownfit',
       category: 'Branding Design',   // Projects 상단 분류 바
       kind: 'work',   // work = 실무 프로젝트 / personal = 개인 프로젝트
+      theme: 'ownfit',
       title: 'OWNFIT',
-      kicker: 'Sports Brand / Branding / E-commerce',
+      kicker: 'Sports Brand / Compact Roll Mat / E-commerce',
       year: '2026',
       client: 'OWNFIT — Sports Goods Brand',
       role: 'Brand Designer — Concept to Design (100%)',
-      tags: ['Brand Concept', 'Logo', 'Brand Image', 'Product Image', 'Online Store', 'Detail Page'],
-      summary: '스포츠 용품 브랜드 OWNFIT의 브랜드 컨셉 기획부터 로고, 브랜드·상품 이미지, 자사몰과 상세페이지까지. 전 디자인 과정을 직접 진행했습니다.',
-      cover: '', // TODO: 'assets/img/works/ownfit-cover.jpg'
+      tags: ['Brand Concept', 'Logo', 'Product Development', 'Package', 'Detail Page', 'Online Store'],
+      summary: '스포츠 용품 브랜드 OWNFIT의 대표 제품 컴팩트 롤매트를 중심으로, 브랜드 기획부터 제품 개발, 패키지, 상세페이지, 자사몰까지 직접 디자인했습니다.',
+      lead: '대표 제품 컴팩트 롤매트를 중심으로, 브랜드 기획부터 제품 개발 · 패키지 · 상세페이지 · 자사몰까지 직접 디자인했습니다.',
+      cover: 'assets/img/works/ownfit/hero-yoga.webp',
+      // 첫 화면 (흰 로고 + 대표 이미지)
+      ofHero: { logo: 'assets/img/works/ownfit/logo-white.webp', img: 'assets/img/works/ownfit/hero-yoga.webp', alt: 'OWNFIT 컴팩트 롤매트 위에서 스트레칭하는 모습', tagline: 'Make your own fit.', product: 'Compact Roll Mat' },
       sections: [
-        { label: 'Overview', body: '스포츠 용품 브랜드 OWNFIT의 브랜드 컨셉 기획부터 로고, 브랜드 이미지, 상품 이미지, 자사몰, 네이버 스마트스토어 상세페이지까지 전 디자인 과정을 직접 진행했습니다.' },
-        { label: 'Message', body: 'MOVE BETTER. EVERY DAY. — 안정적인 그립, 충분한 쿠션감, 공간을 해치지 않는 디자인을 하나의 매트에 담았습니다.' },
-        { label: 'Outcome', body: '고객이 브랜드를 처음 만나는 순간부터 상품을 구매하는 화면까지 같은 톤으로 이어지도록, 자사몰 ownfit.kr과 스마트스토어를 하나의 시스템으로 정리했습니다.' }
+        { label: 'Overview', body: [
+          '스포츠 용품 브랜드 OWNFIT의 브랜드 기획부터 로고, 제품 개발, 패키지, 상세페이지, 자사몰까지 전 과정을 디자인했습니다.',
+          '대표 제품인 컴팩트 롤매트는 제품 발굴과 중국 현지 공장 방문부터 샘플, 본생산, 판매 페이지까지 한 흐름으로 직접 진행했습니다.'
+        ] },
+        { label: 'Message', body: 'MAKE YOUR OWN FIT. — "집이, 나만의 운동 공간이 되다." 넓게 펼치고 간편하게 말아 보관하는 롤매트로 브랜드의 메시지를 전했습니다.' },
+        { label: 'Outcome', body: '고객이 브랜드를 처음 만나는 순간부터 상품을 구매하는 화면까지 같은 톤으로 이어지도록, 제품 · 패키지 · 리플렛 · 상세페이지 · 자사몰 ownfit.kr을 하나의 시스템으로 정리했습니다.' }
       ],
-      gallery: [
-        { src: '', label: 'LOGO 4:3', caption: 'Logo — main & variation' },
-        { src: '', label: 'PRODUCT 3:4', caption: 'Product image' },
-        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store — PC / Mobile' }
-      ],
+      touchpoints: ['브랜드 기획', '로고', '제품 개발', '패키지', '리플렛', '상세페이지', '자사몰', '콜라보 콘텐츠'],
+      // OWNFIT 전용 블록
+      of: {
+        spec: {
+          title: '숫자로 보는 컴팩트 롤매트',
+          items: [['1.2 × 2', 'm', '넓은 운동 공간'], ['약 3', 'cm', '두께 · 소음 저감'], ['70', 'kg/m³', '밀도'], ['30–33', 'Shore C', '경도'], ['약 30', 'cm', '말았을 때 지름']],
+          badge: 'KCL 시험 · 인증 완료'
+        },
+        logo: {
+          title: '한 줄로 읽히는 로고',
+          note: '매트, 가방, 패키지, 상세페이지까지 같은 로고 한 줄로 이어지도록 화이트 · 블랙 두 가지 버전과 원형 엠블럼으로 정리했습니다.',
+          white: 'assets/img/works/ownfit/logo-white.webp', black: 'assets/img/works/ownfit/logo-black.webp', round: 'assets/img/works/ownfit/logo-round.webp', tagline: 'MAKE YOUR OWN FIT.'
+        },
+        product: {
+          title: 'Compact Roll Mat',
+          note: '넓게 펼쳐 운동하고, 끝나면 말아서 세워 두는 매트. 제품이 놓이는 공간과 쓰는 장면이 보이도록 연출 이미지를 구성했습니다.',
+          images: [
+            { src: 'assets/img/works/ownfit/mat-sunlight.webp', caption: '햇살이 드는 공간에 펼친 매트' },
+            { src: 'assets/img/works/ownfit/mat-bjj.webp', caption: '주짓수 · 홈트레이닝 사용 장면' },
+            { src: 'assets/img/works/ownfit/mat-top.webp', caption: '탑뷰' },
+            { src: 'assets/img/works/ownfit/mat-closeup.webp', caption: '타타미 패턴 표면' },
+            { src: 'assets/img/works/ownfit/mat-room.webp', caption: '원룸에 깔아 둔 모습' },
+            { src: 'assets/img/works/ownfit/mat-floor.webp', caption: '거실 바닥 연출' },
+            { src: 'assets/img/works/ownfit/mat-white.webp', caption: '제품 단독컷' }
+          ]
+        },
+        process: {
+          title: '기획부터 본생산까지',
+          note: '제품을 고르는 단계부터 판매 페이지까지 직접 이어서 진행했습니다.',
+          steps: [
+            ['제품 발굴 · 선정', '브랜드 방향에 맞는 제품을 찾고 선정'],
+            ['소재 · 규격 검토', '밀도, 경도, 두께, 사이즈 검토'],
+            ['샘플 디자인', '샘플 디자인과 제작 사양 정리'],
+            ['중국 현지 공장 방문', '제조 환경과 생산 공정 확인, 제조업체 협의'],
+            ['디자인 수정 · 본생산', '샘플 확인 후 수정, 본생산 진행'],
+            ['출시 준비', '패키지, 리플렛, 상세페이지, 자사몰 제작']
+          ]
+        },
+        detail: {
+          title: '스크롤 한 번에 이해되는 상세페이지',
+          note: '고객이 궁금해할 순서대로 공간 → 사용법 → 소재 → 인증 → 보관 → 이동 → 액세서리를 배치했습니다. 목차를 누르면 해당 부분으로 이동합니다.',
+          src: 'assets/img/works/ownfit/detail-rollmat.jpg',
+          toc: [
+            ['넓게 운동할 수 있는 컴팩트 롤매트', .063],
+            ['한번에 펼치고 한번에 정리', .1955],
+            ['높은 밀도와 경도', .2255],
+            ['품질 · 안전성 인증 (KCL)', .324],
+            ['타타미 패턴 매트', .365],
+            ['콤팩트한 롤링 보관', .404],
+            ['이동까지 가능한 매트', .482],
+            ['논슬립 패드', .563]
+          ]
+        },
+        // 판매 중인 두 번째 제품 — HEAT CORE 땀복 (상세페이지 전체)
+        suit: {
+          nav: 'Sauna Suit', label: 'HEAT CORE · 땀복', status: '판매 중',
+          title: '두 번째 제품, HEAT CORE 땀복',
+          note: '운동할 때 입는 땀복을 "내 속도에 맞춘 운동"이라는 메시지로 풀었습니다. 착용 포인트, 소재 · 시험 자료, 착용 가이드, 사이즈 · 관리 순서로 상세페이지를 구성했습니다.',
+          src: 'assets/img/works/ownfit/detail-suit.jpg', alt: 'OWNFIT HEAT CORE 땀복 상세페이지 전체', frame: '땀복 상세페이지 — 스크롤해서 보기',
+          toc: [
+            ['오늘의 운동에 OWNFIT을 더하다', 0],
+            ['운동복을 고르는 기준', .0293],
+            ['OWN YOUR PACE · 운동별 활용', .1606],
+            ['착용 포인트 · 체열 유지', .2291],
+            ['안쪽 소재 · 신축성', .4127],
+            ['착용 가이드 · 실루엣', .6049],
+            ['S 사이즈 특가 · 팀 커스텀', .6714],
+            ['관리 · 사이즈 안내', .7669]
+          ],
+          more: [
+            { src: 'assets/img/works/ownfit/wear-set.webp', caption: 'HEAT CORE 땀복 상하의' },
+            { src: 'assets/img/works/ownfit/wear-top.webp', caption: 'HEAT CORE 땀복 상의' }
+          ]
+        },
+        pack: {
+          title: '박스, 리플렛, 캐리백까지',
+          note: '두 가지 사이즈의 박스 칼선과 사용 방법을 담은 리플렛, 이동용 캐리백을 같은 톤으로 디자인했습니다.',
+          items: [
+            { src: 'assets/img/works/ownfit/package-large.webp', caption: '컴팩트 롤매트 박스 칼선 · 1.2 × 2 m', wide: false },
+            { src: 'assets/img/works/ownfit/package-small.webp', caption: '컴팩트 라이트 롤매트 박스 칼선 · 1 × 1.8 m', wide: false },
+            { src: 'assets/img/works/ownfit/bag-load.webp', caption: '캐리백 연출 · 차량 적재' },
+            { src: 'assets/img/works/ownfit/bag-studio.webp', caption: '캐리백 단독컷' },
+            { src: 'assets/img/works/ownfit/carry-bag.webp', caption: '캐리백', wide: true }
+          ],
+          // 반으로 접힌 리플렛 목업 — 누르면 펼쳐짐 (겉면/속지 이미지를 반씩 사용)
+          leaflet: {
+            outer: 'assets/img/works/ownfit/leaflet-front.webp', inner: 'assets/img/works/ownfit/leaflet-back.webp',
+            title: '반으로 접힌 2단 리플렛',
+            note: '앞면에는 브랜드 메시지를, 안쪽에는 사용 방법과 관리 · 주의사항을 담았습니다. 눌러서 펼치고, 한 번 더 누르면 뒷면까지 넘겨 볼 수 있어요.'
+          }
+        },
+        lineup: {
+          title: '롤매트 다음, 순차 추가 중인 라인업',
+          note: '롤매트와 땀복으로 자리 잡은 톤을 이어 받아 밴드, 요가 필라로 라인업을 하나씩 넓혀 가고 있습니다.',
+          items: [
+            { name: 'Resistance Band', ko: '저항 밴드 5단계 세트', images: [{ src: 'assets/img/works/ownfit/band-studio.webp', caption: '저항 밴드 세트' }, { src: 'assets/img/works/ownfit/band-set-beige.webp', caption: '저항 밴드 · 베이지' }, { src: 'assets/img/works/ownfit/band-set-gray.webp', caption: '저항 밴드 · 그레이' }] },
+            { name: 'Yoga Pillar', ko: '요가 필라 60 × 15 cm', images: [{ src: 'assets/img/works/ownfit/pillar.webp', caption: '요가 필라' }, { src: 'assets/img/works/ownfit/logo-round.webp', caption: '요가 필라 원형 로고' }] }
+          ]
+        },
+        // 인플루언서 · 운동선수 협업 — 케이스 안의 별도 페이지
+        collab: {
+          title: ['인플루언서와', '계속 이어지는 협업'],
+          note: '롤매트와 땀복은 운동 인플루언서, 운동선수와 협업을 이어 가는 제품입니다. 협업할 때마다 실제 사용 · 착용 장면을 상세페이지와 콘텐츠로 정리했습니다.',
+          influencer: {
+            name: '쩜눈이', role: '운동 · 피트니스 인플루언서', product: 'Compact Roll Mat',
+            text: '인플루언서가 직접 써 보고 고른 매트라는 메시지를 중심으로 콜라보 상세페이지를 만들고, 같은 촬영 컷으로 논슬립 패드 상세페이지까지 이어지게 구성했습니다.',
+            made: ['콜라보 상세페이지', '논슬립 패드 상세페이지', '인터뷰 · 추천 문구 레이아웃'],
+            pages: [
+              { src: 'assets/img/works/ownfit/detail-collab.webp', caption: 'OWNFIT × 쩜눈이 콜라보 상세페이지' },
+              { src: 'assets/img/works/ownfit/detail-nonslip.webp', caption: '논슬립 패드 상세페이지 · 쩜눈이 모델 컷' }
+            ]
+          }
+        }
+      },
+      website: { url: 'https://www.ownfit.kr', host: 'ownfit.kr', title: 'OWNFIT 자사몰' },
+      finale: {
+        src: 'assets/img/works/ownfit/bag-carry.webp', alt: '캐리백에 매트를 넣어 차로 옮기는 모습',
+        kicker: 'OWNFIT · Move with you',
+        title: ['Make your', 'own fit.'],
+        line: '롤매트 한 장에서 시작해 패키지와 상세페이지, 자사몰까지. 브랜드가 고객의 공간에 닿는 모든 접점을 디자인했습니다.'
+      },
+      gallery: [],
       links: [{ label: 'ownfit.kr ↗', url: 'https://www.ownfit.kr' }]
     },
     {
@@ -638,101 +881,102 @@ window.SITE = {
       category: 'UI/UX Design',   // Projects 상단 분류 바
       kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'UI/UX',
+      theme: 'ux',
       kicker: 'TWOSOME PLACE App Renewal',
       year: '2025',
       client: 'TWOSOME PLACE (Redesign study)',
       role: 'UI/UX Designer',
       tags: ['UX Research', 'App UI', 'Figma Prototype'],
       summary: '투썸플레이스 앱의 UX/UI 리뉴얼. 현황 분석부터 화면 설계, Figma 프로토타입까지 직접 진행했습니다.',
-      cover: 'assets/img/works/twosome-cover.jpg',
+      lead: '투썸플레이스 모바일 앱 UX/UI Re-design. 복잡한 주문 구조와 시각적 과밀을 분석하고, 브랜드 분위기에 맞는 직관적인 화면으로 다시 설계했습니다.',
+      cover: 'assets/img/works/twosome/cover.jpg',
+      meta: [['Client', 'TWOSOME PLACE (Redesign study)'], ['Role', 'UI/UX Designer'], ['Date', '2025.05.09'], ['Tools', 'Figma / Photoshop / Illustrator']],
       sections: [
+        { label: 'Background', body: ['투썸플레이스는 전국에 수백 개의 매장을 운영 중인 대표적인 프리미엄 디저트 카페 브랜드로, 많은 고객이 모바일 앱을 통해 주문, 멤버십 관리, 쿠폰 사용 등 다양한 서비스를 이용하고 있습니다.'] },
+        { label: 'Goal', body: ['투썸플레이스 모바일 앱의 사용자 경험(UX)과 사용자 인터페이스(UI)를 개선하기 위한 리디자인 작업으로, 현재 앱이 가진 복잡한 주문 구조, 시각적 과밀, 정보 전달의 비효율성 등의 문제를 분석하고 이를 해결할 수 있는 직관적이고 세련된 디자인을 제안합니다.', '주요 목표는 사용자의 접근성과 편의성을 높이는 것이며, 브랜드 이미지에 부합하는 동시에 일관된 비주얼을 구현하는 데 중점을 두었습니다.'] },
         { label: 'Challenge', body: '메뉴 주문부터 이벤트 확인까지, 자주 쓰는 흐름이 여러 단계에 흩어져 있던 앱 경험을 단순하게 정리하는 것.' },
-        { label: 'Approach', body: '분석 → 정보 구조 → 와이어프레임 → 하이파이 UI 순으로 설계하고, 브랜드의 레드 톤을 유지한 채 화면 전체를 리뉴얼했습니다.' },
-        { label: 'Tools', body: 'UI/UX Design · Photoshop · Illustrator · Figma — 실제로 눌러볼 수 있는 Figma 프로토타입으로 완성했습니다.' }
+        { label: 'Approach', body: '분석 → 정보 구조 → 와이어프레임 → 하이파이 UI 순으로 설계하고, 브랜드의 레드 톤을 유지한 채 화면 전체를 리뉴얼했습니다. 실제로 눌러볼 수 있는 Figma 프로토타입으로 완성했습니다.' }
       ],
-      gallery: [
-        { src: 'assets/img/works/twosome-detail.jpg', long: true, caption: 'TWOSOME PLACE UX/UI Renewal — full case' }
-      ],
+      // Figma 원본에서 다시 구성한 UI/UX 케이스 (assets/img/works/twosome/)
+      ux: {
+        analysis: {
+          title: '기존 앱, 어디가 불편했을까',
+          note: '홈 화면부터 마이페이지까지 주요 흐름을 직접 사용하며 문제를 정리했습니다.',
+          items: [
+            { t: '홈 화면', d: ['구성 요소가 많아 초기 진입 시 시각적 과부하 발생', '배너 중심 구성으로 정보 전달력이 약하고, 주문 바로가기보다 이벤트 홍보가 우선됨'] },
+            { t: '메뉴 선택', d: ['메뉴 분류가 텍스트 위주이며, 비주얼 요소 부족', '필터 기능 부재로 원하는 음료 탐색이 번거로움', '음료 설명, 이미지 크기가 작아 사용자 설득력이 낮음'] },
+            { t: '주문 / 결제', d: ['주문 절차가 4~5단계로 복잡함', '즐겨찾기 기능은 있으나 접근이 불편함'] },
+            { t: '마이페이지', d: ['포인트, 쿠폰, 스탬프가 각각 나뉘어 정보가 분산됨', '시각적으로 무겁고 직관성이 떨어짐'] },
+            { t: '디자인', d: ['브랜드 컬러와 톤은 잘 반영되어 있으나 전체 UI가 최신 트렌드(미니멀, 카드형 UI)에 비해 오래된 느낌', '감성 요소 부족 → 브랜드 분위기(고급 & 여유로운)와 미스매치'] }
+          ]
+        },
+        review: {
+          label: '앱스토어 평점', score: '2.9', count: '1.2천 개의 평가',
+          quotes: [
+            'UI도 깔끔하고, 무엇보다 미리 주문하는 게 편해서 잘 쓰고 있습니다. 하트 모아서 쿠폰 받는 재미가 있어요. 하지만 메뉴가 너무 많아서 헷갈려요.',
+            '페이지 뒤로가기 버튼 시 페이지별 정의가 잘못되어 있고, 주문할 때 자주 찾는 카테고리가 안 나오고 다른 메뉴들이 먼저 나와요. 불편해요.'
+          ],
+          sumLabel: '전체적인 평가',
+          sum: '홈 화면은 브랜드 이미지와 컬러를 잘 살렸지만 정보 과잉, 시각적 혼란이 있어요. 메뉴 페이지는 상세 옵션을 제공하지만 선택 단계가 많아 번거로워요. 브랜드 컬러(레드/블랙) 일관성은 있지만 폰트, 버튼, 간격 등 디테일이 부족한 것 같아요.'
+        },
+        persona: [
+          { img: 'assets/img/works/twosome/persona-a.webp', name: '윤지혜', info: [['나이', '28세'], ['지역', '서울 강남 거주'], ['직업', '마케팅 대리']],
+            quote: '빠른 출근길에 커피를 자주 테이크아웃, 점심시간이나 회의 전 커피로 리프레시해요. 모바일 앱 주문에 익숙하며, 포인트와 쿠폰 혜택을 중요시합니다.',
+            scene: '아침 8시, 윤지혜 씨는 회사로 출근 중이다. 평소처럼 강남역 근처 단골 투썸 매장에서 커피를 픽업하려 한다. 시간이 촉박해 기다릴 여유가 없다.',
+            steps: ['앱 실행 후 최근 주문한 매장과 메뉴가 홈 상단에 자동 추천', '"빠른 재주문" 버튼 클릭', '원클릭 결제', '알림으로 예상 픽업 시간 수신', '매장에서 대기 없이 음료 픽업'] },
+          { img: 'assets/img/works/twosome/persona-b.webp', name: '정태호', info: [['나이', '22세'], ['지역', '대구 거주'], ['직업', '대학생']],
+            quote: '친구들과 여러 메뉴를 동시에 주문하며 신메뉴 맛을 보는 것을 좋아하고, 좋은 메뉴를 찾고 쿠폰 적립도 하고 싶어요.',
+            scene: '정태호 씨는 오후 2시 친구와 동성로에서 만나기로 했다. 카페에서 같이 공부할 예정이며, 신메뉴로 새로운 맛을 보고 쿠폰 적립도 하고 싶다.',
+            steps: ['시각적으로 구성된 메뉴 페이지 탐색', '시즌 한정 음료 메뉴 클릭', '친구와 함께 마시기 좋은 메뉴 추천 보기', '매장을 선택하고 픽업 예약'] }
+        ],
+        flow: [
+          { tab: 'WorkFlow', src: 'assets/img/works/twosome/workflow.webp', caption: 'WorkFlow — 앱 실행부터 로그인 · 회원가입 · 메인 진입까지' },
+          { tab: 'SiteMap', src: 'assets/img/works/twosome/sitemap.webp', caption: 'SiteMap — 홈 · 투썸오더 · 케이크 예약 · 투썸하트 · 이벤트' }
+        ],
+        wire: ['메인페이지', '서브메뉴', '메뉴', '마이페이지', '상세 메뉴', '나만의 메뉴', '메뉴 옵션', '이벤트', '장바구니', '주문내역', '결제창', '기프트 카드']
+          .map((t, k) => ({ src: 'assets/img/works/twosome/wf-' + String(k + 1).padStart(2, '0') + '-' + ['main', 'submenu', 'menu', 'mypage', 'detail', 'mymenu', 'option', 'event', 'cart', 'orders', 'payment', 'giftcard'][k] + '.webp', caption: t })),
+        screens: [
+          { tab: 'Main', ko: '메인',
+            lead: '앱을 열면 가장 먼저 만나는 화면. 시즌 메뉴, 멤버십, 신메뉴를 한 화면에서 훑어볼 수 있도록 정리했습니다.',
+            parts: ['시즌 한정 메뉴 영상 배너', '인기 케이크 안내 띠 배너', '인사말과 투썸하트 드롭다운', 'NEW MENU 가로 스크롤', '하단 내비 — 홈 · 투썸오더 · 하트 · 케이크 예약 · 이벤트'], before: 'assets/img/works/twosome/old-main.webp', after: 'assets/img/works/twosome/screen-main.webp',
+            notes: [['메인 배너 영상', '기존 메인 배너는 이벤트 위주로 구성되어 UI 디자인의 고려가 부족했으나, 시즌 한정 메뉴 영상을 배치해 단조롭지 않으면서도 깔끔한 UI로 개선했습니다.'],
+                    ['투썸하트', '기존에는 넓은 형태로 고정되어 화면을 불필요하게 차지하고 전체 UI가 복잡해 보였으나, 해당 영역을 간결하게 정리해 시각적 부담을 줄이고 콘텐츠에 집중할 수 있도록 했습니다.'],
+                    ['하단 메뉴', '하단 내비의 복잡함을 줄이고자 중앙에 눈에 띄는 아이콘을 배치해, 나만의 메뉴와 최근 주문한 메뉴를 바로 보고 주문할 수 있게 했습니다.']] },
+          { tab: 'Sub menu', ko: '서브메뉴',
+            lead: '왼쪽에서 열리는 전체 메뉴. 회원 정보와 자주 쓰는 기능을 한 곳에 모았습니다.',
+            parts: ['인사말 · 멤버십 바코드 · 등급(BLACK)', '인스타그램 · 유튜브 · X 바로가기', '주요 메뉴 — 마이페이지, 투썸하트, 이벤트, 투썸오더, 케이크예약, 매장찾기, 주문내역, 메뉴소개, 기프트카드', '고객 지원 — 공지사항, FAQ, 고객의소리, 제휴카드, 이용약관'], before: 'assets/img/works/twosome/old-submenu.webp', after: 'assets/img/works/twosome/screen-submenu.webp',
+            notes: [['상단', '중요한 콘텐츠를 상단에 크게 배치해 실용성과 활용도를 높이고, 중복되는 내용은 배제해 깔끔하게 재구성했습니다.'],
+                    ['아이콘', '반복되는 디자인의 아이콘은 인터페이스를 지루하게 만들 수 있어, 색에 힘을 빼 배경과 어울리는 색으로 변경했습니다.'],
+                    ['배경', '복잡해 보이는 내용을 단순화하고, 배경에 색을 넣어 단조로워 보이지 않도록 조합했습니다.']] },
+          { tab: 'My menu', ko: '나만의 메뉴',
+            lead: '기존 앱에 없던 화면을 새로 설계했습니다. 자주 마시는 메뉴를 옵션까지 그대로 저장해 두고, 다음에는 바로 주문할 수 있습니다.',
+            parts: ['안내 문구 — "하트를 눌러 저장하면 3초 안에 주문 OK!"', '최근 주문 내역 카드와 주문하기 버튼', '직접 이름 붙인 메뉴 묶음 — 달달한 커피 · 카페인 충전 · 당 충전 음료', '메뉴마다 추가한 옵션 표시 — +휘핑크림 추가, +샷 추가 등'],
+            steps: ['메뉴 옵션 화면에서 하트를 눌러 저장', '하단 내비 가운데 하트 아이콘으로 진입', '최근 주문 · 저장한 메뉴에서 바로 주문'], before: '', after: 'assets/img/works/twosome/screen-mymenu.webp', badge: 'New',
+            notes: [['새 기능', '기존 앱에는 직접 옵션으로 커스텀한 메뉴를 모아 볼 수 있는 기능이 없어, "나만의 메뉴"라는 새로운 기능을 추가했습니다.']] },
+          { tab: 'Gift card', ko: '기프트 카드',
+            lead: '선물하는 상황에 맞춰 카드를 고르는 화면. 고르는 과정이 가볍게 느껴지도록 정리했습니다.',
+            parts: ['카테고리 태그 6개 — 기본 · 스페셜 · 감사 · 축하 · 사랑 · 응원', '좌우로 넘기는 카드 슬라이더', '카드 개수를 알려주는 순서바'], before: 'assets/img/works/twosome/old-giftcard.webp', after: 'assets/img/works/twosome/screen-giftcard.webp',
+            notes: [['태그', '카테고리별 태그로 깔끔하게 정리해 한눈에 보기 편하고 이동이 쉽도록 리디자인했습니다.'],
+                    ['순서바', '몇 가지 카드 종류가 있는지 알 수 있도록 순서바를 배치했습니다.']] },
+          { tab: 'Menu option', ko: '메뉴 옵션',
+            lead: '메뉴를 고르면 아래에서 올라오는 옵션 시트. 글 대신 아이콘으로 고를 수 있게 했습니다.',
+            parts: ['온도 — ICED / HOT 토글', '컵 선택 — 일회용컵 · 머그컵 · 개인컵, 매장 이용 시 일회용컵 안내', '원두 — 블랙그라운드 · 아로마노트 · 디카페인', '퍼스널 옵션', '장바구니 · 주문하기 · 하트(나만의 메뉴 저장)'], before: 'assets/img/works/twosome/old-option.webp', after: 'assets/img/works/twosome/screen-option.webp',
+            notes: [['메뉴 옵션', '시각적 이미지가 부족했던 기존 앱에 아이콘과 그림을 활용해 옵션을 한눈에 고를 수 있게 했습니다.']] },
+          { tab: 'Order option', ko: '주문 옵션',
+            lead: '주문 전에 매장을 한 번 더 확인하는 시트. 위치와 운영 시간을 보고 픽업 방법까지 한 번에 고릅니다.',
+            parts: ['지도 위 매장 위치', '매장명 · 주소 · 투썸오더 운영 시간', '픽업 방법 — 매장 이용 / To-go'], before: 'assets/img/works/twosome/old-order.webp', after: 'assets/img/works/twosome/screen-order.webp',
+            notes: [['주문 옵션', '메뉴 옵션과 동일한 오버레이 효과로 일관성을 유지하고, 부드러운 이미지를 강조했습니다.']] }
+        ],
+        mockup: { src: 'assets/img/works/twosome/final-pair.webp', alt: '리디자인한 투썸플레이스 앱 메인 화면 목업' }
+      },
+      gallery: [],
+      finale: {
+        src: 'assets/img/works/twosome/final-sand.webp', alt: '리디자인한 투썸플레이스 앱 메인 화면',
+        kicker: 'A TWOSOME PLACE · UX/UI Re-design',
+        title: ['Thank you', 'for watching.'],
+        line: '사용자의 여정 분석과 인터페이스 개선을 통해 기존 앱의 불편함을 해소하고, 브랜드 가치에 걸맞은 직관적이고 일관된 사용자 경험을 구현했습니다.'
+      },
       links: [{ label: 'Figma Prototype ↗', url: 'https://www.figma.com/proto/3nzm43Vh4CcFhbALlhXDNA/%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4?page-id=0%3A1&node-id=194-2422&viewport=5967%2C846%2C0.11&t=JY9fvZX1aUpyRYQ3-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=194%3A2422' }]
-    },
-    {
-      id: 'web',
-      category: 'Web Design',   // Projects 상단 분류 바
-      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
-      title: 'WEB',
-      kicker: 'Responsive Web / Publishing / Cafe24',
-      year: '2025',
-      client: 'Hanwha Solutions · Hansot · Soft Furniture',
-      role: 'Web Designer & Publisher',
-      tags: ['Responsive Web', 'HTML·CSS', 'JavaScript·jQuery', 'Cafe24'],
-      summary: '기획서부터 디자인, 퍼블리싱까지. 기업 홈페이지, 프랜차이즈 리뉴얼, 쇼핑몰 세 개의 웹사이트를 직접 만들고 배포했습니다.',
-      cover: 'assets/img/works/hansot-cover.jpg',
-      sections: [
-        { label: 'Hanwha Solutions', body: '한화솔루션 인사이트 부문 홈페이지를 반응형 웹사이트로 기획·디자인하고 HTML, CSS, JavaScript, jQuery로 퍼블리싱했습니다.' },
-        { label: 'Hansot', body: '한솥 홈페이지 리뉴얼 디자인. 메뉴 중심의 정보 구조로 재설계하고 PC와 모바일 화면을 모두 구현했습니다.' },
-        { label: 'Soft Furniture', body: '가구 브랜드 Soft Furniture의 카페24 쇼핑몰. 스킨 커스터마이징으로 브랜드 톤에 맞춘 쇼핑 경험을 만들었습니다.' }
-      ],
-      gallery: [
-        { src: 'assets/img/works/hanwha-detail.jpg', long: true, caption: '한화솔루션 인사이트 부문 — Responsive Web' },
-        { src: 'assets/img/works/hansot-detail.jpg', long: true, caption: '한솥 — Homepage Renewal' },
-        { src: 'assets/img/works/cafe24-detail.jpg', long: true, caption: 'Soft Furniture — Cafe24 Shopping Mall' }
-      ],
-      links: [
-        { label: 'Hanwha — Site ↗', url: 'https://eomchohyeon.github.io/hanwha.github.io/' },
-        { label: 'Hanwha — Plan ↗', url: 'https://eomchohyeon.github.io/hanwhapdf/' },
-        { label: 'Hansot — Site ↗', url: 'https://eomchohyeon.github.io/hansot/' },
-        { label: 'Hansot — Mobile ↗', url: 'https://eomchohyeon.github.io/hansotmobile.github.io/' },
-        { label: 'Hansot — Plan ↗', url: 'https://eomchohyeon.github.io/hansotpdf/' },
-        { label: 'Soft Furniture ↗', url: 'https://eom4175.cafe24.com/skin-skin1' }
-      ]
-    },
-    {
-      id: 'package',
-      category: 'Package Design',   // Projects 상단 분류 바
-      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
-      title: 'PACKAGE',
-      kicker: 'Beverage / Beer / Coffee Package',
-      year: '2025',
-      client: 'Demisoda · 남행열차 · TWOSOME PLACE (Concept)',
-      role: 'Package Designer',
-      tags: ['Package', 'Illustration', 'Photoshop', 'Illustrator'],
-      summary: '음료, 맥주, 스틱커피. 진열대 위에서 먼저 눈에 들어오는 패키지를 캐릭터와 컬러 시스템으로 풀었습니다.',
-      cover: 'assets/img/works/demisoda-cover.jpg',
-      sections: [
-        { label: 'Demisoda', body: '데미소다 음료 패키지 디자인 2종. 과일 맛마다 컬러를 나누고 캐릭터로 브랜드의 상큼한 인상을 강조했습니다.' },
-        { label: '남행열차', body: '남행열차 맥주 4종 패키지 디자인. 직접 그린 일러스트와 한글 타이포그래피로 지역의 이야기를 담았습니다.' },
-        { label: 'a-List', body: 'TWOSOME PLACE a-List 스틱커피 패키지 리디자인. 프리미엄 원두의 무드를 담은 브라운 톤 박스 시스템.' }
-      ],
-      gallery: [
-        { src: 'assets/img/works/demisoda-detail.jpg', long: true, caption: '데미소다 음료 패키지 디자인 2종' },
-        { src: 'assets/img/works/namhaeng-detail.jpg', long: true, caption: '남행열차 맥주 4종 패키지 디자인' },
-        { src: 'assets/img/works/alist-detail.jpg', long: true, caption: 'TWOSOME PLACE a-List Stick Coffee — Redesign' }
-      ]
-    },
-    {
-      id: 'graphic',
-      category: 'Graphic Design',   // Projects 상단 분류 바
-      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
-      title: 'GRAPHIC',
-      kicker: 'BI / Logo / Editorial / Banner',
-      year: '2025',
-      client: '복이덕 · 뭐LAB · Self-initiated',
-      role: 'Graphic Designer',
-      tags: ['BI', 'Logo', 'Leaflet', 'Event Banner', 'Detail Page'],
-      summary: 'BI와 로고, 리플렛, 이벤트 배너까지. 정보를 정확하게 전달하면서도 기억에 남는 그래픽을 만듭니다.',
-      cover: 'assets/img/works/bokiduk-cover.jpg',
-      sections: [
-        { label: '복이덕 BI', body: '떡볶이 브랜드 복이덕의 BI와 상세페이지. 로고부터 메뉴, 판매 페이지까지 하나의 톤으로 연결했습니다.' },
-        { label: 'Logo', body: '뭐LAB 로고 디자인. 한글 자소를 왕관 형태의 심볼로 재구성했습니다.' },
-        { label: 'Editorial', body: '응급처치 가이드 리플렛(InDesign) — 위급한 순간에도 바로 읽히도록 일러스트와 단계별 정보로 구성. Black Friday 이벤트 배너 4종과 설 이벤트 배너.' }
-      ],
-      gallery: [
-        { src: 'assets/img/works/bokiduk-detail.jpg', long: true, caption: '복이덕 BI 디자인' },
-        { src: 'assets/img/works/logo-detail.jpg', long: true, caption: 'Logo Design' },
-        { src: 'assets/img/works/leaflet-detail.jpg', long: true, caption: '응급처치 가이드 리플렛' },
-        { src: 'assets/img/works/banner-detail.jpg', long: true, caption: 'Black Friday 이벤트 배너 4종 / 설 이벤트 배너' }
-      ],
-      links: [{ label: '복이덕 상세페이지 ↗', url: 'https://eomchohyeon.github.io/detailpage/' }]
     },
     /* FORM LABS — 나만의 실험실. type: 'lab' 이면 표지/상세가 실험실 레이아웃으로 표시됩니다.
        labs[].url 이 비어 있으면 'IN PREPARATION' 상태로 표시됩니다. */
