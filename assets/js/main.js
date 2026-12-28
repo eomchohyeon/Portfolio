@@ -369,6 +369,33 @@
     const main = $('#main'), hdr = $('#hdr');
     let lastFocus = null;
 
+    // LINI first screen: brand red, a cream layer pours down (kiosk start screen look), logo + one line
+    function creamPath(W, base, drips) {
+      let d = `M0 0H${W}V${base}`;
+      drips.sort((p, q) => q[0] - p[0]).forEach(([cx, w, L]) => {
+        const r = w;
+        d += `L${cx + r * 2.4} ${base}C${cx + r * 1.2} ${base} ${cx + r} ${base + r * .6} ${cx + r} ${base + r * 1.6}`
+          + `V${base + L - r}A${r} ${r} 0 0 1 ${cx - r} ${base + L - r}V${base + r * 1.6}`
+          + `C${cx - r} ${base + r * .6} ${cx - r * 1.2} ${base} ${cx - r * 2.4} ${base}`;
+      });
+      return d + `L0 ${base}Z`;
+    }
+    function liniHero(p, i) {
+      const W = 1440, base = 70;
+      const drips = [[70, 18, 70], [200, 24, 150], [320, 15, 52], [455, 21, 108], [600, 25, 118], [745, 16, 66], [880, 23, 128], [1015, 15, 58], [1150, 26, 164], [1290, 18, 86], [1405, 15, 48]];
+      const drops = drips.filter(([, , L]) => L > 140).map(([cx, w, L], k) => `<circle class="lh__drop" cx="${cx}" cy="${base + L + w * .4}" r="${w * .62}" style="animation-delay:${2.6 + k * 1.3}s"/>`).join('');
+      return `<header class="lh">
+          <svg class="lh__cream" viewBox="0 0 ${W} 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${creamPath(W, base, drips)}"/>${drops}</svg>
+          <div class="lh__center">
+            ${kindTag(p)}
+            <h2 class="lh__title" id="caseTitle"><img class="lh__logo" src="${esc(p.hero.logo)}" alt="${esc(p.title)}" decoding="async" draggable="false"></h2>
+            <p class="lh__lead">${esc(p.lead || p.summary)}</p>
+            <p class="mono lh__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
+          </div>
+          <p class="lh__cue mono" aria-hidden="true">Scroll<i></i></p>
+        </header>`;
+    }
+
     function open(id) {
       const i = S.projects.findIndex(p => p.id === id);
       if (i < 0) return;
@@ -376,17 +403,17 @@
       $('#caseIdx').textContent = `CASE ${pad(i + 1)} / ${pad(S.projects.length)} — ${p.title}`;
       el.dataset.theme = p.theme || '';
       body.innerHTML = `
-        <header class="case__hero">
+        ${p.hero ? liniHero(p, i) : `<header class="case__hero">
           ${kindTag(p)}
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
           <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : esc(p.title)}</h2>
           <p class="case__lead">${esc(p.lead || p.summary)}</p>
-        </header>
+        </header>`}
         <dl class="case__meta">
           ${(p.meta || [['Client', p.client], ['Role', p.role], ['Year', p.year], ['Scope', p.tags.join(' / ')]])
             .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${Array.isArray(v) ? esc(v[0]) + v.slice(1).map(t => `<small>${esc(t)}</small>`).join('') : esc(v)}</dd></div>`).join('')}
         </dl>
-        ${p.caseCover
+        ${p.hero ? '' : p.caseCover
           ? `<figure class="case__cover case__cover--brand"><img src="${esc(p.caseCover.src)}" alt="${esc(p.caseCover.alt || p.title)}" decoding="async">${(p.caseCover.notes || []).map((n, k) => `<span class="bc-note bc-note--${k + 1} mono">${esc(n)}</span>`).join('')}</figure>`
           : `<figure class="case__cover">${p.type === 'lab' && !p.cover ? labCover(p, true) : media(p.cover, 'COVER 16:9', p.title, p.title)}</figure>`}
         ${p.slogan ? `<p class="cs-slogan" aria-label="${esc(p.slogan.join(' '))}">${p.slogan.map(l => `<span class="cs-reveal">${esc(l)}</span>`).join('')}</p>` : ''}
@@ -398,7 +425,18 @@
         <div class="case__gallery">
           ${(p.gallery || []).map((g, k) => `<figure class="g ${g.long ? 'g--long' : 'g' + (k + 1)}"><div class="g__m">${media(g.src, g.label, p.title, g.caption)}</div><figcaption class="mono">${pad(k + 1)} — ${esc(g.caption)}</figcaption></figure>`).join('')}
         </div>
-        ${(() => {
+        ${p.finale ? (() => {
+          const F = p.finale, L = p.links || [];
+          return `<section class="fin cs-reveal" aria-label="Closing">
+            <img class="fin__img" src="${esc(F.src)}" alt="${esc(F.alt)}" loading="lazy" decoding="async">
+            <div class="fin__body">
+              <p class="fin__kick mono">${esc(F.kicker)}</p>
+              <h3 class="fin__title">${F.title.map(t => `<span>${esc(t)}</span>`).join('')}</h3>
+              <p class="fin__line">${esc(F.line)}</p>
+              ${L.length ? `<div class="fin__links">${L.map(l => `<a href="${esc(l.url)}" data-magnetic class="mono"${!/^(#|mailto:|tel:)/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}</div>` : ''}
+            </div>
+          </section>`; })() : ''}
+        ${p.finale ? '' : (() => {
           const L = p.links || (p.link ? [{ label: p.linkLabel || 'Visit live project ↗', url: p.link }] : []);
           return L.length ? `<div class="case__live">${L.map(l => `<a href="${esc(l.url)}" data-magnetic class="mono"${!/^(#|mailto:|tel:)/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}</div>` : '';
         })()}
@@ -419,6 +457,7 @@
       storeFx();
       shotFx(p);
       kioskFx(p);
+      crossFx(p);
       liniFx(p);
       webFx();
       caseNav();
@@ -446,11 +485,74 @@
               </article>`).join('')}</div>
           </div>
         </section>`;
+      if (p.crossSection) {
+        const X = p.crossSection, total = X.groups.reduce((n, g) => n + g.items.length, 0), first = X.groups[0].items[0];
+        B.crossSection = `
+        <section class="cs-sec" data-nav="Product" aria-label="Product">
+          <p class="cs-head mono"><span>Product Imaging</span><span>AI 생성 · 보정 단면 이미지</span></p>
+          <div class="xs cs-reveal">
+            <div class="xs__stage" aria-live="polite">
+              <span class="xs__count mono"><b>01</b> / ${pad(X.groups[0].items.length)}</span>
+              <img class="xs__img" src="${esc(first.src)}" alt="${esc(X.groups[0].name)} ${esc(first.name)} 단면" decoding="async">
+              <p class="xs__name"><span class="mono">${esc(X.groups[0].name)}</span><b>${esc(first.name)}</b></p>
+            </div>
+            <div class="xs__side">
+              <span class="xs__label mono">AI Product Imaging</span>
+              <h3>${esc(X.title)}</h3>
+              <p class="xs__note">${esc(X.note)}</p>
+              <ul class="xs__tags">${X.tags.map(t => `<li>${esc(t)}</li>`).join('')}<li>${pad(total)}종 단면</li></ul>
+              <div class="xs__tabs" role="tablist" aria-label="모찌 종류">${X.groups.map((g, a) => `<button type="button" role="tab" data-g="${a}" aria-selected="${!a}">${esc(g.name)} <span class="mono">${pad(g.items.length)}</span></button>`).join('')}</div>
+              ${X.groups.map((g, a) => `<div class="xs__grid" data-g="${a}"${a ? ' hidden' : ''}>${g.items.map((it, b) => `<button type="button" class="xs__th${!a && !b ? ' is-on' : ''}" data-g="${a}" data-k="${b}" aria-label="${esc(g.name)} ${esc(it.name)}" aria-pressed="${!a && !b}"><img src="${esc(it.src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('')}
+            </div>
+          </div>
+        </section>`;
+      }
+      if (p.giftset) {
+        const G = p.giftset;
+        B.giftset = `
+        <section class="cs-sec" data-nav="Gift Set" aria-label="Gift Set">
+          <p class="cs-head mono"><span>Gift Set</span><span>대구 중구 명소 테마 선물세트</span></p>
+          <div class="gs">
+            <div class="gs__intro cs-reveal">
+              <div class="gs__copy">
+                <span class="gs__label mono">Planning · Design · Delivery</span>
+                <h3>${esc(G.title)}</h3>
+                <p class="gs__sub mono">${esc(G.sub)}</p>
+                <p class="gs__note">${esc(G.note)}</p>
+                <ul class="gs__tags">${G.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+                ${G.proposal ? `<a class="gs__pdf" href="${esc(G.proposal.src)}" target="_blank" rel="noopener" data-cursor="OPEN"><span class="gs__pdfic mono" aria-hidden="true">PDF</span><span><b>${esc(G.proposal.label)}</b><small class="mono">Proposal · ${pad(G.proposal.pages)} pages</small></span><i aria-hidden="true">↗</i></a>` : ''}
+              </div>
+              <button type="button" class="gs__hero gs__zoom" data-g="hero" aria-label="${esc(G.hero.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(G.hero.src)}" alt="${esc(G.hero.caption)}" loading="lazy" decoding="async"></button>
+            </div>
+            <div class="gs__six cs-reveal">
+              <p class="gs__h mono"><span>Six stories</span><span>중구의 길을 걷고, 여섯 가지 맛으로 기억하다</span></p>
+              <ol class="gs__list">${G.items.map((it, k) => `
+                <li class="gs__item" style="--c:${esc(it.color)}">
+                  <button type="button" class="gs__pic gs__zoom" data-g="item" data-k="${k}" aria-label="${esc(it.name)} 패키지 크게 보기" data-cursor="VIEW"><img src="${esc(it.src)}" alt="${esc(it.name)} 개별 포장" loading="lazy" decoding="async"></button>
+                  <div class="gs__txt"><b><span class="mono">${pad(k + 1)}</span>${esc(it.name)}</b><em>${esc(it.flavor)}</em><p>${esc(it.story)}</p><span class="gs__color mono"><i></i>${esc(it.colorName)}</span></div>
+                </li>`).join('')}</ol>
+            </div>
+            <div class="gs__real cs-reveal">
+              <p class="gs__h mono"><span>Delivered</span><span>중구청 답례품 실제 납품</span></p>
+              <div class="gs__photos">${G.delivered.map((d, k) => `<button type="button" class="gs__ph gs__zoom" data-g="delivered" data-k="${k}" aria-label="${esc(d.caption)} 크게 보기" data-cursor="VIEW"><span class="gs__blur" style="background-image:url('${esc(d.src)}')" aria-hidden="true"></span><img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(d.caption)}</span></button>`).join('')}
+                ${G.study ? `<button type="button" class="gs__ph gs__ph--study gs__zoom" data-g="study" aria-label="${esc(G.study.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(G.study.src)}" alt="${esc(G.study.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(G.study.caption)}</span></button>` : ''}</div>
+            </div>
+          </div>
+        </section>`;
+      }
       if (p.kiosk) {
         const K = p.kiosk;
         B.kiosk = `
         <section class="cs-sec" data-nav="Kiosk" aria-label="Kiosk">
           <p class="cs-head mono"><span>Kiosk</span><span>화면을 눌러 주문해 보세요</span></p>
+          <div class="kk-wrap${K.credit ? ' has-credit' : ''}">
+          ${K.credit ? (() => {
+                        return `<aside class="kk-note cs-reveal">
+            <span class="kk-note__label mono">Menu Creation</span>
+            <h3>${esc(K.credit.title)}</h3>
+            <p>${esc(K.credit.note)}</p>
+            <ul class="kk-note__tags">${K.credit.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          </aside>`; })() : ''}
           <div class="kk cs-reveal">
             <div class="kk__body">
               <div class="kk__screen">
@@ -471,6 +573,13 @@
             </div>
             <div class="kk__stand" aria-hidden="true"></div><div class="kk__base" aria-hidden="true"></div>
           </div>
+          </div>
+          ${K.credit ? (() => {
+            const groups = K.categories.filter(g => /모찌/.test(g.name)).map(g => ({ name: g.name, items: g.items.filter(it => it.name) })), uniq = new Set(groups.flatMap(g => g.items.map(it => it.name))).size;
+            return `<div class="kk-names cs-reveal">
+            <div class="kk-names__head"><span class="kk-note__label mono">Menu Naming</span><p>직접 지은 모찌 메뉴명과 AI로 만든 제품 사진</p><span class="mono">${pad(uniq)} Names</span></div>
+            ${groups.map(g => `<div class="kk-names__grp"><h4>${esc(g.name)} <span class="mono">${pad(g.items.length)}</span></h4><div class="kk-mq" tabindex="0" aria-label="${esc(g.name)} 메뉴 — 좌우로 드래그"><ul>${g.items.map(it => `<li>${it.src ? `<img src="${esc(it.src)}" alt="${esc(it.name)}" loading="lazy" decoding="async">` : ''}<b>${esc(it.name)}</b></li>`).join('')}</ul></div></div>`).join('')}
+          </div>`; })() : ''}
         </section>`;
       }
       if (p.menus) B.menus = `
@@ -624,7 +733,7 @@
               </header>
               ${st.concept ? `<p class="cs-store__concept"><span class="mono">Concept</span><span>${esc(st.concept)}</span></p>` : ''}
               ${st.photos || st.sim ? (() => {
-                const panes = [st.sim && ['sim', '3D 시뮬레이션', st.sim.tool], st.plan && ['plan', '사인 견적 도면', ''], st.photos && ['photos', '완성 매장', '']].filter(Boolean);
+                const panes = [st.photos && ['photos', '완성 매장', ''], st.plan && ['plan', '사인 견적 도면', '']].filter(Boolean);
                 const ph = (st.photos || []).filter(x => x.src), n = ph.length;
                 return `
               ${st.role ? `<div class="ss__role">
@@ -634,13 +743,11 @@
               </div>` : ''}
               ${panes.length > 1 ? `<div class="ss__tabs" role="tablist" aria-label="${esc(st.ko)} 작업 과정">${panes.map(([id, nm, tool], x) => `${x ? '<i class="ss__arrow" aria-hidden="true">→</i>' : ''}<button type="button" role="tab" class="ss__tab${x ? '' : ' is-on'}" data-pane="${id}" aria-selected="${x ? 'false' : 'true'}"><span class="mono">${pad(x + 1)}</span>${nm}${tool ? `<em class="mono">${esc(tool)}</em>` : ''}</button>`).join('')}</div>`
                 : `<p class="ss__single"><span class="ss__label mono">Completed Store</span><span class="mono">${pad(n)} Photos</span></p>`}
+              ${st.sim ? `<button type="button" class="ss__pv" data-s="${k}" aria-label="${esc(st.ko)} ${esc(st.sim.caption)} 미리보기 — 크게 보기" data-cursor="VIEW">
+                <span class="ss__pvhead"><span class="ss__label mono">3D Preview</span><em class="mono">${esc(st.sim.tool || '')} · ${pad(st.sim.images.length)} Views ↗</em></span>
+                <span class="ss__pvimgs">${st.sim.images.slice(0, 3).map((im, x) => `<img src="${esc(im.src)}" alt="" loading="lazy" decoding="async">${x === 2 && st.sim.images.length > 3 ? `<b class="mono">+${st.sim.images.length - 3}</b>` : ''}`).join('')}</span>
+              </button>` : ''}
               <div class="ss__panes">
-                ${st.sim ? `<div class="ss__pane${panes[0][0] === 'sim' ? ' is-on' : ''}" data-pane="sim" role="tabpanel">
-                  <div class="ss__sim${st.sim.layout === 'tall' ? ' ss__sim--tall' : ''}" data-s="${k}">
-                    <button type="button" class="ss__main" aria-label="${esc(st.ko)} ${esc(st.sim.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(st.sim.images[0].src)}" alt="${esc(st.ko)} ${esc(st.sim.caption)} — ${esc(st.sim.images[0].caption)}" loading="lazy" decoding="async"><span class="ss__cnt mono"><b>01</b> / ${pad(st.sim.images.length)}</span><span class="ss__plancap"><b>${esc(st.sim.images[0].caption)}</b><i aria-hidden="true">↗</i></span></button>
-                    <div class="ss__thumbs" role="group" aria-label="시뮬레이션 각도 선택">${st.sim.images.map((im, x) => `<button type="button" class="ss__thumb${x ? '' : ' is-on'}" data-k="${x}" aria-label="${esc(im.caption)}" aria-pressed="${x ? 'false' : 'true'}"><img src="${esc(im.src)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
-                  </div>
-                </div>` : ''}
                 ${st.plan ? `<div class="ss__pane${panes[0][0] === 'plan' ? ' is-on' : ''}" data-pane="plan" role="tabpanel">
                   <button type="button" class="ss__plan" data-s="${k}" aria-label="${esc(st.ko)} ${esc(st.plan.caption)} 크게 보기" data-cursor="VIEW">
                     <img src="${esc(st.plan.src)}" alt="${esc(st.ko)} ${esc(st.plan.caption)}" loading="lazy" decoding="async">
@@ -686,7 +793,7 @@
           </div>
         </section>`;
       }
-      return ['stats', 'logo', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'website', 'instagram'].map(k => B[k] || '').join('');
+      return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
     // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
@@ -843,7 +950,69 @@
 
     // stores: horizontal slider — tabs, arrows, keys, mouse drag; touch uses native scroll-snap
     // kiosk mockup: home → menu → cart → done
+    // kiosk naming board: endless flowing rows, drag (mouse/touch) to move, inertia on release
+    function namesFx() {
+      $$('.kk-mq', body).forEach((vp, row) => {
+        const ul = $('ul', vp); if (!ul || vp.dataset.on) return; vp.dataset.on = '1';
+        [...ul.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(im => im.alt = ''); ul.appendChild(c); });
+        const dir = row % 2 ? 1 : -1, speed = 28; // px per second
+        let x = 0, w = 0, vel = 0, drag = null, hover = false, last = performance.now(), moved = 0;
+        const measure = () => { w = ul.scrollWidth / 2; };
+        const wrap = () => { if (!w) return; x = ((x % w) + w) % w - w; };
+        const tick = now => {
+          const dt = Math.min(64, now - last) / 1000; last = now;
+          if (!w) measure();
+          if (!drag) {
+            if (Math.abs(vel) > 8) { x += vel * dt; vel *= Math.pow(.28, dt); }
+            else { vel = 0; if (!hover && !reduced) x += dir * speed * dt; }
+          }
+          wrap(); ul.style.transform = `translate3d(${x}px,0,0)`;
+          requestAnimationFrame(tick);
+        };
+        vp.addEventListener('pointerdown', e => { if (e.button) return; drag = { sx: e.clientX, x0: x, t: performance.now(), lx: e.clientX }; moved = 0; vel = 0; vp.setPointerCapture(e.pointerId); vp.classList.add('is-drag'); });
+        vp.addEventListener('pointermove', e => { if (!drag) return; const now = performance.now(), dx = e.clientX - drag.lx; moved += Math.abs(dx); vel = vel * .6 + (dx / Math.max(1, now - drag.t) * 1000) * .4; drag.t = now; drag.lx = e.clientX; x = drag.x0 + (e.clientX - drag.sx); });
+        const end = () => { if (!drag) return; if (performance.now() - drag.t > 120) vel = 0; drag = null; vp.classList.remove('is-drag'); vel *= 1.6; if (Math.abs(vel) > 7000) vel = Math.sign(vel) * 7000; };
+        vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+        vp.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+        vp.addEventListener('mouseenter', () => hover = true); vp.addEventListener('mouseleave', () => hover = false);
+        vp.addEventListener('focus', () => hover = true); vp.addEventListener('blur', () => hover = false);
+        vp.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); vel = (e.key === 'ArrowLeft' ? 1 : -1) * 900; } });
+        vp.addEventListener('dragstart', e => e.preventDefault());
+        addEventListener('resize', measure);
+        requestAnimationFrame(tick);
+      });
+    }
+    function crossFx(p) {
+      const x = $('.xs', body); if (!x || !p.crossSection) return;
+      const X = p.crossSection, img = $('.xs__img', x), nm = $('.xs__name', x), cnt = $('.xs__count', x);
+      let g = 0, k = 0, auto = !reduced, timer = 0, seen = false;
+      const show = (ng, nk) => {
+        if (ng === g && nk === k && img.dataset.ok) return; g = ng; k = nk; img.dataset.ok = 1;
+        const it = X.groups[g].items[k];
+        img.classList.remove('is-in'); void img.offsetWidth;
+        img.src = it.src; img.alt = `${X.groups[g].name} ${it.name} 단면`; img.classList.add('is-in');
+        $('span', nm).textContent = X.groups[g].name; $('b', nm).textContent = it.name;
+        cnt.innerHTML = `<b>${pad(k + 1)}</b> / ${pad(X.groups[g].items.length)}`;
+        $$('.xs__th', x).forEach(t => { const on = +t.dataset.g === g && +t.dataset.k === k; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); });
+      };
+      const tab = ng => {
+        $$('.xs__tabs button', x).forEach(b => b.setAttribute('aria-selected', +b.dataset.g === ng));
+        $$('.xs__grid', x).forEach(gr => gr.hidden = +gr.dataset.g !== ng);
+      };
+      const stop = () => { auto = false; clearInterval(timer); };
+      $$('.xs__tabs button', x).forEach(b => b.addEventListener('click', () => { stop(); tab(+b.dataset.g); show(+b.dataset.g, 0); }));
+      $$('.xs__th', x).forEach(t => {
+        t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stop(); show(+t.dataset.g, +t.dataset.k); } });
+        t.addEventListener('click', () => { stop(); show(+t.dataset.g, +t.dataset.k); });
+      });
+      const run = () => { clearInterval(timer); timer = setInterval(() => {
+        let ng = g, nk = k + 1; if (nk >= X.groups[g].items.length) { nk = 0; ng = (g + 1) % X.groups.length; tab(ng); }
+        show(ng, nk);
+      }, 2400); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!auto) return; if (e.isIntersecting) run(); else clearInterval(timer); }), { threshold: .35 }).observe(x);
+    }
     function kioskFx(p) {
+      namesFx();
       const k = $('.kk', body); if (!k) return;
       const cats = p.kiosk.categories, cart = new Map(), won = n => n.toLocaleString('ko-KR') + '원';
       const lines = $('.kk__lines', k), list = $('.kk__list', k);
@@ -882,7 +1051,7 @@
     }
     // image viewer for .sh rows (prev / next stay inside the same row)
     function shotFx(p) {
-      if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__sim, .ss__tabs', body)) return;
+      if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__pv, .ss__tabs, .gs__zoom', body)) return;
       const m = document.createElement('div');
       m.className = 'igm vw'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이미지 크게 보기');
       m.innerHTML = `<div class="igm__bg" data-x></div><figure class="vw__fig"><img alt=""><figcaption class="mono"></figcaption></figure>
@@ -912,15 +1081,12 @@
         $$('.ss__tab', tabs).forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
         $$('.ss__pane', card).forEach(pn => pn.classList.toggle('is-on', pn.dataset.pane === id));
       }));
-      $$('.ss__sim', body).forEach(sim => {
-        const st = p.stores[sim.dataset.s], main = $('.ss__main', sim), img = $('img', main), cap = $('.ss__plancap b', main), cnt = $('.ss__cnt b', sim), th = $$('.ss__thumb', sim); let cur = 0;
-        th.forEach(t => t.addEventListener('click', () => {
-          cur = +t.dataset.k; const im = st.sim.images[cur];
-          img.src = im.src; img.alt = `${st.ko} ${st.sim.caption} — ${im.caption}`; cap.textContent = im.caption; cnt.textContent = pad(cur + 1);
-          th.forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
-        }));
-        main.addEventListener('click', () => openV(st.sim.images.map(im => ({ src: im.src, caption: `${st.ko} · ${st.sim.caption} · ${im.caption}` })), cur, main));
-      });
+      if (p.giftset) {
+        const G = p.giftset, all = [{ src: G.hero.src, caption: G.hero.caption }, ...G.items.map(it => ({ src: it.src, caption: `${it.name} · ${it.flavor}` })), ...G.delivered, ...(G.study ? [G.study] : [])];
+        const at = b => b.dataset.g === 'hero' ? 0 : b.dataset.g === 'item' ? 1 + +b.dataset.k : b.dataset.g === 'delivered' ? 1 + G.items.length + +b.dataset.k : all.length - 1;
+        $$('.gs__zoom', body).forEach(b => b.addEventListener('click', () => openV(all.map(x => ({ src: x.src, caption: `선물세트 · ${x.caption}` })), at(b), b)));
+      }
+      $$('.ss__pv', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV(st.sim.images.map(im => ({ src: im.src, caption: `${st.ko} · ${st.sim.caption} · ${im.caption}` })), 0, b); }));
       $$('.ss__ph', body).forEach(b => b.addEventListener('click', () => { const st = p.stores[b.dataset.s]; openV(st.photos.filter(ph => ph.src).map(ph => ({ src: ph.src, caption: `${st.ko} · ${ph.caption || '매장 사진'}` })), st.photos.filter(ph => ph.src).indexOf(st.photos[+b.dataset.k]), b); }));
       $$('[data-x]', m).forEach(x => x.addEventListener('click', shut));
       $('.igm__prev', m).addEventListener('click', () => show(cur - 1));
@@ -974,6 +1140,11 @@
     // LINI only: cover tilt + light, slogan scroll drift, board tilt, pin reveal, copy swatch
     let liniScroll = null;
     scroller.addEventListener('scroll', () => liniScroll && liniScroll(), { passive: true });
+    function heroFx() {
+      const h = $('.lh', body); if (!h) return;
+      let sr = 0;
+      scroller.addEventListener('scroll', () => { if (sr) return; sr = requestAnimationFrame(() => { sr = 0; h.style.setProperty('--sp', Math.min(1, Math.max(0, scroller.scrollTop / h.offsetHeight)).toFixed(3)); }); }, { passive: true });
+    }
     function liniFx(p) {
       if (p.theme !== 'lini') return;
       $$('.ld__swatch', body).forEach(b => b.addEventListener('click', () => {
@@ -984,6 +1155,7 @@
         });
       }));
       if (reduced) return;
+      heroFx();
       // tilt + soft light following the cursor (cover + anatomy board)
       $$('.case__cover--brand, .ld__board', body).forEach(f => {
         let r = 0;

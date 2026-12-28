@@ -167,6 +167,50 @@ window.SITE = {
           { name: 'Ink', hex: '#111111', ko: '본문 텍스트' }
         ]
       },
+      // 제품 단면: AI로 직접 생성하고 보정한 모찌 단면 이미지 (사용자 확인 사항)
+      crossSection: {
+        title: '속까지 보이는 모찌',
+        note: '모찌의 속 재료와 식감이 한눈에 보이도록 단면 이미지를 AI로 직접 생성하고, 과일 결과 크림 질감, 색감을 하나하나 보정했습니다.',
+        tags: ['AI 이미지 생성', '리터칭 · 보정'],
+        groups: [
+          { name: '대왕 모찌', items: [
+            { src: 'assets/img/works/lini/cross-section/giant-strawberry.webp', name: '딸기' },
+            { src: 'assets/img/works/lini/cross-section/giant-strawberry-red-bean.webp', name: '딸기 팥' },
+            { src: 'assets/img/works/lini/cross-section/giant-tangerine-cream.webp', name: '귤 크림' },
+            { src: 'assets/img/works/lini/cross-section/giant-strawberry-mango.webp', name: '딸기 망고' },
+            { src: 'assets/img/works/lini/cross-section/giant-strawberry-choco.webp', name: '딸기 초코' },
+            { src: 'assets/img/works/lini/cross-section/giant-strawberry-banana-choco.webp', name: '딸바 초코' },
+            { src: 'assets/img/works/lini/cross-section/giant-banana.webp', name: '바나나' },
+            { src: 'assets/img/works/lini/cross-section/giant-shine-red-bean.webp', name: '샤인 팥' },
+            { src: 'assets/img/works/lini/cross-section/giant-apple-cinnamon.webp', name: '사과 시나몬' },
+            { src: 'assets/img/works/lini/cross-section/giant-whole-peach.webp', name: '통복숭아' },
+            { src: 'assets/img/works/lini/cross-section/giant-whole-mango.webp', name: '통망고' },
+            { src: 'assets/img/works/lini/cross-section/giant-melon.webp', name: '멜론' },
+            { src: 'assets/img/works/lini/cross-section/giant-very-berry.webp', name: '베리베리' },
+            { src: 'assets/img/works/lini/cross-section/giant-blueberry-cheesecake.webp', name: '블루베리 치케' },
+            { src: 'assets/img/works/lini/cross-section/giant-watermelon.webp', name: '수박' },
+            { src: 'assets/img/works/lini/cross-section/giant-pineapple-cream.webp', name: '파인애플 크림' },
+            { src: 'assets/img/works/lini/cross-section/giant-red-bean.webp', name: '팥' }
+          ] },
+          { name: '한입 모찌', items: [
+            { src: 'assets/img/works/lini/cross-section/mini-strawberry.webp', name: '딸기' },
+            { src: 'assets/img/works/lini/cross-section/mini-strawberry-red-bean.webp', name: '딸기 팥' },
+            { src: 'assets/img/works/lini/cross-section/mini-strawberry-choco.webp', name: '딸기 초코' },
+            { src: 'assets/img/works/lini/cross-section/mini-strawberry-mango.webp', name: '딸기 망고' },
+            { src: 'assets/img/works/lini/cross-section/mini-banana-choco.webp', name: '바나나 초코' },
+            { src: 'assets/img/works/lini/cross-section/mini-choco-banana.webp', name: '초바' },
+            { src: 'assets/img/works/lini/cross-section/mini-mango.webp', name: '망고' },
+            { src: 'assets/img/works/lini/cross-section/mini-melon.webp', name: '멜론' },
+            { src: 'assets/img/works/lini/cross-section/mini-very-berry.webp', name: '베리베리' },
+            { src: 'assets/img/works/lini/cross-section/mini-blueberry-cheesecake.webp', name: '블루베리 치케' },
+            { src: 'assets/img/works/lini/cross-section/mini-watermelon.webp', name: '수박' },
+            { src: 'assets/img/works/lini/cross-section/mini-red-bean-butter.webp', name: '앙버터' },
+            { src: 'assets/img/works/lini/cross-section/mini-dark-choco.webp', name: '생초코' },
+            { src: 'assets/img/works/lini/cross-section/mini-pigbar.webp', name: '돼지바맛' },
+            { src: 'assets/img/works/lini/cross-section/mini-churros.webp', name: '츄러스맛' }
+          ] }
+        ]
+      },
       // 캐릭터 스토리텔링 — 세 친구가 모여 로고 심볼이 됨
       characters: {
         logo: 'assets/img/works/lini/character/logo-friends.webp',
@@ -186,6 +230,8 @@ window.SITE = {
           { src: 'assets/img/works/lini/character/day-05-complete.webp', title: '행복을 전하는 모찌 완성!', line: '우리의 모찌로 모두가 행복하길!' }
         ]
       },
+      // 첫 화면(히어로): 키오스크 시작 화면처럼 빨간 바탕에 크림이 흘러내리는 화면 + 로고
+      hero: { logo: 'assets/img/works/lini/logo-stack.png' },
       lead: '하나의 브랜드, 모든 고객 접점을 설계하다.',
       meta: [
         ['Project', 'LINI'],
@@ -355,10 +401,39 @@ window.SITE = {
         { src: 'assets/img/works/lini/menu/menu-character.webp', caption: '캐릭터 메뉴판', r: .707 },
         { src: 'assets/img/works/lini/menu/menu-one-bite.webp', caption: '한입 모찌 메뉴판', r: .707 }
       ],
+      // 선물세트: 대구 중구 명소 테마 모찌 선물세트 — 기획·디자인 직접, 중구청 답례품으로 실제 납품 (사용자 확인 사항)
+      giftset: {
+        title: '대구의 이야기를, 달콤하게 담다.',
+        sub: 'LINI MOCHI × DAEGU JUNG-GU',
+        note: '대구 중구의 여섯 명소를 여섯 가지 모찌로 풀어낸 지역 테마 선물세트입니다. 상품 기획과 제안서 작성부터 맛·컬러·스토리 설정, 개별 포장과 6구 박스 디자인까지 하나하나 직접 기획하고 디자인했고, 중구청 답례품으로 실제 납품했습니다.',
+        tags: ['상품 기획', '제안서 작성', '6종 스토리 · 네이밍', '개별 포장 디자인', '6구 박스 디자인', '납품'],
+        // 제안서 PDF (연락처가 있는 마지막 명함 페이지는 뺀 공개용 사본)
+        proposal: { src: 'assets/img/works/lini/giftset/proposal.pdf', label: '기획 제안서 보기', pages: 18 },
+        hero: { src: 'assets/img/works/lini/giftset/box-6.webp', caption: '6구 선물세트 패키지' },
+        items: [
+          { src: 'assets/img/works/lini/giftset/pouch-01-dongseongro.webp', name: '동성로 설화모찌', flavor: '딸기 크림치즈 모찌', story: '동성로의 화려하고 생기 넘치는 분위기를 새빨간 딸기와 새하얀 크림으로', color: '#E5383B', colorName: '레드 × 화이트' },
+          { src: 'assets/img/works/lini/giftset/pouch-02-kimkwangseok.webp', name: '김광석길 감성모찌', flavor: '블루베리 요거트 모찌', story: '김광석길의 음악과 낭만을 은은한 블루베리와 부드러운 요거트로', color: '#9C89C9', colorName: '라벤더 퍼플' },
+          { src: 'assets/img/works/lini/giftset/pouch-03-seomun.webp', name: '서문 달빛모찌', flavor: '망고 크림 모찌', story: '서문시장 야시장의 밤 풍경을 망고와 달빛을 닮은 크림으로', color: '#F2C14E', colorName: '옐로우 × 아이보리' },
+          { src: 'assets/img/works/lini/giftset/pouch-04-modern-alley.webp', name: '근대골목 추억모찌', flavor: '팥 크림 모찌', story: '근대골목의 오래된 건축물과 추억을 깊고 익숙한 팥 맛으로', color: '#8A5A44', colorName: '브라운 × 크림' },
+          { src: 'assets/img/works/lini/giftset/pouch-05-yangnyeongsi.webp', name: '약령시 한방모찌', flavor: '약과 크림치즈 모찌', story: '대구약령시의 전통과 한방 문화를 꿀 향 가득한 약과로', color: '#C9A15B', colorName: '골드 × 베이지' },
+          { src: 'assets/img/works/lini/giftset/pouch-06-gyodong.webp', name: '교동 젊음모찌', flavor: '진한 초코 크림치즈 모찌', story: '트렌디한 카페가 모이는 교동의 개성을 진한 초콜릿으로', color: '#4B2E2A', colorName: '다크 브라운' }
+        ],
+        delivered: [
+          { src: 'assets/img/works/lini/giftset/delivered-box.webp', caption: '중구청 단체 선물 박스' },
+          { src: 'assets/img/works/lini/giftset/delivered-gift.webp', caption: '프리미엄 답례품 구성' },
+          { src: 'assets/img/works/lini/giftset/delivered-bags.webp', caption: '납품용 쇼핑백' }
+        ]
+      },
       // 키오스크 목업: 메뉴 사진 src, 이름 name, 가격 price (메뉴판에 적힌 금액)
       kiosk: {
         main: 'assets/img/works/lini/kiosk/kiosk-main.webp',
         logo: 'assets/img/works/lini/wordmark.png',
+        // 메뉴 제작 설명: 제품 사진은 AI로 직접 생성, 메뉴명은 직접 네이밍 (사용자 확인 사항)
+        credit: {
+          title: '사진도 이름도, 직접 만든 메뉴',
+          note: '키오스크에 들어간 제품 사진은 AI 이미지 생성 도구로 직접 만들고, 메뉴명도 하나하나 직접 지었습니다. 화면만 보고도 모찌의 식감과 과일 토핑이 느껴지도록 사진을 다듬고, 이름만 읽어도 맛이 떠오르도록 네이밍했습니다.',
+          tags: ['AI 제품 이미지 생성', '메뉴 네이밍', '키오스크 화면 적용']
+        },
         categories: [
           { name: '대왕 모찌', items: [
             { src: 'assets/img/works/lini/kiosk/giant-mochi/strawberry-cream.webp', name: '딸기 크림 속 모찌', price: 9900 },
@@ -495,9 +570,14 @@ window.SITE = {
             { src: 'assets/img/works/lini/store/seomyeon/interior-curtain.webp', caption: '내부 커튼' }
           ] }
       ],
-      gallery: [
-        { src: '', label: 'PACKAGE 16:9', caption: 'Package' }
-      ],
+      // 마지막 장면: 동성로 본점 야간 간판 (빈 PACKAGE 자리를 대신함)
+      finale: {
+        src: 'assets/img/works/lini/finale-night.webp', alt: '불이 켜진 LINI 동성로 본점 간판',
+        kicker: 'LINI · Dongseongro Flagship',
+        title: ['One brand.', 'Every touchpoint.'],
+        line: '로고 한 장에서 시작해 매장의 불빛이 되기까지, LINI가 고객과 만나는 모든 순간을 디자인했습니다.'
+      },
+      gallery: [],
       links: [
         { label: 'LINI 공식 홈페이지 ↗', url: '리니모찌/index.html' },
         { label: '리니모찌 ↗', url: '리니모찌/linimochi/index.html' }
