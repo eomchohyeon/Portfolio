@@ -3166,3 +3166,8 @@ html.cl-print, html.cl-print body { background: #FFFFFF; }
 
 /* OWNFIT: solid case bar so nav never blends into the hero photo */
 .case[data-theme="ownfit"] .case__bar { mix-blend-mode: normal; color: #fff; background: rgba(14, 14, 16, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.of-bento__i:nth-child(6):last-child { grid-column: span 2; }
+.of-bento__i:nth-child(6):last-child img { object-position: 60% 78%; }
+.of-credit { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.of-credit li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; letter-spacing: .04em; color: #A6A8AC; }
+.of-credit b { font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }

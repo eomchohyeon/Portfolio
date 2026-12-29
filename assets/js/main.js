@@ -435,7 +435,7 @@
       if (O.product) { const R = O.product; out.push(`
         <section class="cs-sec of-prod" data-nav="Product" aria-label="Main product">
           ${head('Main product', '대표 제품')}
-          <div class="of-intro"><h3>${esc(R.title)}</h3><p>${esc(R.note)}</p></div>
+          <div class="of-intro"><h3>${esc(R.title)}</h3><div><p>${esc(R.note)}</p>${R.credit ? `<ul class="of-credit mono" aria-label="사진 작업">${R.credit.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul>` : ''}</div></div>
           <div class="of-bento">${R.images.map((im, k) => z('prod', im, `of-bento__i${k ? '' : ' is-tall'}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
         </section>`); }
       if (O.process) { const R = O.process; out.push(`

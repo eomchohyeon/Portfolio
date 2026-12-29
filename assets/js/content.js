@@ -742,14 +742,14 @@ window.SITE = {
         },
         product: {
           title: 'Compact Roll Mat',
-          note: '넓게 펼쳐 운동하고, 끝나면 말아서 세워 두는 매트. 제품이 놓이는 공간과 쓰는 장면이 보이도록 연출 이미지를 구성했습니다.',
+          note: '넓게 펼쳐 운동하고, 끝나면 말아서 세워 두는 매트. 제품 촬영과 보정을 직접 진행하고, 촬영한 제품 컷을 바탕으로 AI를 활용해 제품이 놓이는 공간과 쓰는 장면을 연출 사진으로 만들었습니다.',
+          credit: [['Shoot', '제품 직접 촬영'], ['Retouch', '보정'], ['AI', '연출 사진 제작']],
           images: [
             { src: 'assets/img/works/ownfit/mat-sunlight.webp', caption: '햇살이 드는 공간에 펼친 매트' },
             { src: 'assets/img/works/ownfit/mat-bjj.webp', caption: '주짓수 · 홈트레이닝 사용 장면' },
             { src: 'assets/img/works/ownfit/mat-top.webp', caption: '탑뷰' },
             { src: 'assets/img/works/ownfit/mat-closeup.webp', caption: '타타미 패턴 표면' },
             { src: 'assets/img/works/ownfit/mat-room.webp', caption: '원룸에 깔아 둔 모습' },
-            { src: 'assets/img/works/ownfit/mat-floor.webp', caption: '거실 바닥 연출' },
             { src: 'assets/img/works/ownfit/mat-white.webp', caption: '제품 단독컷' }
           ]
         },
@@ -795,10 +795,6 @@ window.SITE = {
             ['착용 가이드 · 실루엣', .6049],
             ['S 사이즈 특가 · 팀 커스텀', .6714],
             ['관리 · 사이즈 안내', .7669]
-          ],
-          more: [
-            { src: 'assets/img/works/ownfit/wear-set.webp', caption: 'HEAT CORE 의류 상하의' },
-            { src: 'assets/img/works/ownfit/wear-top.webp', caption: 'HEAT CORE 의류 상의' }
           ]
         },
         pack: {
