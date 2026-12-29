@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RYUEN — Homepage concept (portfolio)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root { --navy: #101C64; --ink: #11142B; --mute: #6B7088; --line: #E4E6EE; --bg: #F5F6FA; --sky: #E4E9FF; --pink: #F42E8B; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Pretendard, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
+
+.notice { background: var(--navy); color: #fff; font-size: 13px; text-align: center; padding: 9px 16px; letter-spacing: -.01em; }
+.notice b { font-weight: 700; margin-right: 8px; }
+
+header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.hd { display: flex; align-items: center; gap: 40px; height: 68px; }
+.logo { font-size: 24px; font-weight: 900; letter-spacing: .04em; color: var(--navy); }
+nav { display: flex; gap: 28px; font-size: 15px; font-weight: 600; flex: 1; }
+nav a { position: relative; padding: 6px 0; }
+nav a:hover { color: var(--navy); }
+nav a.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--navy); }
+.ic { display: flex; gap: 16px; }
+.ic svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.7; }
+.menu { display: none; }
+
+.hero { background: #fff; }
+.hero img { width: 100%; height: auto; }
+
+.steps { background: var(--bg); }
+.steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 16px; padding: 22px 24px; }
+.steps li + li { border-left: 1px solid var(--line); }
+.steps b { font-size: 13px; color: #fff; background: var(--navy); border-radius: 99px; padding: 4px 10px; font-weight: 700; }
+.steps strong { display: block; font-size: 16px; }
+.steps span { font-size: 13px; color: var(--mute); }
+
+section.blk { padding: 72px 0 0; }
+.ttl { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; }
+.ttl h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.ttl h2 small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--navy); margin-bottom: 6px; }
+.ttl a { font-size: 14px; color: var(--mute); }
+
+.cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.cat { display: grid; justify-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.cat i { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bg); }
+.cat img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.9); }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+.pd { display: grid; gap: 10px; }
+.pd figure { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg); }
+.pd figure img { transition: transform .5s; }
+.pd:hover figure img { transform: scale(1.04); }
+.pd .rk { position: absolute; left: 10px; top: 10px; min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 800; }
+.pd h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.pd p { margin: 0; font-size: 13px; color: var(--mute); display: flex; gap: 8px; flex-wrap: wrap; }
+.pd p em { font-style: normal; font-weight: 800; color: var(--ink); font-size: 15px; }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--sky); color: var(--navy); }
+
+.themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.th { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; background: #ddd; }
+.th img { width: 100%; height: 100%; object-fit: cover; }
+.th::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10,14,40,.72)); }
+.th div { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; color: #fff; }
+.th small { font-size: 11px; font-weight: 700; letter-spacing: .14em; opacity: .85; }
+.th strong { display: block; font-size: 20px; font-weight: 800; margin-top: 4px; letter-spacing: -.02em; }
+
+.promo { margin-top: 72px; background: var(--navy); color: #fff; }
+.promo .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; gap: 40px; padding: 48px 0; }
+.promo small { font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #AFC0FF; }
+.promo h2 { margin: 10px 0 12px; font-size: 40px; font-weight: 900; letter-spacing: -.02em; }
+.promo p { margin: 0; color: #C9D0F2; font-size: 15px; line-height: 1.7; }
+.promo img { border-radius: 16px; }
+.btn { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 99px; background: #fff; color: var(--navy); font-weight: 800; font-size: 14px; }
+
+.guide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.guide div { padding: 24px; border-radius: 16px; background: var(--bg); }
+.guide b { font-size: 12px; color: var(--navy); letter-spacing: .12em; }
+.guide strong { display: block; margin: 10px 0 6px; font-size: 17px; }
+.guide p { margin: 0; font-size: 13.5px; color: var(--mute); line-height: 1.6; }
+
+footer { margin-top: 80px; padding: 40px 0 56px; background: #0C1030; color: #9AA0C0; font-size: 13px; line-height: 1.8; }
+footer .logo { color: #fff; font-size: 20px; margin-bottom: 8px; }
+footer em { font-style: normal; display: inline-block; margin-top: 12px; padding: 4px 10px; border: 1px solid #3A4070; border-radius: 99px; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px); }
+  .notice { font-size: 12px; }
+  .hd { height: 56px; gap: 0; justify-content: space-between; }
+  nav { display: none; }
+  .menu { display: block; }
+  .logo { font-size: 21px; order: 0; }
+  .steps ol { grid-template-columns: 1fr; }
+  .steps li { padding: 14px 4px; }
+  .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
+  section.blk { padding-top: 48px; }
+  .ttl h2 { font-size: 22px; }
+  .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .th strong { font-size: 16px; }
+  .promo .wrap { grid-template-columns: 1fr; padding: 36px 0; gap: 24px; }
+  .promo h2 { font-size: 30px; }
+  .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .guide div { padding: 18px; }
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 24px; }
+.filters button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.filters button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cnt { font-size: 14px; color: var(--mute); }
+.pd { cursor: pointer; }
+
+#pdp { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; }
+#pdp[hidden] { display: none; }
+.pdp-bg { position: absolute; inset: 0; background: rgba(10, 14, 40, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: pdp-fade .3s ease; }
+.pdp-panel { position: relative; width: min(1100px, 100% - 64px); height: calc(100% - 64px); overflow-y: auto; overscroll-behavior: contain; background: #fff; border-radius: 22px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .5); animation: pdp-rise .4s cubic-bezier(.2, .8, .2, 1); outline: 0; }
+.pdp-panel .wrap { width: calc(100% - 72px); }
+.pdp-x { position: sticky; top: 16px; z-index: 6; display: grid; place-items: center; width: 46px; height: 46px; margin: 16px 16px -62px auto; border: 0; border-radius: 50%; background: var(--ink); color: #fff; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .4); transition: transform .25s, background .25s; }
+.pdp-x:hover { transform: rotate(90deg); background: var(--navy); }
+.pdp-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@keyframes pdp-fade { from { opacity: 0; } }
+@keyframes pdp-rise { from { opacity: 0; transform: translateY(40px) scale(.98); } }
+html.is-modal { overflow: hidden; }
+.crumb { padding: 26px 60px 18px 0; font-size: 13px; color: var(--mute); }
+.crumb a { color: var(--mute); }
+.crumb a:hover { color: var(--navy); }
+.pdp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-bottom: 56px; }
+.pdp-top figure img { width: 100%; }
+section.blk { scroll-margin-top: 72px; }
+.pdp-top figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg); }
+.pdp-info { position: sticky; top: 24px; display: grid; gap: 18px; }
+.pdp-info small { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--navy); }
+.pdp-info h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+.pdp-price { font-size: 26px; font-weight: 800; }
+.pdp-price span { font-size: 14px; font-weight: 500; color: var(--mute); margin-left: 6px; }
+.pdp-spec { display: grid; margin: 0; border-top: 1px solid var(--ink); }
+.pdp-spec div { display: grid; grid-template-columns: 96px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pdp-spec dt { color: var(--mute); }
+.pdp-spec dd { margin: 0; font-weight: 600; }
+.pdp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pdp-btns button, .pdp-btns span { display: grid; place-items: center; height: 54px; border-radius: 12px; font-weight: 800; font-size: 15px; }
+.pdp-btns button { border: 1px solid var(--ink); background: #fff; font: inherit; font-weight: 800; font-size: 15px; color: var(--ink); cursor: pointer; }
+.pdp-btns span { background: var(--navy); color: #fff; opacity: .9; }
+.pdp-note { font-size: 12.5px; color: var(--mute); }
+.pdp-tab { position: sticky; top: 0; z-index: 3; display: flex; justify-content: center; background: #fff; border-bottom: 1px solid var(--line); }
+.pdp-tab b { padding: 16px 24px; border-bottom: 2px solid var(--navy); font-size: 15px; }
+.pdp-detail { width: min(800px, 100%); margin: 0 auto; padding: 40px 0 0; }
+.pdp-detail img { width: 100%; height: auto; }
+.pdp-more { padding: 72px 0 64px; }
+@media (max-width: 760px) {
+  .pdp-top { grid-template-columns: 1fr; gap: 24px; padding-bottom: 36px; }
+  .pdp-top figure { margin: 0 -16px; border-radius: 0; }
+  .pdp-info { position: static; }
+  .pdp-info h1 { font-size: 24px; }
+  .pdp-tab { top: 0; }
+  #pdp { place-items: end center; }
+  .pdp-panel { width: 100%; height: calc(100% - 24px); border-radius: 18px 18px 0 0; }
+  .pdp-panel .wrap { width: calc(100% - 32px); }
+  .pdp-x { width: 40px; height: 40px; top: 12px; margin: 12px 12px -52px auto; }
+  @keyframes pdp-rise { from { transform: translateY(100%); } }
+  .pdp-detail { padding-top: 24px; width: calc(100% + 32px); margin: 0 -16px; }
+}
+</style>
+</head>
+<body>
+<div class="notice" id="top"><b>CUSTOM PRINT</b>단체복 · 브랜드 제작 · 커스텀 — 원하는 디자인으로, 원하는 컬러로</div>
+<header>
+  <div class="wrap hd">
+    <svg class="ic menu" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:#11142B;stroke-width:1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <a class="logo" href="#top">RYUEN</a>
+    <nav aria-label="카테고리">
+      <a href="#all" data-cat="tee">반팔 티셔츠</a><a href="#all" data-cat="mtm">긴팔 · 맨투맨</a><a href="#all" data-cat="hood">후드 · 후드집업</a><a href="#all" data-cat="pants">팬츠</a><a href="#theme">기획전</a><a href="#guide">주문 가이드</a>
+    </nav>
+    <div class="ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero" aria-label="메인 배너">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../assets/img/works/ryuen/banner-mo.webp">
+    <img src="../assets/img/works/ryuen/banner-pc.webp" alt="나만의 프린트 티셔츠 — 단체티도, 커스텀도 RYUEN에서" width="1920" height="400">
+  </picture>
+</section>
+
+<div class="steps">
+  <div class="wrap">
+    <ol>
+      <li><b>01</b><div><strong>상품 · 컬러 고르기</strong><span>기본 티부터 후드, 팬츠까지</span></div></li>
+      <li><b>02</b><div><strong>사진 · 로고 보내기</strong><span>디자인 번호와 함께 보내주세요</span></div></li>
+      <li><b>03</b><div><strong>인쇄 상담 · 제작</strong><span>위치와 일정을 확인한 뒤 제작</span></div></li>
+    </ol>
+  </div>
+</div>
+
+<section class="blk" aria-label="카테고리">
+  <div class="wrap">
+    <div class="ttl"><h2><small>CATEGORY</small>무엇을 만들까요?</h2></div>
+    <div class="cats">
+      <a class="cat" href="#all" data-cat="tee"><i><img src="../assets/img/works/ryuen/thumb-01.webp" alt=""></i>반팔 티셔츠</a>
+      <a class="cat" href="#all" data-cat="long"><i><img src="../assets/img/works/ryuen/thumb-08.webp" alt=""></i>긴팔 티셔츠</a>
+      <a class="cat" href="#all" data-cat="mtm"><i><img src="../assets/img/works/ryuen/thumb-09.webp" alt=""></i>맨투맨</a>
+      <a class="cat" href="#all" data-cat="hood"><i><img src="../assets/img/works/ryuen/thumb-03.webp" alt=""></i>후드 · 후드집업</a>
+      <a class="cat" href="#all" data-cat="pants"><i><img src="../assets/img/works/ryuen/thumb-11.webp" alt=""></i>팬츠</a>
+      <a class="cat" href="#item=pet"><i><img src="../assets/img/works/ryuen/thumb-02.webp" alt=""></i>반려동물 커스텀</a>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="best" aria-label="베스트 상품">
+  <div class="wrap">
+    <div class="ttl"><h2><small>BEST</small>많이 찾는 기본템</h2><a href="#all">전체보기 →</a></div>
+    <div class="grid" id="best-grid"></div>
+  </div>
+</section>
+
+<section class="blk" id="all" aria-label="전체 상품">
+  <div class="wrap">
+    <div class="ttl"><h2><small>ALL ITEMS</small>전체 상품</h2><span class="cnt" id="all-count"></span></div>
+    <div class="filters" role="tablist" aria-label="카테고리 필터">
+      <button type="button" data-cat="all" aria-selected="true">전체</button><button type="button" data-cat="tee">반팔 티셔츠</button><button type="button" data-cat="long">긴팔 티셔츠</button><button type="button" data-cat="mtm">맨투맨</button><button type="button" data-cat="hood">후드 · 후드집업</button><button type="button" data-cat="pants">팬츠</button>
+    </div>
+    <div class="grid" id="all-grid"></div>
+  </div>
+</section>
+
+<section class="blk" id="theme" aria-label="기획전">
+  <div class="wrap">
+    <div class="ttl"><h2><small>THEME</small>사진 한 장으로 만드는 기획전</h2></div>
+    <div class="themes">
+      <a class="th" href="#item=bestie"><img src="../assets/img/works/ryuen/look-bestie.webp" alt="포토 우정 티셔츠" loading="lazy"><div><small>FRIENDSHIP</small><strong>포토 우정 티셔츠</strong></div></a>
+      <a class="th" href="#item=fruit"><img src="../assets/img/works/ryuen/look-fruit.webp" alt="과일 티셔츠" loading="lazy"><div><small>FRUIT</small><strong>과일 티셔츠 14종</strong></div></a>
+      <a class="th" href="#item=rock"><img src="../assets/img/works/ryuen/look-rock.webp" alt="락 페스티벌 티셔츠" loading="lazy"><div><small>FESTIVAL</small><strong>락 페스티벌</strong></div></a>
+      <a class="th" href="#item=ilove"><img src="../assets/img/works/ryuen/look-ilove.webp" alt="아이러브 티셔츠" loading="lazy"><div><small>LETTERING</small><strong>아이러브</strong></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="promo" aria-label="프로모션">
+  <div class="wrap">
+    <div>
+      <small>1+2 PROMOTION</small>
+      <h2>HOODIE 1+2</h2>
+      <p>후드티 1+2 스페셜 프로모션.<br>컬러를 섞어 세 벌을 한 번에 구성해 보세요.</p>
+      <a class="btn" href="#item=hood12">프로모션 보기</a>
+    </div>
+    <a href="#item=hood12" aria-label="후드티 1+2 스페셜 프로모션 보기"><img src="../assets/img/works/ryuen/thumb-12.webp" alt="후드티 1+2 스페셜 프로모션" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="blk" id="guide" aria-label="주문 가이드">
+  <div class="wrap">
+    <div class="ttl"><h2><small>ORDER GUIDE</small>주문 전 확인해 주세요</h2></div>
+    <div class="guide">
+      <div><b>01</b><strong>컬러와 수량</strong><p>컬러별 주문 수량을 정해 주세요.</p></div>
+      <div><b>02</b><strong>사이즈 확인</strong><p>상품별 실측표와 사이즈 안내를 확인해 주세요.</p></div>
+      <div><b>03</b><strong>인쇄 상담</strong><p>인쇄가 필요하다면 시안과 희망 위치를 준비해 주세요.</p></div>
+      <div><b>04</b><strong>일정 확인</strong><p>필요한 날짜와 제작 일정을 주문 전에 상담해 주세요.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="pdp" hidden>
+  <div class="pdp-bg" data-close></div>
+  <div class="pdp-panel" role="dialog" aria-modal="true" aria-labelledby="pdp-name" tabindex="-1">
+    <button type="button" class="pdp-x" data-close aria-label="상세페이지 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="wrap">
+    <p class="crumb"><a href="#top">HOME</a> › <a href="#all" id="pdp-cat">전체 상품</a> › <span id="pdp-crumb"></span></p>
+    <div class="pdp-top">
+      <figure><img id="pdp-img" src="" alt=""></figure>
+      <div class="pdp-info">
+        <small>CUSTOM PRINT</small>
+        <h1 id="pdp-name"></h1>
+        <div class="pdp-price" id="pdp-price"></div>
+        <dl class="pdp-spec" id="pdp-spec"></dl>
+        <div class="pdp-btns"><button type="button" data-close>닫기</button><span>주문 상담</span></div>
+        <p class="pdp-note">포트폴리오용 시안이라 주문 기능은 동작하지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pdp-tab"><b>상세정보</b></div>
+  <div class="pdp-detail" id="pdp-detail"></div>
+  <section class="pdp-more" aria-label="다른 상품">
+    <div class="wrap">
+      <div class="ttl"><h2><small>MORE</small>함께 보면 좋은 상품</h2></div>
+      <div class="grid" id="more-grid"></div>
+    </div>
+  </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">RYUEN</div>
+    커스텀 프린트 의류 — 단체복 · 브랜드 제작 · 커스텀<br>
+    <em>Portfolio concept · 실제 운영 사이트가 아닌 포트폴리오용 홈페이지 시안입니다</em>
+  </div>
+</footer>
+<script>
+const ITEMS = [{"id":"coolon","name":"류엔 쿨론 반팔 티셔츠","th":"thumb-coolon","cat":"tee","colors":2,"size":"100–4XL","price":"3,300원","imgs":[["coolon-01.webp",2700],["coolon-02.webp",2700],["coolon-03.webp",2826],["pd-coolon-guide-01.webp",2927]]},{"id":"basic17","name":"베이직 라운드 17수 면티","th":"thumb-01","cat":"tee","colors":39,"size":"XS–4XL","price":"","imgs":[["pd-basic17-01.webp",1436],["pd-basic17-02.webp",2700],["pd-basic17-03.webp",2700],["pd-basic17-04.webp",2700],["pd-basic17-05.webp",3039],["pd-basic17-06.webp",2626]]},{"id":"dry-coolon","name":"드라이 쿨론 라운드 티셔츠","th":"thumb-06","cat":"tee","colors":36,"size":"110–5L","price":"","imgs":[["pd-dry-coolon-01.webp",1436],["pd-dry-coolon-02.webp",2700],["pd-dry-coolon-03.webp",2700],["pd-dry-coolon-04.webp",2700],["pd-dry-coolon-05.webp",1248],["pd-dry-coolon-06.webp",3029]]},{"id":"standard20","name":"스탠다드 라운드 20수 면티","th":"thumb-07","cat":"tee","colors":18,"size":"110–3XL","price":"","imgs":[["pd-standard20-01.webp",1436],["pd-standard20-02.webp",2700],["pd-standard20-03.webp",2700],["pd-standard20-04.webp",2485],["pd-standard20-05.webp",2700],["pd-standard20-06.webp",370]]},{"id":"tc-zip","name":"T/C 기모 후드집업","th":"thumb-03","cat":"hood","colors":8,"size":"S–4XL","price":"","imgs":[["pd-tc-zip-01.webp",1415],["pd-tc-zip-02.webp",2700],["pd-tc-zip-03.webp",2700],["pd-tc-zip-04.webp",2427]]},{"id":"jjuri-zip-kids","name":"쭈리 후드집업","th":"thumb-10","cat":"hood","colors":7,"size":"110–2XL","price":"","imgs":[["pd-jjuri-zip-kids-01.webp",1347],["pd-jjuri-zip-kids-02.webp",2191]]},{"id":"light-dry","name":"라이트 드라이 라운드 티셔츠","th":"thumb-05","cat":"tee","colors":8,"size":"150–3L","price":"","imgs":[["pd-light-dry-01.webp",1436],["pd-light-dry-02.webp",2700],["pd-light-dry-03.webp",2700],["pd-light-dry-04.webp",2700],["pd-light-dry-05.webp",399],["pd-light-dry-06.webp",2279]]},{"id":"dry-long","name":"드라이 롱팬츠","th":"thumb-11","cat":"pants","colors":4,"size":"S–5L","price":"","imgs":[["pd-dry-long-01.webp",1436],["pd-dry-long-02.webp",2174]]},{"id":"pet","name":"반려동물 커스텀 티셔츠","th":"thumb-02","cat":"tee","colors":39,"size":"XS–4XL","price":"","imgs":[["pet-01.webp",2700],["pet-02.webp",2700],["pet-03.webp",2700],["pet-04.webp",2700],["pet-05.webp",2700],["pet-06.webp",2700],["pet-07.webp",767]]},{"id":"oversize-zip","name":"T/C 기모 오버핏 후드집업","th":"thumb-04","cat":"hood","colors":4,"size":"S–XL","price":"","imgs":[["pd-oversize-zip-01.webp",1415],["pd-oversize-zip-02.webp",2700],["pd-oversize-zip-03.webp",2700],["pd-oversize-zip-04.webp",2473],["pd-oversize-zip-05.webp",2279]]},{"id":"basic17-long","name":"베이직 라운드 17수 긴팔 면티","th":"thumb-08","cat":"long","colors":8,"size":"110–3XL","price":"","imgs":[["pd-basic17-long-01.webp",1436],["pd-basic17-long-02.webp",2700],["pd-basic17-long-03.webp",2700],["pd-basic17-long-04.webp",1820],["pd-basic17-long-05.webp",2700],["pd-basic17-long-06.webp",590]]},{"id":"jjuri-mtm","name":"쭈리 맨투맨","th":"thumb-09","cat":"mtm","colors":7,"size":"S–3XL","price":"","imgs":[["pd-jjuri-mtm-01.webp",1316],["pd-jjuri-mtm-02.webp",2700],["pd-jjuri-mtm-03.webp",2700],["pd-jjuri-mtm-04.webp",2700],["pd-jjuri-mtm-05.webp",2700],["pd-jjuri-mtm-06.webp",1716],["pd-jjuri-mtm-07.webp",2153]]},{"id":"tc-hood","name":"T/C 기모 후드티","th":"thumb-14","cat":"hood","colors":8,"size":"S–4XL","price":"","imgs":[["pd-tc-hood-01.webp",1315],["pd-tc-hood-02.webp",2700],["pd-tc-hood-03.webp",2700],["pd-tc-hood-04.webp",2700],["pd-tc-hood-05.webp",1089],["pd-tc-hood-06.webp",2279]]},{"id":"tc-mtm","name":"T/C 기모 맨투맨","th":"thumb-15","cat":"mtm","colors":8,"size":"S–4XL","price":"","imgs":[["pd-tc-mtm-01.webp",1315],["pd-tc-mtm-02.webp",2700],["pd-tc-mtm-03.webp",2700],["pd-tc-mtm-04.webp",2700],["pd-tc-mtm-05.webp",554],["pd-tc-mtm-06.webp",2279]]},{"id":"oversize-hood","name":"T/C 기모 오버핏 후드티","th":"thumb-16","cat":"hood","colors":4,"size":"S–XL","price":"","imgs":[["pd-oversize-hood-01.webp",1415],["pd-oversize-hood-02.webp",2700],["pd-oversize-hood-03.webp",2700],["pd-oversize-hood-04.webp",2628],["pd-oversize-hood-05.webp",2279]]},{"id":"oversize-mtm","name":"T/C 기모 오버핏 맨투맨","th":"thumb-17","cat":"mtm","colors":4,"size":"S–XL","price":"","imgs":[["pd-oversize-mtm-01.webp",1415],["pd-oversize-mtm-02.webp",2700],["pd-oversize-mtm-03.webp",2700],["pd-oversize-mtm-04.webp",2667],["pd-oversize-mtm-05.webp",2279]]},{"id":"jjuri-hood","name":"쭈리 후드티","th":"thumb-18","cat":"hood","colors":7,"size":"S–3XL","price":"","imgs":[["pd-jjuri-hood-01.webp",1317],["pd-jjuri-hood-02.webp",2182]]},{"id":"jjuri-zip","name":"쭈리 후드집업","th":"thumb-19","cat":"hood","colors":7,"size":"S–3XL","price":"","imgs":[["pd-jjuri-zip-01.webp",1317],["pd-jjuri-zip-02.webp",2166]]},{"id":"jjuri-hood-kids","name":"쭈리 후드티","th":"thumb-20","cat":"hood","colors":7,"size":"110–2XL","price":"","imgs":[["pd-jjuri-hood-kids-01.webp",1364],["pd-jjuri-hood-kids-02.webp",2169]]},{"id":"jjuri-mtm-kids","name":"쭈리 맨투맨","th":"thumb-21","cat":"mtm","colors":7,"size":"110–2XL","price":"","imgs":[["pd-jjuri-mtm-kids-01.webp",1436],["pd-jjuri-mtm-kids-02.webp",2183]]},{"id":"jjuri-half","name":"쭈리 하프 팬츠","th":"thumb-13","cat":"pants","colors":3,"size":"110–2XL","price":"","imgs":[["pd-jjuri-half-01.webp",1437],["pd-jjuri-half-02.webp",2174]]},{"id":"jjuri-pants","name":"쭈리 팬츠","th":"thumb-22","cat":"pants","colors":7,"size":"110–2XL","price":"","imgs":[["pd-jjuri-pants-01.webp",1317],["pd-jjuri-pants-02.webp",2174]]},{"id":"dry-long2","name":"드라이 롱팬츠","th":"thumb-23","cat":"pants","colors":4,"size":"110–4L","price":"","imgs":[["pd-dry-long2-01.webp",1316],["pd-dry-long2-02.webp",2174]]},{"id":"hood12","name":"후드티 1+2 스페셜 프로모션","th":"thumb-12","cat":"hood","colors":3,"size":"","price":"","imgs":[["hood-01.webp",2700],["hood-02.webp",2700],["hood-03.webp",1060]]},{"id":"bestie","name":"포토 우정 티셔츠","th":"look-bestie","cat":"theme","colors":0,"size":"","price":"","imgs":[["bestie-01.webp",2700],["bestie-02.webp",2700],["bestie-03.webp",2700],["bestie-04.webp",1413],["bestie-05.webp",2700],["bestie-06.webp",2700],["bestie-07.webp",2700],["bestie-08.webp",2907]]},{"id":"fruit","name":"과일 티셔츠 14종","th":"look-fruit","cat":"theme","colors":0,"size":"","price":"","imgs":[["fruit-01.webp",2700],["fruit-02.webp",2700],["fruit-03.webp",2700],["fruit-04.webp",2700],["fruit-05.webp",2708]]},{"id":"rock","name":"락 페스티벌 티셔츠","th":"look-rock","cat":"theme","colors":0,"size":"","price":"","imgs":[["rock-01.webp",2700],["rock-02.webp",2700],["rock-03.webp",2700],["rock-04.webp",2700],["rock-05.webp",2201]]},{"id":"ilove","name":"아이러브 티셔츠","th":"look-ilove","cat":"theme","colors":0,"size":"","price":"","imgs":[["ilove-01.webp",2700],["ilove-02.webp",2700],["ilove-03.webp",2700],["ilove-04.webp",2700],["ilove-05.webp",2795]]}];
+const D = '../assets/img/works/ryuen/';
+const CAT = { tee: '반팔 티셔츠', long: '긴팔 티셔츠', mtm: '맨투맨', hood: '후드 · 후드집업', pants: '팬츠', theme: '기획전' };
+const BEST = ['coolon', 'basic17', 'dry-coolon', 'standard20', 'tc-zip', 'jjuri-zip-kids', 'light-dry', 'dry-long'];
+const by = id => ITEMS.find(x => x.id === id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const card = (x, k) => `<a class="pd" href="#item=${x.id}"><figure><img src="${D + x.th}.webp" alt="${esc(x.name)}" loading="lazy">${k ? `<span class="rk">${k}</span>` : ''}</figure><h3>${esc(x.name)}</h3><p>${x.price ? `<em>${x.price}</em>` : ''}${x.colors ? `<span class="chip">${x.colors} COLORS</span>` : ''}${x.size ? `<span>${x.size}</span>` : ''}</p></a>`;
+const $ = s => document.querySelector(s);
+$('#best-grid').innerHTML = BEST.map((id, k) => card(by(id), k + 1)).join('');
+const products = ITEMS.filter(x => x.cat !== 'theme');
+let cat = 'all';
+const filter = c => {
+  cat = c;
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-selected', b.dataset.cat === c));
+  const list = products.filter(x => c === 'all' || x.cat === c);
+  $('#all-grid').innerHTML = list.map(x => card(x)).join('');
+  $('#all-count').textContent = list.length + '개 상품';
+};
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => filter(b.dataset.cat)));
+document.querySelectorAll('[data-cat]:not(.filters button)').forEach(a => a.addEventListener('click', () => filter(a.dataset.cat)));
+filter('all');
+
+const pdp = $('#pdp'), panel = $('.pdp-panel');
+let last = null;
+const close = () => { if (/^#item=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); show(); };
+const show = () => {
+  const m = location.hash.match(/^#item=([\w-]+)/), x = m && by(m[1]);
+  if (!x) {
+    const was = !pdp.hidden; pdp.hidden = true; document.documentElement.classList.remove('is-modal');
+    const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView(); else if (was && last) last.focus({ preventScroll: true });
+    return;
+  }
+  if (pdp.hidden) last = document.activeElement;
+  $('#pdp-img').src = D + x.th + '.webp'; $('#pdp-img').alt = x.name;
+  $('#pdp-name').textContent = x.name; $('#pdp-crumb').textContent = x.name;
+  $('#pdp-cat').textContent = CAT[x.cat] || '전체 상품';
+  $('#pdp-price').innerHTML = x.price ? `${x.price}<span>단체 · 커스텀 주문 가능</span>` : '';
+  $('#pdp-price').hidden = !x.price;
+  $('#pdp-spec').innerHTML = [['컬러', x.colors ? x.colors + ' COLORS' : ''], ['사이즈', x.size], ['제작', '단체복 · 브랜드 제작 · 커스텀']].filter(r => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+  $('#pdp-detail').innerHTML = x.imgs.map(([f, h], k) => `<img src="${D + f}" width="720" height="${h}" alt="${esc(x.name)} 상세페이지 ${k + 1}" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
+  const more = products.filter(y => y.id !== x.id && (y.cat === x.cat || x.cat === 'theme')).slice(0, 4);
+  $('#more-grid').innerHTML = (more.length ? more : products.slice(0, 4)).map(y => card(y)).join('');
+  pdp.hidden = false; document.documentElement.classList.add('is-modal');
+  panel.scrollTop = 0; $('.pdp-x').focus({ preventScroll: true });
+};
+pdp.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pdp.hidden) close(); });
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

@@ -429,7 +429,6 @@
           <div class="of-logo__grid">
             <figure class="of-logo__k cs-reveal"><img src="${esc(L.white)}" alt="OWNFIT 로고 화이트" loading="lazy"><figcaption class="mono">${esc(L.tagline)}</figcaption></figure>
             <figure class="of-logo__w cs-reveal"><img src="${esc(L.black)}" alt="OWNFIT 로고 블랙" loading="lazy"><figcaption class="mono">Black</figcaption></figure>
-            <figure class="of-logo__r cs-reveal"><img src="${esc(L.round)}" alt="OWNFIT 원형 엠블럼" loading="lazy"><figcaption class="mono">Emblem</figcaption></figure>
           </div>
           <p class="of-note">${esc(L.note)}</p>
         </section>`); }
@@ -651,25 +650,8 @@
         </section>`;
     }
 
-    // 복이덕 hero: rice cakes in sauce, green onion, sesame, steam — decorative, follows the pointer a little
-    function bkHeroFx() {
-      const sticks = [[62, 10, -28, 1.05, 0], [74, 4, 18, .9, 1], [86, 16, -62, 1.15, 2], [68, 34, 52, .8, 3], [93, 40, -12, .95, 4], [80, 52, 74, .7, 5], [55, 6, 70, .62, 6]];
-      const onion = [[70, 22, .9], [90, 6, .7], [60, 46, .6], [84, 32, 1]], seeds = [[66, 18], [77, 27], [88, 50], [72, 46], [95, 22], [59, 28], [82, 10]];
-      return `<div class="bk-fx" aria-hidden="true">
-        <div class="bk-fx__steam"><i></i><i></i><i></i></div>
-        ${sticks.map(([x, y, r, s, k]) => `<i class="bk-tk" style="--x:${x}%;--y:${y}%;--r:${r}deg;--s:${s};--k:${k}"><b></b></i>`).join('')}
-        ${onion.map(([x, y, s], k) => `<i class="bk-on" style="--x:${x}%;--y:${y}%;--s:${s};--k:${k}"></i>`).join('')}
-        ${seeds.map(([x, y], k) => `<i class="bk-se" style="--x:${x}%;--y:${y}%;--k:${k}"></i>`).join('')}
-      </div>`;
-    }
-
     // 복이덕 full page: table of contents scrolls the phone, and follows its scroll
     function bkFx() {
-      const hero = $('.bk-hero', body);
-      if (hero && !reduced && matchMedia('(pointer: fine)').matches) {
-        hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-        hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
-      }
       const win = $('.bk-dp__win', body); if (!win) return;
       const imgs = $$('img', win), bs = $$('.bk-toc button', body);
       const at = b => { const im = imgs[+b.dataset.i]; return im ? im.offsetTop + im.offsetHeight * +b.dataset.f : 0; };
@@ -683,6 +665,85 @@
           bs.forEach(b => b === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
         });
       }, { passive: true });
+    }
+
+    // RYUEN — detail page viewers (phone), module template, thumbnail system, homepage concept, multi-channel ops
+    function ryBlocks(p, web) {
+      const R = p.ry, M = R.main, T = R.thumb, O = R.ops, dir = 'assets/img/works/ryuen/';
+      const head = (a, b) => `<p class="cs-head mono"><span>${esc(a)}</span><span>${esc(b)}</span></p>`;
+      const intro = (t, x) => `<div class="ry-intro"><h3 class="ry-h">${t.map(s => `<span>${esc(s)}</span>`).join('')}</h3><p>${esc(x)}</p></div>`;
+      const imgs = (key, hs, alt) => hs.map((h, k) => `<img src="${dir}${key}-${pad(k + 1)}.webp" alt="${esc(alt)} ${k + 1}" width="720" height="${h}" loading="lazy" decoding="async">`).join('');
+      const phone = (sets, label) => `<div class="ry-dev"><div class="ry-ph"><i class="ry-ph__island" aria-hidden="true"></i>
+          <div class="ry-ph__win" tabindex="0" aria-label="${esc(label)} — 화면 안에서 스크롤">${sets.map((s, k) => `<div class="ry-set" data-k="${esc(s.key)}"${k ? ' hidden' : ''}>${imgs(s.key, s.h, s.alt)}</div>`).join('')}</div>
+        </div><p class="ry-dev__hint mono">화면 안에서 스크롤 ↓</p></div>`;
+      const toc = (key, rows, on) => `<ol class="ry-toc" data-k="${esc(key)}"${on ? '' : ' hidden'}>${rows.map(([a, b, y], k) => `<li><button type="button" data-y="${y}"${k ? '' : ' aria-current="true"'}><span class="mono">${pad(k + 1)}</span><b>${esc(a)}</b>${b ? `<em>${esc(b)}</em>` : ''}</button></li>`).join('')}</ol>`;
+      const tabs = (items, label) => `<div class="ry-tabs" role="tablist" aria-label="${esc(label)}">${items.map((x, k) => `<button type="button" role="tab" data-k="${esc(x.key)}" aria-selected="${!k}">${x.inner}</button>`).join('')}</div>`;
+      const V = M.versions;
+      return `
+        <section class="cs-sec ry-main" data-nav="Main page" aria-label="Main detail page">
+          ${head('Detail page', 'Main — 포토 우정 티셔츠')}
+          ${intro(M.title, M.text)}
+          <ol class="ry-pts">${M.points.map(([n, a, b], k) => `<li class="cs-reveal" style="transition-delay:${k * .06}s"><span class="mono">${esc(n)}</span><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ol>
+          <div class="ry-v" data-v>
+            <div class="ry-v__side">
+              ${tabs(V.map(v => ({ key: v.key, inner: `<b>${esc(v.label)}</b><small>${esc(v.sub)}</small><span class="ry-sw" aria-hidden="true">${v.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>` })), '버전 선택')}
+              ${V.map((v, k) => toc(v.key, v.toc, !k)).join('')}
+            </div>
+            ${phone(V.map(v => ({ key: v.key, h: v.h, alt: '포토 우정 티셔츠 상세페이지 ' + v.label })), '포토 우정 티셔츠 상세페이지')}
+          </div>
+        </section>
+        <section class="cs-sec ry-th" data-nav="Thumbnail" aria-label="Thumbnail system">
+          ${head('Thumbnail', '1000 × 1000 · System')}
+          ${intro(T.title, T.text)}
+          <div class="ry-th__grid">
+            <figure class="ry-th__hero cs-reveal"><img src="${esc(T.hero)}" alt="썸네일 구성 예시 — 베이직 라운드 17수 면티" loading="lazy" decoding="async">
+              ${T.rules.map(([a], k) => `<span class="ry-pin" style="left:${T.rules[k][2]}%;top:${T.rules[k][3]}%" aria-hidden="true">${k + 1}</span>`).join('')}</figure>
+            <ol class="ry-rules">${T.rules.map(([a, b], k) => `<li><span class="ry-pin ry-pin--s" aria-hidden="true">${k + 1}</span><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ol>
+          </div>
+          <div class="ry-mq" aria-label="RYUEN 썸네일 ${T.items.length}개">${[0, 1, 2].map(r => { const row = T.items.map((s, k) => [s, k]).filter(([, k]) => k % 3 === r); const it = (dup) => row.map(([s, k]) => `<button class="zz ry-mq__i" type="button" data-set="ryth" data-src="${esc(s)}" data-cap="RYUEN 썸네일 ${k + 1}" aria-label="RYUEN 썸네일 ${k + 1} 크게 보기"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${esc(s)}" alt="${dup ? '' : 'RYUEN 썸네일 ' + (k + 1)}" loading="lazy" decoding="async"></button>`).join(''); return `<div class="ry-mq__row${r % 2 ? ' is-rev' : ''}" style="--d:${70 + r * 12}s"><div class="ry-mq__track">${it(0)}${it(1)}</div></div>`; }).join('')}</div>
+        </section>
+        ${web}
+        <section class="cs-sec ry-ops" data-nav="Operation" aria-label="Multi-channel operation">
+          ${head('Operation', 'PlayAuto 2.0 · Multi-channel')}
+          ${intro(O.title, O.text)}
+          <div class="ry-hub cs-reveal">
+            <div class="ry-hub__in">
+              <p class="mono">Design assets</p>
+              <ul><li>상세페이지</li><li>썸네일</li><li>상품코드</li></ul>
+            </div>
+            <div class="ry-hub__core"><span class="mono">Hub</span><b>PlayAuto 2.0</b><small>채널 수집 · 연결 · 통합 관리</small></div>
+            <ol class="ry-hub__out">${O.tiers.map(([a, b, xs, n], k) => `<li class="ry-tier ry-tier--${k}"><span class="mono">${esc(a)}</span><em>${esc(b)}</em><div>${xs.map(x => `<b>${esc(x)}</b>`).join('')}</div>${n ? `<small>${esc(n)}</small>` : ''}</li>`).join('')}</ol>
+          </div>
+          <ul class="ry-did">${O.did.map(([a, b], k) => `<li class="cs-reveal" style="transition-delay:${k * .05}s"><span class="mono">${pad(k + 1)}</span><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ul>
+        </section>`;
+    }
+
+    // RYUEN viewers: tab switches the page in the phone; toc jumps and follows scroll
+    function ryFx() {
+      $$('.ry-v', body).forEach(v => {
+        const win = $('.ry-ph__win', v), tabs = $$('.ry-tabs button', v);
+        let key = tabs[0] && tabs[0].dataset.k;
+        const set = () => $(`.ry-set[data-k="${key}"]`, win), list = () => $(`.ry-toc[data-k="${key}"]`, v);
+        const btns = () => { const l = list(); return l ? $$('button', l) : []; };
+        const at = b => { const s = set(), im = s && $('img', s); return im ? s.offsetTop + +b.dataset.y * (im.clientWidth / 800) : 0; };
+        const go = (k, focus) => {
+          key = tabs[k].dataset.k;
+          tabs.forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
+          $$('.ry-set', win).forEach(s => { s.hidden = s.dataset.k !== key; });
+          $$('.ry-toc', v).forEach(s => { s.hidden = s.dataset.k !== key; });
+          win.scrollTop = 0; spy();
+          if (focus) tabs[k].focus();
+        };
+        const spy = () => { const y = win.scrollTop + 60, bs = btns(); let cur = bs[0]; bs.forEach(b => { if (at(b) <= y) cur = b; }); bs.forEach(b => b === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+        tabs.forEach((b, k) => {
+          b.tabIndex = k ? -1 : 0;
+          b.addEventListener('click', () => go(k));
+          b.addEventListener('keydown', e => { const d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); go((k + d + tabs.length) % tabs.length, true); });
+        });
+        v.addEventListener('click', e => { const b = e.target.closest('.ry-toc button'); if (b) win.scrollTo({ top: Math.max(0, at(b) - 40), behavior: reduced ? 'auto' : 'smooth' }); });
+        let raf = 0;
+        win.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
+      });
     }
 
     // tab groups inside the UI/UX case (flow / redesign)
@@ -704,11 +765,10 @@
       $('#caseIdx').textContent = `CASE ${pad(i + 1)} / ${pad(S.projects.length)} — ${p.title}`;
       el.dataset.theme = p.theme || '';
       body.innerHTML = `
-        ${p.hero ? liniHero(p, i) : p.ofHero ? ownfitHero(p, i) : `<header class="case__hero${p.bk ? ' bk-hero' : ''}">
-          ${p.bk ? bkHeroFx() : ''}
+        ${p.hero ? liniHero(p, i) : p.ofHero ? ownfitHero(p, i) : `<header class="case__hero">
           ${kindTag(p)}
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
-          <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : p.bk ? `<span class="bk-ttl">${esc(p.title)}<span class="bk-drip" aria-hidden="true">${[8, 25, 58, 77, 92].map((x, k) => `<i style="--x:${x}%;--d:${k}"></i>`).join('')}</span></span>` : esc(p.title)}</h2>
+          <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : esc(p.title)}</h2>
           <p class="case__lead">${esc(p.lead || p.summary)}</p>
         </header>`}
         <dl class="case__meta">
@@ -765,6 +825,7 @@
       ofFx();
       uxFx();
       bkFx();
+      ryFx();
       caseNav();
     }
 
@@ -1075,15 +1136,16 @@
               <div class="web__sk"><i class="sk-nav"></i><i class="sk-hero"></i><i class="sk-row"></i><i class="sk-row"></i><i class="sk-row"></i></div>
               <p><span class="mono">Website preview</span>링크를 연결하면 실제 홈페이지가 여기에 표시됩니다</p></div>`;
         B.website = `
-        <section class="cs-sec web" data-nav="Website" aria-label="Official website">
-          <p class="cs-head mono"><span>Official website</span><span>${esc(W.title || '공식 홈페이지')}</span></p>
+        <section class="cs-sec web" data-nav="${esc(W.nav || 'Website')}" aria-label="${esc(W.head || 'Official website')}">
+          <p class="cs-head mono"><span>${esc(W.head || 'Official website')}</span><span>${esc(W.title || '공식 홈페이지')}</span></p>
+          ${W.note ? `<p class="web__note">${esc(W.note)}</p>` : ''}
           <div class="web__bar">
             <div class="web__seg" role="tablist" aria-label="화면 선택">
               <button type="button" class="web__mode is-on" role="tab" aria-selected="true" data-mode="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>PC</button>
               <button type="button" class="web__mode" role="tab" aria-selected="false" data-mode="mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>Mobile</button>
               <i class="web__thumb" aria-hidden="true"></i>
             </div>
-            ${W.url ? `<a class="web__open mono" href="${esc(W.url)}" target="_blank" rel="noopener">Open site ↗</a>` : `<span class="web__open web__open--off mono">Link coming soon</span>`}
+            ${W.url ? `<a class="web__open mono" href="${esc(W.url)}" target="_blank" rel="noopener">${esc(W.open || 'Open site ↗')}</a>` : `<span class="web__open web__open--off mono">Link coming soon</span>`}
           </div>
           <div class="web__stage cs-reveal" data-mode="pc">
             <figure class="web__pc">
@@ -1101,6 +1163,7 @@
       if (p.of) return ofBlocks(p) + (B.website || '');
       if (p.ux) return uxBlocks(p);
       if (p.bk) return bkBlocks(p);
+      if (p.ry) return ryBlocks(p, B.website || '');
       return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 

@@ -715,9 +715,10 @@ window.SITE = {
       tags: ['Brand Concept', 'Logo', 'Product Development', 'Package', 'Detail Page', 'Online Store'],
       summary: '스포츠 용품 브랜드 OWNFIT의 대표 제품 컴팩트 롤매트를 중심으로, 브랜드 기획부터 제품 개발, 패키지, 상세페이지, 자사몰까지 직접 디자인했습니다.',
       lead: '대표 제품 컴팩트 롤매트를 중심으로, 브랜드 기획부터 제품 개발 · 패키지 · 상세페이지 · 자사몰까지 직접 디자인했습니다.',
-      cover: 'assets/img/works/ownfit/hero-yoga.webp',
+      cover: 'assets/img/works/ownfit/cover.jpg',
+      slogan: ['MAKE YOUR', 'OWN FIT.'],
       // 첫 화면 (흰 로고 + 대표 이미지)
-      ofHero: { logo: 'assets/img/works/ownfit/logo-white.webp', img: 'assets/img/works/ownfit/hero-yoga.webp', alt: 'OWNFIT 컴팩트 롤매트 위에서 스트레칭하는 모습', tagline: 'Make your own fit.', product: 'Compact Roll Mat' },
+      ofHero: { logo: 'assets/img/works/ownfit/logo-white.webp', img: 'assets/img/works/ownfit/hero-yoga.webp', alt: 'OWNFIT 컴팩트 롤매트 위에서 스트레칭하는 모습', tagline: 'MAKE YOUR OWN FIT.', product: 'Compact Roll Mat' },
       sections: [
         { label: 'Overview', body: [
           '스포츠 용품 브랜드 OWNFIT의 브랜드 기획부터 로고, 제품 개발, 패키지, 상세페이지, 자사몰까지 전 과정을 디자인했습니다.',
@@ -736,8 +737,8 @@ window.SITE = {
         },
         logo: {
           title: '한 줄로 읽히는 로고',
-          note: '매트, 가방, 패키지, 상세페이지까지 같은 로고 한 줄로 이어지도록 화이트 · 블랙 두 가지 버전과 원형 엠블럼으로 정리했습니다.',
-          white: 'assets/img/works/ownfit/logo-white.webp', black: 'assets/img/works/ownfit/logo-black.webp', round: 'assets/img/works/ownfit/logo-round.webp', tagline: 'MAKE YOUR OWN FIT.'
+          note: '매트, 가방, 패키지, 상세페이지까지 같은 로고 한 줄로 이어지도록 화이트 · 블랙 두 가지 버전으로 정리했습니다.',
+          white: 'assets/img/works/ownfit/logo-white.webp', black: 'assets/img/works/ownfit/logo-black.webp', tagline: 'MAKE YOUR OWN FIT.'
         },
         product: {
           title: 'Compact Roll Mat',
@@ -779,12 +780,12 @@ window.SITE = {
             ['논슬립 패드', .563]
           ]
         },
-        // 판매 중인 두 번째 제품 — HEAT CORE 땀복 (상세페이지 전체)
+        // 판매 중인 두 번째 제품 — HEAT CORE 의류 (상세페이지 전체)
         suit: {
-          nav: 'Sauna Suit', label: 'HEAT CORE · 땀복', status: '판매 중',
-          title: '두 번째 제품, HEAT CORE 땀복',
-          note: '운동할 때 입는 땀복을 "내 속도에 맞춘 운동"이라는 메시지로 풀었습니다. 착용 포인트, 소재 · 시험 자료, 착용 가이드, 사이즈 · 관리 순서로 상세페이지를 구성했습니다.',
-          src: 'assets/img/works/ownfit/detail-suit.jpg', alt: 'OWNFIT HEAT CORE 땀복 상세페이지 전체', frame: '땀복 상세페이지 — 스크롤해서 보기',
+          nav: 'Heat Core', label: 'HEAT CORE · 의류', status: '판매 중',
+          title: 'HEAT CORE 의류',
+          note: '운동할 때 입는 HEAT CORE 의류를 "내 속도에 맞춘 운동"이라는 메시지로 풀었습니다. 착용 포인트, 소재 · 시험 자료, 착용 가이드, 사이즈 · 관리 순서로 상세페이지를 구성했습니다.',
+          src: 'assets/img/works/ownfit/detail-suit.jpg', alt: 'OWNFIT HEAT CORE 의류 상세페이지 전체', frame: 'HEAT CORE 의류 상세페이지 — 스크롤해서 보기',
           toc: [
             ['오늘의 운동에 OWNFIT을 더하다', 0],
             ['운동복을 고르는 기준', .0293],
@@ -796,8 +797,8 @@ window.SITE = {
             ['관리 · 사이즈 안내', .7669]
           ],
           more: [
-            { src: 'assets/img/works/ownfit/wear-set.webp', caption: 'HEAT CORE 땀복 상하의' },
-            { src: 'assets/img/works/ownfit/wear-top.webp', caption: 'HEAT CORE 땀복 상의' }
+            { src: 'assets/img/works/ownfit/wear-set.webp', caption: 'HEAT CORE 의류 상하의' },
+            { src: 'assets/img/works/ownfit/wear-top.webp', caption: 'HEAT CORE 의류 상의' }
           ]
         },
         pack: {
@@ -819,16 +820,16 @@ window.SITE = {
         },
         lineup: {
           title: '롤매트 다음, 순차 추가 중인 라인업',
-          note: '롤매트와 땀복으로 자리 잡은 톤을 이어 받아 밴드, 요가 필라로 라인업을 하나씩 넓혀 가고 있습니다.',
+          note: '롤매트와 HEAT CORE 의류으로 자리 잡은 톤을 이어 받아 밴드, 요가 필라로 라인업을 하나씩 넓혀 가고 있습니다.',
           items: [
             { name: 'Resistance Band', ko: '저항 밴드 5단계 세트', images: [{ src: 'assets/img/works/ownfit/band-studio.webp', caption: '저항 밴드 세트' }, { src: 'assets/img/works/ownfit/band-set-beige.webp', caption: '저항 밴드 · 베이지' }, { src: 'assets/img/works/ownfit/band-set-gray.webp', caption: '저항 밴드 · 그레이' }] },
-            { name: 'Yoga Pillar', ko: '요가 필라 60 × 15 cm', images: [{ src: 'assets/img/works/ownfit/pillar.webp', caption: '요가 필라' }, { src: 'assets/img/works/ownfit/logo-round.webp', caption: '요가 필라 원형 로고' }] }
+            { name: 'Yoga Pillar', ko: '요가 필라 60 × 15 cm', images: [{ src: 'assets/img/works/ownfit/pillar.webp', caption: '요가 필라' }] }
           ]
         },
         // 인플루언서 · 운동선수 협업 — 케이스 안의 별도 페이지
         collab: {
           title: ['인플루언서와', '계속 이어지는 협업'],
-          note: '롤매트와 땀복은 운동 인플루언서, 운동선수와 협업을 이어 가는 제품입니다. 협업할 때마다 실제 사용 · 착용 장면을 상세페이지와 콘텐츠로 정리했습니다.',
+          note: '롤매트와 HEAT CORE 의류은 운동 인플루언서, 운동선수와 협업을 이어 가는 제품입니다. 협업할 때마다 실제 사용 · 착용 장면을 상세페이지와 콘텐츠로 정리했습니다.',
           influencer: {
             name: '쩜눈이', role: '운동 · 피트니스 인플루언서', product: 'Compact Roll Mat',
             text: '인플루언서가 직접 써 보고 고른 매트라는 메시지를 중심으로 콜라보 상세페이지를 만들고, 같은 촬영 컷으로 논슬립 패드 상세페이지까지 이어지게 구성했습니다.',
@@ -855,26 +856,86 @@ window.SITE = {
       category: 'E-commerce Design',   // Projects 상단 분류 바
       kind: 'work',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       title: 'RYUEN',
-      kicker: 'Fashion Mall / Detail Page / Marketplace',
+      theme: 'ry',
+      kicker: 'Custom Apparel Mall — Detail Page / Thumbnail / Multi-channel',
       year: '',   // TODO: 진행 연도
-      client: 'RYUEN — Fashion Shopping Mall',
+      client: 'RYUEN — Custom print apparel',
       role: 'E-commerce Designer & Mall Operator',
-      tags: ['Thumbnail', 'Detail Page', 'Online Store', 'Smart Store', 'PlayAuto 2.0'],
-      summary: '의류 쇼핑몰 RYUEN의 자사몰·스마트스토어 썸네일과 상세페이지 디자인, 쇼핑몰 관리부터 플레이오토 2.0을 통한 여러 마켓 통합 관리까지 담당했습니다.',
-      cover: '', // TODO: 'assets/img/works/ryuen-cover.jpg'
+      tags: ['Detail Page', 'Thumbnail', 'Online Store', 'Smart Store', 'PlayAuto 2.0'],
+      summary: '커스텀 프린트 의류 쇼핑몰 RYUEN의 상세페이지와 썸네일 디자인, 자사몰 구축, 플레이오토 2.0 중심의 멀티채널 운영까지 맡았습니다.',
+      lead: '커스텀 프린트 의류 쇼핑몰 RYUEN에서 상세페이지와 썸네일을 디자인하고, 자사몰 구축부터 여러 판매 채널의 통합 운영까지 쇼핑몰 전체를 맡았습니다.',
+      cover: 'assets/img/works/ryuen/cover.jpg',
+      meta: [['Brand', 'RYUEN — 커스텀 프린트 의류'], ['Role', 'E-commerce Designer & Mall Operator'], ['Scope', '상세페이지 / 썸네일 / 자사몰 / 채널 운영'], ['Channels', '자사몰 (Cafe24) / 스마트스토어 / 쿠팡 / 에이블리 외']],
       sections: [
         { label: 'Overview', body: [
-          '의류 쇼핑몰 RYUEN의 자사몰과 스마트스토어에서 상품 썸네일과 상세페이지를 디자인하고 쇼핑몰을 관리했습니다.',
-          '플레이오토 2.0으로 쿠팡, 11번가, G마켓, 옥션, 카카오스타일, 카카오스토어, 롯데ON 등 여러 쇼핑몰을 통합적으로 관리했습니다.'
+          '단체복과 브랜드 제작, 커스텀 인쇄 의류를 판매하는 쇼핑몰 RYUEN에서 상품 상세페이지와 썸네일 디자인, 쇼핑몰 관리와 운영 체계 구축을 담당했습니다.',
+          'Cafe24로 자사몰을 직접 만들고, 네이버 스마트스토어를 주 판매처로 쿠팡·에이블리 등 여러 판매 채널을 플레이오토 2.0에 직접 수집·연결해 한 곳에서 전체 쇼핑몰을 관리했습니다.'
         ] }
       ],
-      // Overview 아래 칩 — 운영한 채널
-      touchpoints: ['자사몰', '스마트스토어', '쿠팡', '11번가', 'G마켓', '옥션', '카카오스타일', '카카오스토어', '롯데ON'],
-      gallery: [
-        { src: '', label: 'THUMBNAIL 1:1', caption: 'Product thumbnail' },
-        { src: '', label: 'DETAIL PAGE 3:4', caption: 'Detail page' },
-        { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store / Smart Store' }
-      ]
+      touchpoints: ['상세페이지', '썸네일', '자사몰 구축 (Cafe24)', '멀티채널 운영', '플레이오토 2.0'],
+      ry: {
+        main: {
+          title: ['사진만 보내면,', '우정티가 되는 페이지'],
+          text: '친구 사진으로 만드는 포토 우정 티셔츠 상세페이지. 커스텀 상품은 주문이 어렵게 느껴지기 쉬워서, 주문 방법을 가장 먼저 보여주고 실제 주문 대화 예시와 착용 컷, 번호로 고르는 디자인 메뉴로 이어지도록 구성했습니다.',
+          points: [
+            ['01', '주문 장벽 낮추기', '“사진 + 디자인 번호만” 한 줄로 주문 방법을 먼저 보여주고, 주문 대화 예시로 과정을 미리 볼 수 있게 했습니다.'],
+            ['02', '고르는 재미', '디자인을 번호 메뉴로 모아 한눈에 비교하고, 각 디자인은 한 화면씩 크게 보여줘 고르기 쉽게 했습니다.'],
+            ['03', '타깃별 두 가지 톤', '같은 구성 위에 여성용은 파스텔·키치한 Bestie club, 남성용은 카키·라임의 굵은 타이포 Brotherhood로 톤을 나눴습니다.']
+          ],
+          versions: [
+            { key: 'bestie', label: 'Bestie club', sub: '여성 · 파스텔 키치', colors: ['#F42E8B', '#DCD2FA', '#FFF39A', '#14207A'],
+              h: [2700, 2700, 2700, 1413, 2700, 2700, 2700, 2907], toc: [['우리 우정, 티 나게 귀엽게', '인트로 · 상품 소개', 0], ['So easy!', '사진 + 디자인 번호만', 1850], ['Photo → T-shirt', '주문 대화 예시', 2790], ['Our dress code', '착용 컷', 5320], ['Pick your mood', '상황별 제안', 7780], ['Design menu', '번호로 고르는 디자인', 8940], ['디자인 상세', '한 화면에 하나씩', 10570], ['Ready, bestie?', '주문 3단계 + 커스텀', 20595], ['Made for us', '마무리', 22160]] },
+            { key: 'crew', label: 'Brotherhood', sub: '남성 · 카키 & 라임', colors: ['#D6EE41', '#2F382B', '#F1F0E9', '#1C1E1B'],
+              h: [2700, 2700, 2646, 2700, 2700, 2700, 2700, 2574], toc: [['Brotherhood', '인트로 · 말은 짧게, 의리는 길게', 0], ['Keep it simple', '사진 + 디자인 번호만', 1850], ['제작 진행 예시', '주문 대화 예시', 2790], ['팀 드레스코드', '착용 컷', 5320], ['함께하는 순간', '상황별 제안', 7780], ['Choose your crew', '디자인 라인업', 8940], ['디자인 상세', '한 화면에 하나씩', 10570], ['Ready to team up?', '주문 3단계 + 커스텀', 21570], ['One crew. One tee.', '마무리', 23160]] }
+          ]
+        },
+        library: {
+          title: ['한 번 만든 구조로,', '여러 상품을 빠르게'],
+          text: '테마 티셔츠 상세페이지는 7개 모듈로 나눠 템플릿으로 만들었습니다. 인트로와 착용 컷, 디자인만 상품에 맞게 바꾸고, 컬러 옵션·넥라인과 원단·주문 및 배송·상품 가이드는 그대로 재사용합니다.',
+          modules: [['인트로', 1], ['컬러 옵션', 0], ['착용 컷', 1], ['넥라인과 원단', 0], ['티셔츠 디자인', 1], ['주문 및 배송 안내', 0], ['상품 가이드', 0]],
+          pages: [
+            { key: 'rock', name: '락 페스티벌', desc: '페스티벌 테마 티셔츠 · 모듈 템플릿', h: [2700, 2700, 2700, 2700, 2201], toc: [0, 1489, 1875, 5377, 5953, 10196, 11080] },
+            { key: 'fruit', name: '과일 티셔츠', desc: '과일 티셔츠 14종 · 모듈 템플릿', h: [2700, 2700, 2700, 2700, 2708], toc: [0, 1489, 1875, 7123, 7722, 10759, 11643] },
+            { key: 'ilove', name: '아이러브', desc: '레터링 티셔츠 · 모듈 템플릿', h: [2700, 2700, 2700, 2700, 2795], toc: [0, 1489, 7932, 8475, 9051, 10856, 11740] },
+            { key: 'coolon', name: '류엔 쿨론티', desc: '스포츠 · 가성비 라인 상세페이지', h: [2700, 2700, 2826] },
+            { key: 'hood', name: '후드티 1+2', desc: '1+2 프로모션 상품 상세', h: [2700, 2700, 1060] },
+            { key: 'pet', name: '반려동물 커스텀', desc: '반려동물 사진으로 만드는 티셔츠', h: [2700, 2700, 2700, 2700, 2700, 2700, 767] }
+          ]
+        },
+        thumb: {
+          title: ['같은 규칙으로,', '수십 개의 썸네일'],
+          text: '1000×1000 썸네일은 하나의 템플릿으로 통일했습니다. 위치가 고정된 요소에 상품 정보만 바꿔 넣어, 어떤 채널 목록에 섞여도 RYUEN 상품으로 보이게 했습니다.',
+          hero: 'assets/img/works/ryuen/thumb-hero.webp',
+          rules: [
+            ['상품코드 · 서비스 태그', '좌상단 상품코드, 우상단 CUSTOM PRINT 태그', 4.5, 10],
+            ['컬러 수 헤드라인', '“N가지” 숫자를 네이비 박스로 강조', 28, 3.5],
+            ['착용 컷 + 인쇄 위치', '모델 컷 위 ‘?’ 박스로 원하는 위치 인쇄를 표시', 32.5, 43.5],
+            ['YOUR LOGO 영역', '단독 제품 컷에 점선 박스로 커스텀 영역 안내', 60, 33.5],
+            ['원단 뱃지', '두께·핏 같은 핵심 특성을 한 줄로', 72.5, 57.5],
+            ['상품명 바', '네이비 바에 상품명과 사이즈 범위를 고정', 4.5, 72.5],
+            ['컬러칩', '전체 컬러를 칩으로 나열해 바로 비교', 20, 83]
+          ],
+          items: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', 'coolon', '12'].map(n => 'assets/img/works/ryuen/thumb-' + n + '.webp')
+        },
+        ops: {
+          title: ['플레이오토 하나로,', '모든 판매 채널을'],
+          text: '판매 채널 계정을 플레이오토 2.0에 직접 수집·연결해 두고, 이를 중심으로 자사몰과 오픈마켓 전체를 관리했습니다. 채널마다 우선순위를 정해 운영했습니다.',
+          tiers: [
+            ['Own mall', '자사몰', ['자사몰 (Cafe24)'], 'Cafe24로 직접 구축·관리'],
+            ['Main', '주 판매처', ['네이버 스마트스토어'], ''],
+            ['Second', '다음 순위', ['쿠팡', '에이블리'], ''],
+            ['More', '보조 채널', ['11번가', 'G마켓', '옥션', '카카오스타일', '롯데ON'], '']
+          ],
+          did: [
+            ['자사몰 구축', 'Cafe24로 자사몰을 직접 만들고 관리했습니다.'],
+            ['채널 연결', '판매 채널 계정을 플레이오토 2.0에 직접 수집·연결했습니다.'],
+            ['통합 관리', '플레이오토를 중심으로 전체 쇼핑몰을 한 곳에서 관리했습니다.'],
+            ['디자인 자산', '상세페이지와 썸네일을 상품코드 단위로 정리해 관리했습니다.']
+          ]
+        }
+      },
+      website: { url: 'ryuen-concept/index.html', host: 'RYUEN — homepage concept', title: '홈페이지 컨셉', head: 'Homepage concept', nav: 'Homepage', open: 'Open concept ↗', note: '실제 운영했던 자사몰 대신, 상세페이지와 썸네일 자산으로 다시 구성한 포트폴리오용 홈페이지 시안입니다.' },
+      gallery: []
     },
     /* 복이덕 — 떡볶이 브랜드 BI/BX. Figma 원본(assets/img/works/bokiduk/)으로 섹션을 구성합니다. */
     {
