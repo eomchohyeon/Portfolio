@@ -559,6 +559,132 @@
         ${U.mockup ? `<figure class="ux-mock cs-reveal"><img src="${esc(U.mockup.src)}" alt="${esc(U.mockup.alt)}" loading="lazy" decoding="async"></figure>` : ''}`;
     }
 
+    // 복이덕 BI/BX case: logo, character, line-up, inner packs, leaflet, rebuilt detail page, full page in an iPhone
+    function bkBlocks(p) {
+      const K = p.bk, L = K.logo, C = K.character, U = K.lineup, N = K.inner, D = K.detail;
+      const part = k => N.items.find(x => x.key === k);
+      const z = (set, src, cap, cls = '', inner = '') => `<button class="zz ${cls}" type="button" data-set="${set}" data-src="${esc(src)}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기">${inner || `<img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" decoding="async">`}</button>`;
+      const head = (a, b) => `<p class="cs-head mono"><span>${esc(a)}</span><span>${esc(b)}</span></p>`;
+      const h3 = t => `<h3 class="bk-h">${t.map(x => `<span>${esc(x)}</span>`).join('')}</h3>`;
+      return `
+        <section class="cs-sec bk-logo" data-nav="Logo" aria-label="Logo">
+          ${head('Logo', 'Brand identity')}
+          <div class="bk-logo__grid">
+            <figure class="bk-logo__art cs-reveal"><img src="${esc(L.src)}" alt="복이덕 로고" loading="lazy" decoding="async"></figure>
+            <div class="bk-logo__txt">${h3(L.title)}<p>${esc(L.text)}</p>
+              <ul class="bk-sw">${L.colors.map(([n, h]) => `<li class="cs-reveal"><i style="background:${esc(h)}"></i><b>${esc(n)}</b><span class="mono">${esc(h)}</span></li>`).join('')}</ul>
+            </div>
+          </div>
+        </section>
+        <section class="cs-sec bk-ch" data-nav="Character" aria-label="Signature character">
+          ${head('Signature character', C.en)}
+          <div class="bk-ch__grid">
+            <figure class="bk-ch__art cs-reveal"><img src="${esc(C.src)}" alt="복이덕 캐릭터" loading="lazy" decoding="async"></figure>
+            <div class="bk-ch__txt"><p class="mono">이름</p><h3>${esc(C.name)}<small>${esc(C.en)}</small></h3><p>${esc(C.text)}</p>
+              <p class="mono">Used on</p><ul>${C.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>
+          </div>
+        </section>
+        <section class="cs-sec bk-lu" data-nav="Line-up" aria-label="Package line-up">
+          ${head('Package design', 'Line-up · ' + pad(U.items.length))}
+          <div class="bk-intro">${h3(U.title)}<p>${esc(U.text)}</p></div>
+          ${U.items.map((x, k) => `<article class="bk-fl bk-fl--${esc(x.key)} cs-reveal${k % 2 ? ' is-rev' : ''}">
+            <div class="bk-fl__vis">
+              ${z('bklu', x.src, x.name + ' 패키지', 'bk-fl__pkg')}
+              <figure class="bk-fl__ph"><img src="${esc(x.photo)}" alt="${esc(x.name)} 조리 사진" loading="lazy" decoding="async"></figure>
+            </div>
+            <div class="bk-fl__txt">
+              <p class="mono bk-fl__no">${pad(k + 1)} — ${esc(x.tone)}</p>
+              <h4>${esc(x.name)}</h4>
+              <p class="bk-fl__copy">${esc(x.copy)}</p>
+              ${x.more ? `<p class="bk-fl__more">${esc(x.more)}</p>` : ''}
+              <ul class="bk-fl__spec mono">${x.spec.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+              ${x.levels ? `<ol class="bk-fl__lv">${x.levels.map(([a, b, c], i) => `<li style="--lv:${i + 1}"><b class="mono">${esc(a)}</b><span>${esc(b)}</span>${c ? `<em class="mono">${esc(c)}</em>` : ''}<i aria-hidden="true"></i></li>`).join('')}</ol>` : ''}
+              <p class="mono bk-fl__in">In the box</p>
+              <ul class="bk-fl__box">${x.box.map(b => { const q = part(b); return `<li><img src="${esc(q.src)}" alt="" loading="lazy" decoding="async"><span>${esc(q.name)}</span></li>`; }).join('')}</ul>
+            </div>
+          </article>`).join('')}
+        </section>
+        <section class="cs-sec bk-in" data-nav="Inner pack" aria-label="Inner packs">
+          ${head('Package design', 'Inner pack · ' + pad(N.items.length))}
+          <div class="bk-intro">${h3(N.title)}<p>${esc(N.text)}</p></div>
+          <div class="bk-in__grid">${N.items.map((x, k) => `<figure class="bk-in__c${x.wide ? ' is-wide' : ''} cs-reveal" style="transition-delay:${(k % 4) * .05}s">
+            ${z('bkin', x.src, x.name, 'bk-in__i')}
+            <figcaption><span class="mono">${pad(k + 1)} · ${esc(x.label)}</span><b>${esc(x.name)}</b><p>${esc(x.text)}</p></figcaption>
+          </figure>`).join('')}</div>
+        </section>
+        <section class="cs-sec bk-lf" data-nav="Leaflet" aria-label="Recipe leaflet">
+          ${head('Recipe leaflet', 'Print')}
+          <figure class="bk-lf__fig cs-reveal">${z('bklf', K.leaflet.src, '레시피 리플렛', 'bk-lf__i')}<figcaption><span class="mono">${esc(K.leaflet.kicker)}</span><b>${esc(K.leaflet.title)}</b><p>${esc(K.leaflet.text)}</p></figcaption></figure>
+        </section>
+        <section class="cs-sec bk-sp" data-nav="Detail page" aria-label="Detail page — selling points">
+          ${head('Detail page', 'Selling points')}
+          <div class="bk-intro">${h3(D.title)}<p>${esc(D.text)}</p></div>
+          <div class="bk-pt">${D.points.map((x, k) => `<article class="bk-pt__c cs-reveal" style="transition-delay:${k * .06}s">
+            <figure><img src="${esc(x.src)}" alt="${esc(x.title)}" loading="lazy" decoding="async"></figure>
+            <div><span class="bk-pill mono">${esc(x.no)}</span><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></div>
+          </article>`).join('')}</div>
+          <div class="bk-tip">
+            <h4 class="bk-tip__h">${esc(D.tips.title)}</h4>
+            <svg class="bk-tip__line" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 150 C 180 20, 330 20, 420 110 S 700 220, 800 110 S 1050 10, 1210 90"/></svg>
+            <ol class="bk-tip__list">${D.tips.items.map(([a, b, c, s], k) => `<li class="cs-reveal" style="transition-delay:${k * .08}s"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy" decoding="async"><span class="bk-pill mono">${esc(a)}</span><p>${esc(b)}<b>${esc(c)}</b></p></li>`).join('')}</ol>
+            <div class="bk-rose cs-reveal"><img src="${esc(D.tips.rose.src)}" alt="로제떡볶이" loading="lazy" decoding="async"><div><h5><em>${esc(D.tips.rose.title[0])}</em>${esc(D.tips.rose.title[1])}</h5><p>${esc(D.tips.rose.text)}</p></div></div>
+          </div>
+        </section>
+        <section class="cs-sec bk-fp" data-nav="Full page" aria-label="Detail page — full page">
+          ${head('Detail page', 'Full page')}
+          <div class="bk-fp__grid">
+            <div class="bk-fp__side">
+              <h3 class="bk-h"><span>전체 페이지를</span><span>폰으로 넘겨 보세요</span></h3>
+              <p>목차를 누르면 해당 부분으로 이동해요. 화면 안에서 직접 스크롤해도 됩니다.</p>
+              <ol class="bk-toc">${D.toc.map(([a, b, i, f], k) => `<li><button type="button" data-i="${i}" data-f="${f}"${k ? '' : ' aria-current="true"'}><span class="mono">${pad(k + 1)}</span><b>${esc(a)}</b><em>${esc(b)}</em></button></li>`).join('')}</ol>
+            </div>
+            <div class="bk-dp__dev">
+              <div class="bk-dp__phone">
+                <i class="bk-dp__island" aria-hidden="true"></i>
+                <div class="bk-dp__win" tabindex="0" aria-label="복이덕 상세페이지 전체 — 안에서 스크롤">
+                  ${D.pages.map((s, k) => `<img src="${esc(s)}" alt="복이덕 상세페이지 ${k + 1}" loading="${k ? 'lazy' : 'eager'}" decoding="async">`).join('')}
+                </div>
+              </div>
+              <p class="bk-dp__hint mono">화면 안에서 스크롤 ↓</p>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    // 복이덕 hero: rice cakes in sauce, green onion, sesame, steam — decorative, follows the pointer a little
+    function bkHeroFx() {
+      const sticks = [[62, 10, -28, 1.05, 0], [74, 4, 18, .9, 1], [86, 16, -62, 1.15, 2], [68, 34, 52, .8, 3], [93, 40, -12, .95, 4], [80, 52, 74, .7, 5], [55, 6, 70, .62, 6]];
+      const onion = [[70, 22, .9], [90, 6, .7], [60, 46, .6], [84, 32, 1]], seeds = [[66, 18], [77, 27], [88, 50], [72, 46], [95, 22], [59, 28], [82, 10]];
+      return `<div class="bk-fx" aria-hidden="true">
+        <div class="bk-fx__steam"><i></i><i></i><i></i></div>
+        ${sticks.map(([x, y, r, s, k]) => `<i class="bk-tk" style="--x:${x}%;--y:${y}%;--r:${r}deg;--s:${s};--k:${k}"><b></b></i>`).join('')}
+        ${onion.map(([x, y, s], k) => `<i class="bk-on" style="--x:${x}%;--y:${y}%;--s:${s};--k:${k}"></i>`).join('')}
+        ${seeds.map(([x, y], k) => `<i class="bk-se" style="--x:${x}%;--y:${y}%;--k:${k}"></i>`).join('')}
+      </div>`;
+    }
+
+    // 복이덕 full page: table of contents scrolls the phone, and follows its scroll
+    function bkFx() {
+      const hero = $('.bk-hero', body);
+      if (hero && !reduced && matchMedia('(pointer: fine)').matches) {
+        hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+        hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+      }
+      const win = $('.bk-dp__win', body); if (!win) return;
+      const imgs = $$('img', win), bs = $$('.bk-toc button', body);
+      const at = b => { const im = imgs[+b.dataset.i]; return im ? im.offsetTop + im.offsetHeight * +b.dataset.f : 0; };
+      bs.forEach(b => b.addEventListener('click', () => win.scrollTo({ top: Math.max(0, at(b) - 30), behavior: reduced ? 'auto' : 'smooth' })));
+      let raf = 0;
+      win.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0; const y = win.scrollTop + 60; let cur = bs[0];
+          bs.forEach(b => { if (at(b) <= y) cur = b; });
+          bs.forEach(b => b === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+        });
+      }, { passive: true });
+    }
+
     // tab groups inside the UI/UX case (flow / redesign)
     function uxFx() {
       $$('.ux-fl, .ux-rd', body).forEach(sec => {
@@ -578,10 +704,11 @@
       $('#caseIdx').textContent = `CASE ${pad(i + 1)} / ${pad(S.projects.length)} — ${p.title}`;
       el.dataset.theme = p.theme || '';
       body.innerHTML = `
-        ${p.hero ? liniHero(p, i) : p.ofHero ? ownfitHero(p, i) : `<header class="case__hero">
+        ${p.hero ? liniHero(p, i) : p.ofHero ? ownfitHero(p, i) : `<header class="case__hero${p.bk ? ' bk-hero' : ''}">
+          ${p.bk ? bkHeroFx() : ''}
           ${kindTag(p)}
           <p class="mono case__kick">${pad(i + 1)} — ${esc(p.kicker)}</p>
-          <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : esc(p.title)}</h2>
+          <h2 class="case__title" id="caseTitle">${p.titleLogo ? `<img class="case__logo" src="${esc(p.titleLogo)}" alt="${esc(p.title)}">` : p.bk ? `<span class="bk-ttl">${esc(p.title)}<span class="bk-drip" aria-hidden="true">${[8, 25, 58, 77, 92].map((x, k) => `<i style="--x:${x}%;--d:${k}"></i>`).join('')}</span></span>` : esc(p.title)}</h2>
           <p class="case__lead">${esc(p.lead || p.summary)}</p>
         </header>`}
         <dl class="case__meta">
@@ -637,6 +764,7 @@
       webFx();
       ofFx();
       uxFx();
+      bkFx();
       caseNav();
     }
 
@@ -972,6 +1100,7 @@
       }
       if (p.of) return ofBlocks(p) + (B.website || '');
       if (p.ux) return uxBlocks(p);
+      if (p.bk) return bkBlocks(p);
       return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 

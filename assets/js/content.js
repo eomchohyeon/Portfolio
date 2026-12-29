@@ -876,6 +876,106 @@ window.SITE = {
         { src: '', label: 'ONLINE STORE 16:9', caption: 'Online store / Smart Store' }
       ]
     },
+    /* 복이덕 — 떡볶이 브랜드 BI/BX. Figma 원본(assets/img/works/bokiduk/)으로 섹션을 구성합니다. */
+    {
+      id: 'bokiduk',
+      category: 'BI/BX Design',   // Projects 상단 분류 바
+      kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
+      title: '복이덕',
+      theme: 'bk',
+      kicker: 'Tteokbokki Brand — BI / BX',
+      year: '2025',
+      client: '복이덕 (Brand concept)',
+      role: 'Brand Designer',
+      tags: ['BI', 'Character', 'Package', 'Leaflet', 'Detail Page'],
+      summary: '떡볶이를 MZ세대의 감성으로 다시 풀어낸 브랜드. 로고와 캐릭터부터 패키지, 레시피 리플렛, 상세페이지까지 하나의 톤으로 만들었습니다.',
+      lead: '대중적인 분식 메뉴 떡볶이를 MZ세대의 감성과 취향에 맞춰 재해석한 브랜드. 로고, 캐릭터, 패키지, 리플렛, 상세페이지를 하나의 톤앤매너로 설계했습니다.',
+      cover: 'assets/img/works/bokiduk/cover.jpg',
+      meta: [['Brand', '복이덕 (bokki tteok)'], ['Role', 'Brand Designer'], ['Scope', 'BI / Character / Package / Leaflet / Detail page'], ['Tools', 'Photoshop / Illustrator / Figma']],
+      slogan: ['웃음 한 스푼,', '떡볶이에 담다'],
+      sections: [
+        { label: 'Project Overview', body: ['본 프로젝트는 대중적인 분식 메뉴인 떡볶이를 MZ세대의 감성과 취향에 맞춰 재해석한 브랜드 디자인 작업입니다.', '로고 디자인과 함께 개발된 시그니처 캐릭터는 브랜드의 핵심 정체성을 시각적으로 표현하는 요소로, 떡볶이에 친근하고 따뜻한 이미지를 부여합니다. 캐릭터가 웃고 활기찬 모습을 통해 브랜드가 전달하고자 하는 ‘일상 속의 작은 행복’이라는 메시지를 직관적으로 전달해 소비자와의 감정적 연결을 강화합니다.', '패키지 디자인과 상세페이지는 전체 브랜드 톤앤매너에 맞춰 통일감 있게 구성했으며, 시각적 완성도는 물론 실용성과 전달력도 함께 고려했습니다.'] }
+      ],
+      bk: {
+        logo: { src: 'assets/img/works/bokiduk/logo.webp', title: ['복 주머니에', '떡 하나'],
+          text: '복주머니 모양의 ‘복’ 자와 떡볶이 캐릭터를 하나로 묶은 워드마크. 둥글고 두툼한 글자로 분식의 친근한 인상을 담았습니다.',
+          colors: [['Yellow', '#F5B925'], ['Red', '#D11805'], ['Deep red', '#9B1828'], ['Cream', '#FFF0DB']] },
+        character: { src: 'assets/img/works/bokiduk/character.webp', name: '복이덕', en: 'bokki tteok',
+          text: '떡볶이에 친근한 이미지를 더해주기 위해 떡볶이 캐릭터를 만들었으며, 캐릭터가 항상 웃고 있는 모습이 보는 사람들도 행복해질 수 있는 효과를 줍니다.',
+          uses: ['로고', '패키지', '레시피 리플렛', '상세페이지', '배너'] },
+        lineup: {
+          title: ['세 가지 맛,', '하나의 얼굴'],
+          text: '같은 레이아웃 위에 맛마다 색과 캐릭터를 달리한 떡볶이 밀키트 3종. 패키지 하단에는 인분과 구성 중량을 함께 표기했습니다.',
+          items: [
+            { key: 'original', tone: 'Original', name: '오리지널 떡볶이', src: 'assets/img/works/bokiduk/pkg-original.webp', photo: 'assets/img/works/bokiduk/taste-original.webp',
+              copy: '아이들도 맛있게 먹을 수 있는 정도의 달달한 떡볶이!',
+              spec: ['3인분 (570g)', '떡 350g', '어묵 100g', '소스 120g'],
+              box: ['rice', 'fishcake', 'sauce', 'chopsticks'] },
+            { key: 'spicy', tone: 'Spicy', name: '매운 떡볶이', src: 'assets/img/works/bokiduk/pkg-spicy.webp', photo: 'assets/img/works/bokiduk/taste-spicy.webp',
+              copy: '매운거 잘 먹는 사람들 모여라!',
+              more: '복이덕만의 특제소스로 깔끔한 맛과 감칠맛이 좋은, 맛있게 매콤한 떡볶이. 엄선된 고춧가루로 만들어 인공적인 매운맛이 아닌 맛있는 매운맛을 담았습니다.',
+              spec: ['3인분 (570g)', '떡 350g', '어묵 100g', '소스 120g'],
+              levels: [['Level 1', '매운거 조금 즐기는 초보맛', '소스 1/3'], ['Level 2', '마니아를 위한 중간맛', '소스 2/3'], ['Level 3', '맵찔이들은 넘보면 안되는 엄청 매운맛', '']],
+              box: ['rice', 'fishcake', 'spicy', 'chopsticks'] },
+            { key: 'cheese', tone: 'Snow cheese', name: '눈꽃치즈 떡볶이', src: 'assets/img/works/bokiduk/pkg-cheese.webp', photo: 'assets/img/works/bokiduk/taste-cheese.webp',
+              copy: '풍부한 우유향과 쫄깃한 식감, 모짜렐라 치즈의 깊고 진한 맛!',
+              more: '떡볶이 위에 솔솔 뿌리면 눈꽃처럼 사르르 내려앉는 모짜렐라 눈꽃치즈. 별도의 해동 없이, 조리된 떡볶이 위에 얹으면 바로 녹습니다.',
+              spec: ['3인분 (570g)', '떡 350g', '어묵 100g', '소스 120g', '치즈 50g'],
+              box: ['rice', 'fishcake', 'sauce', 'cheese', 'chopsticks'] }
+          ]
+        },
+        inner: {
+          title: ['하나하나 따로', '디자인한 구성품'],
+          text: '밀키트 안에 들어가는 낱개 포장까지 모두 같은 캐릭터와 컬러로 만들었습니다. 무엇이 들었는지 포장만 보고도 알 수 있도록 내용물을 크게 보여 줍니다.',
+          items: [
+            { key: 'rice', src: 'assets/img/works/bokiduk/pack-rice.webp', name: '찰밀떡', label: '쫀득말랑~', text: '만들자마자 급냉해서 해동할 필요 없이 바로 조리해도 떡의 쫀득함과 말랑함이 그대로.' },
+            { key: 'fishcake', src: 'assets/img/works/bokiduk/fishcake.webp', name: '어묵', label: '어육함량 90%', text: '녹이고 자를 필요 없이, 바로 조리 OK.' },
+            { key: 'sauce', src: 'assets/img/works/bokiduk/sauce-original.webp', name: '떡볶이 소스', label: 'Original', text: '오리지널 · 눈꽃치즈 떡볶이에 들어가는 기본 소스.' },
+            { key: 'spicy', src: 'assets/img/works/bokiduk/sauce-spicy.webp', name: '매운 소스', label: 'Spicy', text: '엄선된 고춧가루로 만든 맛있는 매운맛. 캡사이신 NO.' },
+            { key: 'cheese', src: 'assets/img/works/bokiduk/cheese-powder.webp', name: '눈꽃치즈', label: 'Mozzarella', text: '빨리 녹는 치즈라 별도의 해동 없이 바로 조리.' },
+            { key: 'icepack', src: 'assets/img/works/bokiduk/icepack.webp', name: 'ECO ICE PACK', label: 'Delivery', text: '100% 물로 얼린 친환경 종이 아이스팩.' },
+            { key: 'chopsticks', src: 'assets/img/works/bokiduk/chopsticks.webp', name: '젓가락 띠지', label: 'Message', text: '“따뜻하고 맛있는 한끼 되세요.”', wide: true }
+          ]
+        },
+        leaflet: { src: 'assets/img/works/bokiduk/leaflet.webp', kicker: 'POINT 3 · 조리법이 책으로!', title: '레시피 리플렛',
+          text: '어려운 설명? NO! 누구나 따라할 수 있는 설명. 복이덕을 구매하시는 모든 분들께 드리는 레시피북으로, 브랜드 옐로우 바탕에 캐릭터와 조리 단계를 함께 담았습니다.' },
+        detail: {
+          title: ['스크롤을 따라', '맛이 전해지는 페이지'],
+          text: '패키지와 같은 크림 · 레드 · 옐로우 톤으로 이어지는 판매 페이지. 제품 포인트, 맛별 소개, 남은 국물 활용 팁, 상품 구성, 안내사항까지 한 흐름으로 구성했습니다.',
+          points: [
+            { no: 'POINT 1', title: '쫀득 말랑 찰밀떡', text: '만들자마자 급냉해서 해동할 필요 없이 바로 조리해도 떡의 쫀득함과 말랑함이 그대로!', src: 'assets/img/works/bokiduk/pt-ricecake.webp' },
+            { no: 'POINT 2', title: '어육함량 90% 어묵', text: '떡볶이 어묵인데 맛있을까? Yes! 복이덕은 어묵도 연구해서 만들었습니다. 녹이고 자를 필요 없이, 바로 조리 OK', src: 'assets/img/works/bokiduk/pt-fishcake.webp' },
+            { no: 'POINT 3', title: '조리법이 책으로!', text: '어려운 설명? NO! 누구나 따라할 수 있는 설명. 복이덕을 구매하시는 모든 분들께 드리는 혜택!', src: 'assets/img/works/bokiduk/leaflet.webp' }
+          ],
+          tips: {
+            title: '남은 국물로 다양한 변신',
+            items: [['TIP 1', '라면을 넣은', '라볶이', 'assets/img/works/bokiduk/tip-ramen.webp'], ['TIP 2', '우동면을 넣은', '볶음우동', 'assets/img/works/bokiduk/tip-udon.webp'], ['TIP 3', '밥을 넣은', '볶음밥', 'assets/img/works/bokiduk/tip-rice.webp']],
+            rose: { title: ['로제떡볶이', '를 만나고 싶다면?'], text: '오리지널 떡볶이를 준비하여 원래 레시피였던 물 대신 우유 or 생크림과 치즈 2-3장을 넣고 취향껏 햄과 당면을 추가하면 돼요!', src: 'assets/img/works/bokiduk/tip-rose.webp' }
+          },
+          pages: ['assets/img/works/bokiduk/detail-00.webp', 'assets/img/works/bokiduk/detail-01.webp', 'assets/img/works/bokiduk/detail-02.webp', 'assets/img/works/bokiduk/detail-03.webp', 'assets/img/works/bokiduk/detail-04.webp'],
+          toc: [
+            ['인트로', '오랜 시간, 연구했습니다.', 0, 0],
+            ['POINT 1 · 2', '찰밀떡과 어육함량 90% 어묵', 1, 0],
+            ['POINT 3', '조리법이 책으로!', 1, .385],
+            ['리뷰', '복이덕이 사랑받는 이유', 1, .6],
+            ['오리지널', '달달한 떡볶이', 1, .83],
+            ['TIP', '남은 국물로 다양한 변신', 2, 0],
+            ['매운맛', '맛있는 매운맛 · Level 1–3', 2, .55],
+            ['눈꽃치즈', '모짜렐라 눈꽃치즈', 3, 0],
+            ['상품 구성', '맛별 구성품 한눈에', 3, .45],
+            ['안내사항', '보관 · 배송 · 교환/반품', 4, .41]
+          ]
+        }
+      },
+      gallery: [],
+      finale: {
+        src: 'assets/img/works/bokiduk/banner.webp', alt: '복이덕 로고가 들어간 배너 스탠드',
+        kicker: '복이덕 · BI / BX',
+        title: ['Thank you', 'for watching.'],
+        line: '기획부터 시각화, 패키징, 상세페이지 제작까지 전 과정을 일관된 톤앤매너로 통합하며, 실무에서 요구되는 브랜딩 전략과 시각적 완성도 사이의 균형을 중점적으로 고려했습니다.'
+      },
+      links: [{ label: '상세페이지 보기 ↗', url: 'https://eomchohyeon.github.io/detailpage/' }]
+    },
     {
       id: 'uiux',
       category: 'UI/UX Design',   // Projects 상단 분류 바
