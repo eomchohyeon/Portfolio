@@ -750,7 +750,9 @@ window.SITE = {
             { src: 'assets/img/works/ownfit/mat-top.webp', caption: '탑뷰' },
             { src: 'assets/img/works/ownfit/mat-closeup.webp', caption: '타타미 패턴 표면' },
             { src: 'assets/img/works/ownfit/mat-room.webp', caption: '원룸에 깔아 둔 모습' },
-            { src: 'assets/img/works/ownfit/mat-white.webp', caption: '제품 단독컷' }
+            { src: 'assets/img/works/ownfit/mat-white.webp', caption: '제품 단독컷', wide: true, pos: '60% 78%' },
+            { src: 'assets/img/works/ownfit/bag-studio.webp', caption: '캐리백 연출 · 스튜디오', wide: true, pos: '50% 66%' },
+            { src: 'assets/img/works/ownfit/bag-load.webp', caption: '캐리백 연출 · 차량 적재', wide: true, pos: '50% 50%' }
           ]
         },
         process: {
@@ -798,15 +800,21 @@ window.SITE = {
           ]
         },
         pack: {
-          title: '박스, 리플렛, 캐리백까지',
-          note: '두 가지 사이즈의 박스 칼선과 사용 방법을 담은 리플렛, 이동용 캐리백을 같은 톤으로 디자인했습니다.',
-          items: [
-            { src: 'assets/img/works/ownfit/package-large.webp', caption: '컴팩트 롤매트 박스 칼선 · 1.2 × 2 m', wide: false },
-            { src: 'assets/img/works/ownfit/package-small.webp', caption: '컴팩트 라이트 롤매트 박스 칼선 · 1 × 1.8 m', wide: false },
-            { src: 'assets/img/works/ownfit/bag-load.webp', caption: '캐리백 연출 · 차량 적재' },
-            { src: 'assets/img/works/ownfit/bag-studio.webp', caption: '캐리백 단독컷' },
-            { src: 'assets/img/works/ownfit/carry-bag.webp', caption: '캐리백', wide: true }
-          ],
+          title: '직접 만든 칼선으로, 실제 박스까지',
+          note: '두 가지 사이즈의 박스 칼선을 직접 설계하고, 그 칼선 그대로 실제 박스를 제작했습니다. 사용 방법을 담은 리플렛도 같은 톤으로 디자인했습니다.',
+          // 칼선 → 실제 제작 박스
+          dieline: {
+            lines: [
+              { src: 'assets/img/works/ownfit/package-large.webp', caption: '컴팩트 롤매트 박스 칼선 · 35 × 35 × 121.5 cm' },
+              { src: 'assets/img/works/ownfit/package-small.webp', caption: '컴팩트 라이트 롤매트 박스 칼선' }
+            ],
+            made: { src: 'assets/img/works/ownfit/package-made.webp', caption: '칼선으로 제작한 실제 박스 · 컴팩트 / 컴팩트 라이트' },
+            // 360° 목업: 칼선 이미지의 네 면(x 시작점, 면 너비, 본체 y, 본체 높이 — 원본 px)
+            box: [
+              { name: '컴팩트 롤매트', src: 'assets/img/works/ownfit/package-large.webp', iw: 1586, x: 155, pw: 325.5, y: 341, ph: 1130, scale: 1 },
+              { name: '컴팩트 라이트 롤매트', src: 'assets/img/works/ownfit/package-small.webp', iw: 1578, x: 184, pw: 308, y: 367, ph: 1070, scale: .86 }
+            ]
+          },
           // 반으로 접힌 리플렛 목업 — 누르면 펼쳐짐 (겉면/속지 이미지를 반씩 사용)
           leaflet: {
             outer: 'assets/img/works/ownfit/leaflet-front.webp', inner: 'assets/img/works/ownfit/leaflet-back.webp',
@@ -815,8 +823,8 @@ window.SITE = {
           }
         },
         lineup: {
-          title: '롤매트 다음, 순차 추가 중인 라인업',
-          note: '롤매트와 HEAT CORE 의류으로 자리 잡은 톤을 이어 받아 밴드, 요가 필라로 라인업을 하나씩 넓혀 가고 있습니다.',
+          title: '저항 밴드 · 요가 필라 제품 디자인',
+          note: '롤매트와 같은 OWNFIT 톤으로 저항 밴드 세트와 요가 필라의 제품 디자인과 제품 이미지를 작업했습니다.',
           items: [
             { name: 'Resistance Band', ko: '저항 밴드 5단계 세트', images: [{ src: 'assets/img/works/ownfit/band-studio.webp', caption: '저항 밴드 세트' }, { src: 'assets/img/works/ownfit/band-set-beige.webp', caption: '저항 밴드 · 베이지' }, { src: 'assets/img/works/ownfit/band-set-gray.webp', caption: '저항 밴드 · 그레이' }] },
             { name: 'Yoga Pillar', ko: '요가 필라 60 × 15 cm', images: [{ src: 'assets/img/works/ownfit/pillar.webp', caption: '요가 필라' }] }
@@ -825,7 +833,7 @@ window.SITE = {
         // 인플루언서 · 운동선수 협업 — 케이스 안의 별도 페이지
         collab: {
           title: ['인플루언서와', '계속 이어지는 협업'],
-          note: '롤매트와 HEAT CORE 의류은 운동 인플루언서, 운동선수와 협업을 이어 가는 제품입니다. 협업할 때마다 실제 사용 · 착용 장면을 상세페이지와 콘텐츠로 정리했습니다.',
+          note: '롤매트와 HEAT CORE 의류는 운동 인플루언서, 운동선수와 협업을 이어 가는 제품입니다. 협업할 때마다 실제 사용 · 착용 장면을 상세페이지와 콘텐츠로 정리했습니다.',
           influencer: {
             name: '쩜눈이', role: '운동 · 피트니스 인플루언서', product: 'Compact Roll Mat',
             text: '인플루언서가 직접 써 보고 고른 매트라는 메시지를 중심으로 콜라보 상세페이지를 만들고, 같은 촬영 컷으로 논슬립 패드 상세페이지까지 이어지게 구성했습니다.',

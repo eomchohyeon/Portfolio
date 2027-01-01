@@ -436,7 +436,7 @@
         <section class="cs-sec of-prod" data-nav="Product" aria-label="Main product">
           ${head('Main product', '대표 제품')}
           <div class="of-intro"><h3>${esc(R.title)}</h3><div><p>${esc(R.note)}</p>${R.credit ? `<ul class="of-credit mono" aria-label="사진 작업">${R.credit.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul>` : ''}</div></div>
-          <div class="of-bento">${R.images.map((im, k) => z('prod', im, `of-bento__i${k ? '' : ' is-tall'}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
+          <div class="of-bento">${R.images.map((im, k) => z('prod', im, `of-bento__i${k ? '' : ' is-tall'}${im.wide ? ' is-wide' : ''}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}"${im.pos ? ` style="object-position:${esc(im.pos)}"` : ''} loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
         </section>`); }
       if (O.process) { const R = O.process; out.push(`
         <section class="cs-sec of-proc" data-nav="Process" aria-label="Product development">
@@ -465,7 +465,23 @@
         <section class="cs-sec of-pack" data-nav="Package" aria-label="Package and print">
           ${head('Package & print', K.title)}
           <p class="of-note of-note--top">${esc(K.note)}</p>
-          <div class="of-pack__grid">${K.items.map(im => z('pack', im, im.ghost ? 'is-ghost' : `of-pack__i${im.wide ? ' is-wide' : ''}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>
+          ${K.dieline ? (() => { const D = K.dieline, tile = im => z('pack', im, 'of-die__i', `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`);
+            const flow = `<div class="of-die">
+              <div class="of-die__col"><p class="of-die__st mono"><b>01</b>Dieline</p><div class="of-die__lines">${D.lines.map(tile).join('')}</div></div>
+              <i class="of-die__arrow" aria-hidden="true">→</i>
+              <div class="of-die__col of-die__col--made"><p class="of-die__st mono"><b>02</b>Produced</p>${tile(D.made)}</div>
+            </div>`;
+            return D.box ? `<div class="of-3d">
+            <div class="of-3d__txt"><h4>칼선 설계부터 실제 박스까지</h4><p>직접 설계한 칼선으로 박스를 제작했습니다. 칼선 이미지를 그대로 네 면에 입혀 접은 3D 목업으로 돌려 볼 수 있어요.</p>
+              ${flow}
+              <div class="of-3d__ctl mono"><button type="button" data-r="-90" aria-label="왼쪽으로 90도">←</button><button type="button" data-r="90" aria-label="오른쪽으로 90도">→</button><button type="button" data-spin aria-pressed="true">Auto</button></div></div>
+            <div class="of-3d__stage" tabindex="0" role="img" aria-label="OWNFIT 롤매트 박스 360도 목업 — 드래그하거나 좌우 방향키로 회전">
+              <span class="of-3d__tag mono" aria-hidden="true">360° Mockup</span>
+              <div class="of-3d__row">${D.box.map(b => `<div class="b3" style="--s:${b.scale}" data-iw="${b.iw}" data-x="${b.x}" data-pw="${b.pw}" data-y="${b.y}" data-ph="${b.ph}" data-src="${esc(b.src)}" title="${esc(b.name)}"><div class="b3__body">${[0, 1, 2, 3].map(k => `<i class="b3__f b3__f--s" data-k="${k}"></i>`).join('')}<i class="b3__f b3__f--t"></i><i class="b3__f b3__f--b"></i></div><span class="b3__sh" aria-hidden="true"></span></div>`).join('')}</div>
+              <span class="of-3d__hint mono" aria-hidden="true">Drag to rotate</span>
+            </div>
+          </div>` : flow; })() : ''}
+          ${K.items ? `<div class="of-pack__grid">${K.items.map(im => z('pack', im, im.ghost ? 'is-ghost' : `of-pack__i${im.wide ? ' is-wide' : ''}`, `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>` : ''}
           ${K.leaflet ? (() => { const F = K.leaflet, bg = s => `background-image:url('${esc(s)}')`; return `<div class="of-leaf">
             <div class="of-leaf__txt"><p class="mono">Leaflet</p><h4>${esc(F.title)}</h4><p>${esc(F.note)}</p>
               <div class="of-leaf__tabs mono" role="group" aria-label="리플렛 보기"><button type="button" data-st="0" class="is-on" aria-pressed="true">Front</button><button type="button" data-st="1" aria-pressed="false">Inside</button><button type="button" data-st="2" aria-pressed="false">Back</button></div>
@@ -481,12 +497,11 @@
         </section>`); }
       if (O.lineup) { const U = O.lineup; out.push(`
         <section class="cs-sec of-line" data-nav="Line-up" aria-label="Line-up">
-          ${head('Line-up', 'In progress')}
+          ${head('Line-up', 'Product design')}
           <div class="of-intro"><h3>${esc(U.title)}</h3><p>${esc(U.note)}</p></div>
-          <div class="of-line__grid">${U.items.map((it, k) => `<article class="of-line__c cs-reveal">
-            ${z('line' + k, it.images[0], 'of-line__img', `<img src="${esc(it.images[0].src)}" alt="${esc(it.images[0].caption)}" loading="lazy" decoding="async">${it.images.length > 1 ? `<span class="of-line__n mono">+${it.images.length - 1}</span>` : ''}`)}
-            ${it.images.slice(1).map(im => z('line' + k, im, 'is-ghost', ' ')).join('')}
-            <div class="of-line__t"><p class="mono">${esc(it.name)}</p><h4>${esc(it.ko)}</h4><span class="of-line__st mono">순차 추가 중</span></div>
+          <div class="of-line__grid">${U.items.map((it, k) => `<article class="of-line__c cs-reveal${it.images.length > 1 ? ' is-multi' : ''}">
+            <div class="of-line__imgs">${it.images.map(im => z('line' + k, im, 'of-line__img', `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async">`)).join('')}</div>
+            <div class="of-line__t"><p class="mono">${esc(it.name)}</p><h4>${esc(it.ko)}</h4></div>
           </article>`).join('')}</div>
         </section>`); }
       if (O.collab) { const C = O.collab, I = C.influencer;
@@ -1557,6 +1572,40 @@
     }
 
     function ofFx() {
+      // 360° box mockup built from the dieline faces
+      $$('.of-3d', body).forEach(w => {
+        const st = $('.of-3d__stage', w), boxes = $$('.b3', w), spinB = $('[data-spin]', w);
+        const lay = () => boxes.forEach(b => {
+          const d = b.dataset, H = Math.min(st.clientHeight * .74, 420) * +getComputedStyle(b).getPropertyValue('--s'), W = H * d.pw / d.ph, k = W / d.pw;
+          b.style.setProperty('--w', W + 'px'); b.style.setProperty('--h', H + 'px');
+          $$('.b3__f--s', b).forEach(f => { f.style.backgroundImage = `url('${d.src}')`; f.style.backgroundSize = `${d.iw * k}px auto`; f.style.backgroundPosition = `${-(+d.x + d.pw * f.dataset.k) * k}px ${-d.y * k}px`; });
+        });
+        lay(); addEventListener('resize', lay);
+        let ang = -28, vel = 0, auto = !reduced, drag = null, seen = true, raf = 0, target = null;
+        const faces = boxes.map(b => $$('.b3__f--s', b));
+        const draw = () => {
+          boxes.forEach(b => b.querySelector('.b3__body').style.transform = `rotateX(-12deg) rotateY(${ang}deg)`);
+          faces.forEach(fs => fs.forEach((f, k) => { const c = Math.cos((ang + k * 90 - 20) * Math.PI / 180); f.style.filter = `brightness(${(.62 + .38 * Math.max(0, c)).toFixed(3)})`; }));
+        };
+        const tick = () => {
+          raf = 0; if (!seen) return;
+          if (target != null) { const d = target - ang; ang += d * .14; if (Math.abs(d) < .1) { ang = target; target = null; } }
+          else if (!drag) { if (Math.abs(vel) > .02) { ang += vel; vel *= .94; } else if (auto) ang += .22; }
+          draw(); if (auto || drag || target != null || Math.abs(vel) > .02) raf = requestAnimationFrame(tick);
+        };
+        const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+        new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) go(); }).observe(st);
+        const setAuto = v => { auto = v; spinB.setAttribute('aria-pressed', v); spinB.classList.toggle('is-on', v); go(); };
+        setAuto(auto);
+        st.addEventListener('pointerdown', e => { drag = { x: e.clientX, a: ang, t: performance.now() }; target = null; vel = 0; st.setPointerCapture(e.pointerId); st.classList.add('is-drag'); w.classList.add('is-used'); go(); });
+        st.addEventListener('pointermove', e => { if (!drag) return; const na = drag.a + (e.clientX - drag.x) * .45; vel = na - ang; ang = na; });
+        const end = () => { if (!drag) return; drag = null; st.classList.remove('is-drag'); go(); };
+        st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+        st.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); target = (target ?? ang) + (e.key === 'ArrowLeft' ? -30 : 30); go(); } });
+        $$('[data-r]', w).forEach(btn => btn.addEventListener('click', () => { target = Math.round(((target ?? ang)) / 90) * 90 + +btn.dataset.r; w.classList.add('is-used'); go(); }));
+        spinB.addEventListener('click', () => setAuto(!auto));
+        draw();
+      });
       $$('.of-leaf', body).forEach(w => {
         const l = $('.lf', w), b = $('.lf__stage', w), h = $('.of-leaf__hint b', w);
         const tabs = $$('.of-leaf__tabs button', w);
