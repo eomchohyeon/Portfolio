@@ -244,13 +244,19 @@ window.SITE = {
     category: 'Marketing',   // Projects 안의 분류 이름 (맨 끝에 붙습니다)
     kicker: 'Content Marketing · Instagram Reels',
     title: ['입사 한 달,', '팔로워 1,000명.'],
-    note: '입사 1개월 차에 웹디자이너의 회사 생활을 담은 브이로그 릴스를 만들어 한 달 만에 팔로워 1,000명을 모았습니다. 디자인 밖에서도 사람들이 반응하는 콘텐츠를 기획하고 만들 수 있다는 것을 보여드리고 싶었습니다.',
+    note: '입사 1개월 차에 웹디자이너의 회사 생활을 담은 브이로그 릴스를 만들어 한 달 만에 팔로워 1,000명을 모았습니다. 이후 이렇게 모인 팔로워를 바탕으로 계정을 회사에 도움이 되는 계정으로 전환해, 개인 콘텐츠로 얻은 관심이 회사로 이어지도록 했습니다.',
+    // 기획 → 성장 → 전환 흐름
+    flow: [
+      { en: 'Plan', ko: '기획 · 제작', text: '웹디자이너의 회사 생활을 브이로그 릴스로 직접 기획하고 만들었습니다.' },
+      { en: 'Grow', ko: '성장', text: '한 달 만에 팔로워 1,000명을 모았습니다.' },
+      { en: 'Switch', ko: '전환', text: '모인 팔로워를 바탕으로 회사에 도움이 되는 계정으로 전환했습니다.' }
+    ],
     stats: [
       { value: '1,000', label: 'Followers', ko: '한 달 만에 모은 팔로워' },
       { value: '1', unit: 'month', label: 'Period', ko: '입사 1개월 차에 시작' }
     ],
     series: '웹디자이너 회사 생활 VLOG',
-    reels: [1, 2, 3, 4, 5, 6, 7].map(n => ({ src: `assets/video/reels/reel-0${n}.mp4`, poster: `assets/video/reels/reel-0${n}.webp`, title: `VLOG ${String(n).padStart(2, '0')}` }))
+    reels: [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ src: `assets/video/reels/reel-0${n}.mp4`, poster: `assets/video/reels/reel-0${n}.webp`, title: `VLOG ${String(n).padStart(2, '0')}` }))
   },
 
   /* 프로젝트 — cover: 16:10 권장

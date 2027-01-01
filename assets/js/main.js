@@ -84,6 +84,7 @@
         <p class="mkt__kick mono" data-reveal>${esc(M.kicker)}</p>
         <h2 class="mkt__title" data-reveal>${M.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
         <p class="mkt__note" data-reveal>${esc(M.note)}</p>
+        ${M.flow ? `<ol class="mkt__flow" data-reveal>${M.flow.map((f, k) => `<li><span class="mono">${pad(k + 1)} · ${esc(f.en)}</span><b>${esc(f.ko)}</b><p>${esc(f.text)}</p></li>`).join('')}</ol>` : ''}
         <dl class="mkt__stats" data-reveal>${M.stats.map(s => `<div><dt class="mono">${esc(s.label)}</dt><dd><b>${esc(s.value)}</b>${s.unit ? `<small>${esc(s.unit)}</small>` : ''}</dd><dd class="mkt__ko">${esc(s.ko)}</dd></div>`).join('')}</dl>
         <p class="mkt__tip mono" data-reveal>Tap a reel to play ▸</p>
       </div>
