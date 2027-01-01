@@ -66,6 +66,93 @@
     </section>`;
   }
 
+  /* ---------- marketing: reels feed in a phone, tap to play like Reels ---------- */
+  const ICON = {
+    reel: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8.5 3l3 5M14.5 3l3 5"/><path d="M10 11.5v5l4.2-2.5z" class="f"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" class="f"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7 4 4 7.2 4c2 0 3.4 1.1 4.8 2.8C13.4 5.1 14.8 4 16.8 4 20 4 22.4 7 21.2 10.6 19.5 15.4 12 20 12 20Z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.2A8.5 8.5 0 1 1 20.5 11.6Z"/></svg>',
+    send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+    vol: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" class="f"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" class="f"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'
+  };
+  function renderMarketing() {
+    const M = S.marketing, el = $('#mkt'); if (!M || !el) return;
+    el.innerHTML = `
+      <div class="mkt__copy">
+        <p class="mkt__kick mono" data-reveal>${esc(M.kicker)}</p>
+        <h2 class="mkt__title" data-reveal>${M.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+        <p class="mkt__note" data-reveal>${esc(M.note)}</p>
+        <dl class="mkt__stats" data-reveal>${M.stats.map(s => `<div><dt class="mono">${esc(s.label)}</dt><dd><b>${esc(s.value)}</b>${s.unit ? `<small>${esc(s.unit)}</small>` : ''}</dd><dd class="mkt__ko">${esc(s.ko)}</dd></div>`).join('')}</dl>
+        <p class="mkt__tip mono" data-reveal>Tap a reel to play ▸</p>
+      </div>
+      <div class="mkt__phone" data-reveal>
+        <div class="igp">
+          <div class="igp__screen">
+            <span class="igp__status mono" aria-hidden="true"><b>9:41</b><i class="igp__island"></i><span>● ● ▮</span></span>
+            <div class="igp__scroll">
+              <div class="igp__head">
+                <span class="igp__avatar" aria-hidden="true"><span>VLOG</span></span>
+                <div class="igp__id"><strong>${esc(M.series)}</strong><span><b>${esc(M.stats[0].value)}</b> 팔로워</span></div>
+              </div>
+              <div class="igp__tabs" role="presentation"><span aria-hidden="true">${ICON.grid}</span><span class="on" aria-hidden="true">${ICON.reel}</span></div>
+              <ul class="igp__grid" aria-label="릴스 ${M.reels.length}개">${M.reels.map((r, k) => `<li><button type="button" class="igp__tile" data-reel="${k}" aria-label="${esc(r.title)} 재생" data-cursor="PLAY"><img src="${esc(r.poster)}" alt="" loading="lazy" decoding="async"><i class="igp__ic">${ICON.reel}</i><span class="igp__play">${ICON.play}</span></button></li>`).join('')}</ul>
+            </div>
+            <span class="igp__home" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>`;
+  }
+  function reelsFx() {
+    const M = S.marketing; if (!M || !$('.igp__tile')) return;
+    const m = document.createElement('div');
+    m.className = 'rl'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '릴스 재생');
+    m.innerHTML = `<div class="rl__bg" data-rlx></div>
+      <div class="rl__stage">
+        <div class="rl__card">
+          <video class="rl__v" playsinline loop preload="metadata"></video>
+          <div class="rl__bar"><i></i></div>
+          <span class="rl__no mono"></span>
+          <button type="button" class="rl__snd" aria-label="소리 끄기">${ICON.vol}</button>
+          <span class="rl__pp" aria-hidden="true">${ICON.play}</span>
+          <div class="rl__cap"><span class="rl__av" aria-hidden="true">VLOG</span><div><strong>${esc(M.series)}</strong><span class="rl__t"></span></div></div>
+          <div class="rl__side" aria-hidden="true"><span>${ICON.heart}</span><span>${ICON.chat}</span><span>${ICON.send}</span></div>
+        </div>
+        <div class="rl__nav"><button type="button" class="rl__prev" aria-label="이전 릴스">↑</button><button type="button" class="rl__next" aria-label="다음 릴스">↓</button></div>
+      </div>
+      <button type="button" class="rl__x" data-rlx aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    document.body.appendChild(m);
+    const v = $('.rl__v', m), bar = $('.rl__bar i', m), no = $('.rl__no', m), t = $('.rl__t', m), snd = $('.rl__snd', m), card = $('.rl__card', m);
+    let cur = 0, back = null, raf = 0, muted = false;
+    const tick = () => { raf = requestAnimationFrame(tick); if (v.duration) bar.style.transform = `scaleX(${(v.currentTime / v.duration).toFixed(4)})`; };
+    const setSnd = () => { v.muted = muted; snd.innerHTML = muted ? ICON.mute : ICON.vol; snd.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기'); };
+    const load = k => {
+      cur = (k + M.reels.length) % M.reels.length; const r = M.reels[cur];
+      card.classList.remove('is-paused'); v.poster = r.poster; v.src = r.src; setSnd();
+      no.textContent = `${pad(cur + 1)} / ${pad(M.reels.length)}`; t.textContent = r.title;
+      v.play().catch(() => { muted = true; setSnd(); v.play().catch(() => card.classList.add('is-paused')); });
+    };
+    const open = k => { back = document.activeElement; m.hidden = false; root.classList.add('is-locked'); requestAnimationFrame(() => m.classList.add('is-open')); load(k); cancelAnimationFrame(raf); tick(); $('.rl__x', m).focus({ preventScroll: true }); };
+    const close = () => { m.classList.remove('is-open'); v.pause(); cancelAnimationFrame(raf); root.classList.remove('is-locked'); setTimeout(() => { if (!m.classList.contains('is-open')) { m.hidden = true; v.removeAttribute('src'); v.load(); } }, reduced ? 0 : 400); back && back.focus({ preventScroll: true }); };
+    $$('.igp__tile').forEach(b => b.addEventListener('click', () => open(+b.dataset.reel)));
+    $$('[data-rlx]', m).forEach(b => b.addEventListener('click', close));
+    v.addEventListener('click', () => { if (v.paused) { v.play(); card.classList.remove('is-paused'); } else { v.pause(); card.classList.add('is-paused'); } });
+    snd.addEventListener('click', () => { muted = !muted; setSnd(); });
+    $('.rl__prev', m).addEventListener('click', () => load(cur - 1));
+    $('.rl__next', m).addEventListener('click', () => load(cur + 1));
+    m.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); load(cur + 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); load(cur - 1); }
+      else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); v.click(); }
+    });
+    let wy = 0, wl = 0; // wheel / swipe to move between reels, like the app
+    m.addEventListener('wheel', e => { e.preventDefault(); wy += e.deltaY; const now = performance.now(); if (Math.abs(wy) > 60 && now - wl > 650) { load(cur + (wy > 0 ? 1 : -1)); wy = 0; wl = now; } }, { passive: false });
+    let ty = null; card.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    card.addEventListener('touchend', e => { if (ty == null) return; const d = e.changedTouches[0].clientY - ty; if (Math.abs(d) > 60) load(cur + (d < 0 ? 1 : -1)); ty = null; });
+  }
+
   /* ---------- render content ---------- */
   function render() {
     const P = S.profile;
@@ -98,7 +185,7 @@
       </section>`).join('');
 
     const n = S.projects.length;
-    $('#workCount').textContent = `${pad(n)} FILES`;
+    $('#workCount').textContent = `${pad(n + (S.marketing ? 1 : 0))} FILES`;
     // category groups: a heading where each category starts
     const cats = [...new Set(S.projects.map(p => p.category).filter(Boolean))];
     const catCount = c => S.projects.filter(p => p.category === c).length;
@@ -123,7 +210,10 @@
             <span class="proj__meta mono"><span>${esc(p.year)}</span><span>${esc(p.role)}</span></span>
           </span>
         </button>
-      </article>`).join('');
+      </article>`).join('') + (S.marketing ? `
+      <div class="proj-group" id="cat-${cats.length}" data-cat="${cats.length}"><span class="mono">${pad(cats.length + 1)}</span><h3>${esc(S.marketing.category || 'Marketing')}</h3><span class="mono">01 Project</span></div>
+      <div class="mkt__grid" id="mkt"></div>` : '');
+    renderMarketing();
 
     const mail = $('#mail');
     mail.href = `mailto:${P.email}`;
@@ -448,10 +538,10 @@
         <section class="cs-sec of-det${set === 'suit' ? ' of-det--suit' : ''}" data-nav="${esc(nav)}" aria-label="${esc(nav)}">
           ${head(a, b)}
           <div class="of-det__wrap">
-            <div class="of-det__phone"><div class="of-det__frame" tabindex="0" aria-label="${esc(D.frame || '롤매트 상세페이지 — 스크롤해서 보기')}"><img src="${esc(D.src)}" alt="${esc(D.alt || 'OWNFIT 컴팩트 롤매트 상세페이지 전체')}" loading="lazy" decoding="async"></div><i class="of-det__bar" aria-hidden="true"><b></b></i></div>
+            <div class="of-det__phone ip"><i class="ip__btn ip__btn--l" aria-hidden="true"></i><i class="ip__btn ip__btn--r" aria-hidden="true"></i><div class="ip__screen"><span class="ip__status" aria-hidden="true"><b>9:41</b><span class="ip__island"></span><span class="ip__ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 4c1.2 0 2.3.5 3.2 1.2l1.3-1.4A6.6 6.6 0 0 0 8 4.6a6.6 6.6 0 0 0-4.5 1.8l1.3 1.4C5.7 7.1 6.8 6.6 8 6.6Zm0 4 2-2.1a2.9 2.9 0 0 0-4 0Z"/></svg><span class="ip__bat"><i></i></span></span></span><div class="of-det__frame" tabindex="0" aria-label="${esc(D.frame || '롤매트 상세페이지 — 스크롤해서 보기')}"><img src="${esc(D.src)}" alt="${esc(D.alt || 'OWNFIT 컴팩트 롤매트 상세페이지 전체')}" loading="lazy" decoding="async"></div><span class="ip__home" aria-hidden="true"></span></div><i class="of-det__bar" aria-hidden="true"><b></b></i></div>
             <div class="of-det__side">
               ${D.status ? `<span class="of-det__st mono"><i aria-hidden="true"></i>${esc(D.status)}</span>` : ''}
-              <h3>${esc(D.title)}</h3>
+              <h3>${esc(D.title)}<small class="of-det__kind">상세페이지</small></h3>
               <p class="of-note">${esc(D.note)}</p>
               <ol class="of-det__toc">${D.toc.map(([t, y], k) => `<li><button type="button" data-y="${y}"><span class="mono">${pad(k + 1)}</span>${esc(t)}</button></li>`).join('')}</ol>
               ${D.more ? `<div class="of-det__more">${D.more.map(im => z(set, im, 'of-det__m', `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(im.caption)}</span>`)).join('')}</div>` : ''}
@@ -838,6 +928,7 @@
       liniFx(p);
       webFx();
       ofFx();
+      gsBoxFx();
       uxFx();
       bkFx();
       ryFx();
@@ -903,7 +994,18 @@
                 <ul class="gs__tags">${G.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
                 ${G.proposal ? `<a class="gs__pdf" href="${esc(G.proposal.src)}" target="_blank" rel="noopener" data-cursor="OPEN"><span class="gs__pdfic mono" aria-hidden="true">PDF</span><span><b>${esc(G.proposal.label)}</b><small class="mono">Proposal · ${pad(G.proposal.pages)} pages</small></span><i aria-hidden="true">↗</i></a>` : ''}
               </div>
-              <button type="button" class="gs__hero gs__zoom" data-g="hero" aria-label="${esc(G.hero.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(G.hero.src)}" alt="${esc(G.hero.caption)}" loading="lazy" decoding="async"></button>
+              ${G.hero.box3d ? (() => { const X = G.hero.box3d, f = c => `<i class="gb__f ${c}"></i>`;
+                const cells = X.pouches.map((src, k) => `<div class="gb__pc" style="--c:${k % 3};--r:${(k / 3) | 0};--d:${k}"><i class="gb__cs"></i><div class="gb__pu"><img class="gb__top" src="${esc(src)}" alt="" decoding="async"><i class="gb__ao"></i>${(() => { // round mochi inside the film: a flattened dome of circular slices, each showing its own part of the art (no scaling, so it stays seamless)
+                  const IW = 261.9, IH = 174.52, OY = .94, cx = IW * .509, cy = OY + IH * .45, R = IW * .26, N = 14, HT = 40;
+                  return Array.from({ length: N - 1 }, (_, i) => { const t = (i + 1) / N, r = R * Math.sqrt(1 - t * t), dk = (.3 * Math.pow(1 - t, 1.4)).toFixed(3);
+                    return `<i class="gb__sl" style="left:${(cx - r).toFixed(2)}px;top:${(cy - r).toFixed(2)}px;width:${(2 * r).toFixed(2)}px;height:${(2 * r).toFixed(2)}px;transform:translateZ(${(t * HT).toFixed(2)}px);background-image:${i === N - 2 ? 'radial-gradient(circle at 40% 32%,rgba(255,255,255,.4),rgba(255,255,255,0) 62%),' : ''}linear-gradient(rgba(90,10,10,${dk}),rgba(90,10,10,${dk})),url('${esc(src)}');background-size:${i === N - 2 ? '100% 100%,' : ''}100% 100%,${IW}px ${IH}px;background-position:${i === N - 2 ? '0 0,' : ''}0 0,${(r - cx).toFixed(2)}px ${(r - cy + OY).toFixed(2)}px"></i>`; }).join(''); })()}</div></div>`);
+                return `<div class="gs__heroWrap"><div class="gs__hero gs__hero--box" data-cursor="DRAG"><div class="gsb" tabindex="0" role="img" aria-label="${esc(G.hero.caption)} — 모찌 6개가 하나씩 담기고, 다 담기면 드래그하거나 좌우 방향키로 360° 돌려볼 수 있어요"><div class="gsb__st"><i class="gsb__sh"></i><div class="gsb__sc"><div class="gb">
+                  ${f('gb__floor')}${f('gb__wb')}${f('gb__wl')}${f('gb__dx')}${f('gb__dy gb__dy1')}${f('gb__dy gb__dy2')}${cells.join('')}${f('gb__wf')}${f('gb__wr')}${f('gb__rimb')}${f('gb__riml')}${f('gb__rim')}${f('gb__rimr')}
+                  <div class="gb__f gb__lid"><i class="gb__out"></i><span class="gb__in"><img src="${esc(X.symbol)}" alt="" decoding="async"></span>${f('gb__lrim')}${f('gb__lriml')}${f('gb__lrimr')}</div>
+                </div></div></div></div></div>
+                <span class="gsb__hint mono" aria-hidden="true">↔ Drag to rotate</span>
+                <button type="button" class="gsb__again mono" aria-label="모찌 다시 담기">↻ 다시 담기</button></div>`; })()
+              : `<button type="button" class="gs__hero gs__zoom" data-g="hero" aria-label="${esc(G.hero.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(G.hero.src)}" alt="${esc(G.hero.caption)}" loading="lazy" decoding="async"></button>`}
             </div>
             <div class="gs__six cs-reveal">
               <p class="gs__h mono"><span>Six stories</span><span>중구의 길을 걷고, 여섯 가지 맛으로 기억하다</span></p>
@@ -917,6 +1019,36 @@
               <p class="gs__h mono"><span>Delivered</span><span>중구청 답례품 실제 납품</span></p>
               <div class="gs__photos">${G.delivered.map((d, k) => `<button type="button" class="gs__ph gs__zoom" data-g="delivered" data-k="${k}" aria-label="${esc(d.caption)} 크게 보기" data-cursor="VIEW"><span class="gs__blur" style="background-image:url('${esc(d.src)}')" aria-hidden="true"></span><img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(d.caption)}</span></button>`).join('')}
                 ${G.study ? `<button type="button" class="gs__ph gs__ph--study gs__zoom" data-g="study" aria-label="${esc(G.study.caption)} 크게 보기" data-cursor="VIEW"><img src="${esc(G.study.src)}" alt="${esc(G.study.caption)}" loading="lazy" decoding="async"><span class="mono">${esc(G.study.caption)}</span></button>` : ''}</div>
+            </div>
+          </div>
+        </section>`;
+      }
+      if (p.oden) {
+        const O = p.oden, won = n => `${n.toLocaleString('ko-KR')}원`;
+        const zb = (set, im, cls, inner) => `<button class="zz ${cls}" type="button" data-set="${set}" data-src="${esc(im.src)}" data-cap="${esc(im.caption)}" aria-label="${esc(im.caption)} 크게 보기" data-cursor="VIEW">${inner || `<img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" decoding="async">`}</button>`;
+        B.oden = `
+        <section class="cs-sec od" data-nav="Oden Bar" aria-label="Winter oden bar">
+          <p class="cs-head mono"><span>Winter Oden Bar</span><span>겨울 시즌 한정 오뎅바</span></p>
+          <div class="od__intro cs-reveal">
+            ${O.photos && O.photos[0] ? `<img class="od__bg" src="${esc(O.photos[0].src)}" alt="" loading="lazy" decoding="async">` : ''}
+            <div class="od__copy">
+              <span class="od__label mono">${esc(O.label)}</span>
+              <h3>${esc(O.title)}</h3>
+              <p class="od__sub">${esc(O.sub)}</p>
+              <p class="od__note">${esc(O.note)}</p>
+              <ul class="od__tags">${O.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+              ${O.photos && O.photos.length ? `<div class="od__store"><span class="mono">In store</span>${O.photos.map((ph, k) => zb('od-store', ph, `od__st od__st--${k}`)).join('')}</div>` : ''}
+            </div>
+            ${zb('od-main', O.poster, 'od__poster')}
+          </div>
+          <div class="od__menu cs-reveal">
+            <p class="od__h mono"><span>お品書き · Menu</span><span>한 장으로 보는 메뉴판과, 재료마다 거는 메뉴 카드</span></p>
+            <div class="od__menu-in">
+              ${zb('od-main', O.board, 'od__board')}
+              <div class="od__rail">
+                <p class="od__count mono"><b>${pad(O.cards.length)}</b> Menu cards</p>
+                <ul class="od__cards">${O.cards.map(c => { const cap = `${c.ja} · ${c.ko} ${c.qty} ${won(c.price)}`; return `<li>${zb('od-card', { src: c.src, caption: cap }, 'od__card', `<img src="${esc(c.src)}" alt="${esc(cap)}" loading="lazy" decoding="async">`)}<span class="od__cap"><b>${esc(c.ko)}</b><span class="mono">${won(c.price)}</span></span></li>`; }).join('')}</ul>
+              </div>
             </div>
           </div>
         </section>`;
@@ -1179,7 +1311,7 @@
       if (p.ux) return uxBlocks(p);
       if (p.bk) return bkBlocks(p);
       if (p.ry) return ryBlocks(p, B.website || '');
-      return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'website', 'instagram'].map(k => B[k] || '').join('');
+      return ['stats', 'logo', 'crossSection', 'characters', 'stores', 'popups', 'posters', 'menus', 'kiosk', 'giftset', 'oden', 'website', 'instagram'].map(k => B[k] || '').join('');
     }
 
     // poster rail: 3D wheel — cards ride a cylinder, centre is lit, sides dim; drag with inertia + snap to centre
@@ -1435,6 +1567,43 @@
       });
       render();
     }
+    // gift box: live CSS 3D box. the six pouches drop in one by one, then it can be turned 360° by drag / arrow keys
+    function gsBoxFx() {
+      const g = $('.gsb', body); if (!g) return;
+      const wrap = g.closest('.gs__heroWrap'), box = $('.gb', g), sh = $('.gsb__sh', g), again = $('.gsb__again', wrap);
+      const RX = 54, RZ = -9, last = $$('.gb__pc', g).pop();
+      const fit = () => g.style.setProperty('--gk', g.clientWidth / 940);
+      new ResizeObserver(fit).observe(g); fit();
+      let rz = RZ, rx = RX, vz = 0, drag = null, raf = 0, tz = null, ready = false;
+      const draw = () => {
+        box.style.transform = `rotateX(${rx}deg) rotateZ(${rz}deg)`;
+        const a = rz * Math.PI / 180, w = 830 * Math.abs(Math.cos(a)) + 440 * Math.abs(Math.sin(a));
+        sh.style.width = (w * 1.06) + 'px'; sh.style.marginLeft = (-w * .53 - 30) + 'px';
+      };
+      const tick = () => {
+        raf = 0;
+        if (tz) { rz += (tz.z - rz) * .12; rx += (tz.x - rx) * .12; if (Math.abs(tz.z - rz) < .05 && Math.abs(tz.x - rx) < .05) { rz = tz.z; rx = tz.x; tz = null; } }
+        else if (!drag && Math.abs(vz) > .02) { rz += vz; vz *= .94; }
+        draw(); if (drag || tz || Math.abs(vz) > .02) raf = requestAnimationFrame(tick);
+      };
+      const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      const setReady = v => { ready = v; wrap.classList.toggle('is-ready', v); };
+      const fill = () => {
+        setReady(false); vz = 0; drag = null;
+        const k = Math.round((rz - RZ) / 360) * 360; tz = { z: RZ + k, x: RX }; go(); // turn back to the front before filling
+        g.classList.remove('is-fill'); void g.offsetWidth; g.classList.add('is-fill');
+      };
+      last.addEventListener('animationend', e => { if (e.target.classList.contains('gb__pc')) setReady(true); });
+      if (reduced) { g.classList.add('is-fill', 'is-still'); setReady(true); if (again) again.hidden = true; }
+      else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fill(); io.disconnect(); } }, { root: scroller, threshold: .45 }); io.observe(g); }
+      if (again) again.addEventListener('click', fill);
+      g.addEventListener('pointerdown', e => { if (!ready || e.button > 0) return; drag = { x: e.clientX, y: e.clientY, z: rz, r: rx }; tz = null; vz = 0; g.setPointerCapture(e.pointerId); wrap.classList.add('is-drag', 'is-used'); go(); });
+      g.addEventListener('pointermove', e => { if (!drag) return; const nz = drag.z - (e.clientX - drag.x) * .45; vz = reduced ? 0 : nz - rz; rz = nz; rx = Math.max(36, Math.min(72, drag.r - (e.clientY - drag.y) * .2)); });
+      const end = () => { if (!drag) return; drag = null; wrap.classList.remove('is-drag'); go(); };
+      g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+      g.addEventListener('keydown', e => { if (!ready || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); wrap.classList.add('is-used'); tz = { z: (tz ? tz.z : rz) + (e.key === 'ArrowLeft' ? 30 : -30), x: rx }; go(); });
+      draw();
+    }
     // image viewer for .sh rows (prev / next stay inside the same row)
     function shotFx(p) {
       if (!$('.sh, .pu__btn, .pu__ph, .ss__plan, .ss__ph, .ss__pv, .ss__tabs, .gs__zoom, .zz', body)) return;
@@ -1619,7 +1788,7 @@
       const fr = $('.of-det__frame', sec); if (!fr) return;
       const img = $('img', fr), btns = $$('.of-det__toc button', sec), bar = $('.of-det__bar b', sec);
       const ys = btns.map(b => +b.dataset.y);
-      btns.forEach(b => b.addEventListener('click', () => fr.scrollTo({ top: Math.max(0, +b.dataset.y * img.offsetHeight - 8), behavior: reduced ? 'auto' : 'smooth' })));
+      btns.forEach(b => b.addEventListener('click', () => fr.scrollTo({ top: Math.max(0, +b.dataset.y * img.offsetHeight + img.offsetTop - 60), behavior: reduced ? 'auto' : 'smooth' })));
       let raf = 0;
       const upd = () => { raf = 0; const h = img.offsetHeight || 1, y = (fr.scrollTop + fr.clientHeight * .3) / h;
         let on = -1; ys.forEach((v, k) => { if (y >= v) on = k; });
@@ -1733,6 +1902,7 @@
       const b = e.target.closest('.proj__link'); if (b) scramble($('.proj__name', b));
     });
     $('#caseClose').addEventListener('click', close);
+    $('#caseVeil')?.addEventListener('click', close);
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 
@@ -1866,5 +2036,6 @@
     root.classList.add('is-ready');
     reveal();
     aboutFx();
+    reelsFx();
   });
 })();

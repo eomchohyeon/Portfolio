@@ -8,6 +8,52 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const ACCENT = '#C1FF55';
 
+  /* ---------- floating sheet: X, Esc or a click outside the sheet slides it down and returns to the portfolio ---------- */
+  const leave = e => {
+    if (e) e.preventDefault();
+    if (root.classList.contains('is-leaving')) return;
+    root.classList.add('is-leaving');
+    setTimeout(() => { location.href = 'index.html#work'; }, reduced ? 0 : 520);
+  };
+  $('#dpClose')?.addEventListener('click', leave);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pv') && !$('#pv').hidden) return; if (e.key === 'Escape' && !document.querySelector('details[open]:focus-within')) leave(e); });
+  document.body.addEventListener('click', e => { if (e.target === document.body) leave(e); });
+
+  /* ---------- lab preview: open the live lab inside a desktop mockup instead of leaving the page ---------- */
+  (() => {
+    const pv = $('#pv'); if (!pv) return;
+    const frame = $('#pvFrame'), view = $('#pvView'), name = $('#pvName'), url = $('#pvUrl'), open = $('#pvOpen'), tabsPv = $$('.dp-pv__tabs button', pv);
+    const BASE = 1440, NAMES = { 'brand-lab.html': 'BRAND LAB', 'sign-lab.html': 'SIGN LAB', 'chemistry-lab.html': 'MBTI LAB' };
+    let last = null;
+    const fit = () => { const w = view.clientWidth, h = view.clientHeight; if (!w) return; const k = w / BASE; frame.style.width = BASE + 'px'; frame.style.height = (h / k) + 'px'; frame.style.transform = `scale(${k})`; };
+    new ResizeObserver(fit).observe(view);
+    const load = u => {
+      const file = u.split('/').pop();
+      name.textContent = NAMES[file] || 'FORM LABS';
+      url.textContent = 'form-lab / ' + (file || 'index.html');
+      open.href = u;
+      tabsPv.forEach(b => { const on = b.dataset.u === u; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      pv.style.setProperty('--pvac', getComputedStyle(tabsPv.find(b => b.dataset.u === u) || tabsPv[0]).getPropertyValue('--ac'));
+      if (frame.getAttribute('src') !== u) { pv.classList.add('is-loading'); frame.src = u; }
+    };
+    frame.addEventListener('load', () => pv.classList.remove('is-loading'));
+    const show = u => {
+      last = document.activeElement; pv.hidden = false; root.classList.add('pv-open');
+      requestAnimationFrame(() => { pv.classList.add('is-open'); fit(); });
+      load(u); $('.dp-close', pv).focus({ preventScroll: true });
+    };
+    const hide = () => { pv.classList.remove('is-open'); root.classList.remove('pv-open'); setTimeout(() => { if (!pv.classList.contains('is-open')) pv.hidden = true; }, reduced ? 0 : 450); last && last.focus({ preventScroll: true }); };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="https://eomchohyeon.github.io/form-lab/"]');
+      if (!a || pv.contains(a) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); show(a.href);
+    });
+    tabsPv.forEach(b => b.addEventListener('click', () => load(b.dataset.u)));
+    $$('[data-pvx]', pv).forEach(b => b.addEventListener('click', hide));
+    pv.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); hide(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pv.hidden) hide(); });
+  })();
+
   /* ---------- vessels (with sloshing liquid) ---------- */
   const SHAPES = [
     'M24 18 H96 L90 28 V140 Q90 152 78 152 H42 Q30 152 30 140 V28 Z',
@@ -83,10 +129,38 @@
   const tabs = $$('.dp-tabs a');
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (e.target.dataset.spy || e.target.id)));
     root.style.setProperty('--cur', getComputedStyle(e.target).getPropertyValue('--ac').trim() || ACCENT);
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section').forEach(s => so.observe(s));
+
+  /* ---------- labs: one lab at a time, switched by the tab cards (and the Brand / Sign / MBTI links in the top bar) ---------- */
+  const labTabs = $$('.dp-labs__tab'), labIds = labTabs.map(t => t.dataset.lab);
+  const showLab = (id, jump) => {
+    if (!labIds.includes(id)) return;
+    $$('.dp-labbar button').forEach(b => { const on = b.dataset.lab === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    labTabs.forEach(t => { const on = t.dataset.lab === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    labIds.forEach(l => { const sec = document.getElementById(l); if (sec) sec.hidden = l !== id; });
+    const sec = document.getElementById(id);
+    $$('[data-reveal]', sec).forEach(el => io.observe(el));
+    dispatchEvent(new Event('resize'));
+    if (jump) (jump === 'panel' ? sec : $('#labs')).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#' + id);
+  };
+  labTabs.forEach((t, k) => {
+    t.addEventListener('click', () => showLab(t.dataset.lab));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = labTabs[(k + d + labTabs.length) % labTabs.length]; showLab(n.dataset.lab); n.focus(); });
+  });
+  tabs.forEach(a => { const id = a.getAttribute('href').slice(1); if (labIds.includes(id)) a.addEventListener('click', e => { e.preventDefault(); showLab(id, true); }); });
+  // sticky switcher in the header + "next lab" at the end of each lab: change labs without scrolling back up
+  $$('.dp-labbar button, .dp-nextlab').forEach(b => b.addEventListener('click', () => showLab(b.dataset.lab, 'panel')));
+  const labbarOn = () => {
+    const cur = labIds.map(l => document.getElementById(l)).find(x => x && !x.hidden), top = $('#labs').getBoundingClientRect().top;
+    root.classList.toggle('in-labs', !!cur && top < innerHeight * .25 && cur.getBoundingClientRect().bottom > innerHeight * .35);
+  };
+  addEventListener('scroll', labbarOn, { passive: true }); labbarOn();
+  $$('.dp-labbar button').forEach(b => { const on = b.dataset.lab === labIds[0]; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  if (labIds.includes(location.hash.slice(1))) { showLab(location.hash.slice(1)); requestAnimationFrame(() => $('#labs').scrollIntoView()); }
   root.style.setProperty('--cur', ACCENT);
 
   /* ---------- progress, test-tube, sticky CTA ---------- */

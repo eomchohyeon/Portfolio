@@ -89,6 +89,7 @@ window.SITE = {
         lead: '맡은 범위를 넘어, 필요한 해결책을 먼저 고민합니다.',
         body: [
           '실무에서는 정해진 디자인뿐 아니라 브랜드 운영 중 생기는 문제를 찾아 해결하는 경험을 쌓았습니다. 제품 제작 중의 수정 사항, 채널별 운영 환경, 디자인과 생산 사이의 차이를 고려해 상황에 맞는 방법을 찾았습니다.',
+          '입사 1개월 차에는 웹디자이너의 회사 생활을 담은 브이로그 릴스를 직접 만들어 한 달 만에 인스타그램 팔로워 1,000명을 모으며, 사람들이 반응하는 콘텐츠를 기획하는 감각도 익혔습니다.',
           '여러 업무가 동시에 진행될 때는 우선순위를 정하고 목적과 진행 상황을 정리해 효율적으로 관리합니다. 새로운 분야도 필요한 지식을 스스로 익혀 업무에 바로 적용합니다.',
           '디자인의 완성도와 함께 일정, 비용, 제작 가능성, 고객 경험까지 실제 업무에 영향을 주는 요소를 함께 보며 책임감 있게 일합니다.'
         ]
@@ -150,7 +151,8 @@ window.SITE = {
     heading: '브랜드를 설계하고, 경험을 구현하며, 비즈니스의 가치를 확장합니다.',
     body: [
       '브랜딩, UI/UX, 웹디자인과 그래픽 디자인을 아우르는 디자이너 엄초현입니다. 브랜드 아이덴티티 구축부터 제품 기획, 패키지 디자인, 웹사이트 구현 및 커머스 운영까지 경험하며 디자인이 실제 비즈니스로 연결되는 전 과정을 이해하고 있습니다.',
-      '디자인과 기술의 경계를 넘어 생성형 AI, 바이브코딩, 3D 디자인, 인터랙티브 웹을 탐구합니다. 다양한 AI 도구와 개발 환경을 실무에 접목하여 작업의 효율과 표현의 가능성을 확장하고, 아이디어를 실제로 작동하는 결과물로 구현합니다.'
+      '디자인과 기술의 경계를 넘어 생성형 AI, 바이브코딩, 3D 디자인, 인터랙티브 웹을 탐구합니다. 다양한 AI 도구와 개발 환경을 실무에 접목하여 작업의 효율과 표현의 가능성을 확장하고, 아이디어를 실제로 작동하는 결과물로 구현합니다.',
+      '디자인 밖의 영역에서도 사람들이 반응하는 콘텐츠를 만듭니다. 입사 1개월 차에 웹디자이너의 회사 생활을 담은 브이로그 릴스를 만들어 한 달 만에 인스타그램 팔로워 1,000명을 모았습니다.'
     ],
     // About 의 '자기소개서 보기' 버튼 → 아래 letter 를 떠 있는 창으로 엽니다
     letterButton: { label: 'Self Introduction', ko: '자기소개서 보기' },
@@ -167,13 +169,14 @@ window.SITE = {
       'SketchUp 매장 인테리어 디자인 및 3D 모델링',
       '중국 제조공장 방문, 샘플부터 본생산까지 참여',
       '플레이오토 기반 멀티채널 통합 운영',
-      '생성형 AI 상업 이미지 및 SNS 마케팅 콘텐츠'
+      '생성형 AI 상업 이미지 및 SNS 마케팅 콘텐츠',
+      '인스타그램 릴스 브이로그 제작 (팔로워 1,000명)'
     ],
     // 프로필 정보: [그룹명, 한국어 설명, [[항목, 값]]]
     //  값: 'A / B / C' = 키워드 나열, 배열 = 목록, ['라벨', '값'] = 용도별 구분
     spec: [
       ['Capability', '핵심 분야', [
-        ['Discipline', 'Branding / UI·UX / Web Design / Graphic Design / Package Design / Editorial Design / 3D Design']
+        ['Discipline', 'Branding / UI·UX / Web Design / Graphic Design / Package Design / Editorial Design / 3D Design / Content Marketing']
       ]],
       ['Toolkit', '도구 및 기술', [
         ['Design Tools', 'Figma / Photoshop / Illustrator / InDesign / Adobe XD'],
@@ -235,6 +238,21 @@ window.SITE = {
       tags: ['Creative Coding', 'Generative', 'Lab Series', 'R&D']
     }
   ],
+
+  /* 마케팅 — 입사 1개월 차에 운영한 회사 생활 브이로그 릴스.
+     원본 .mov 는 assets/video/ 에 두고(커밋 X), 웹용으로 줄인 mp4 · 표지(webp)는 assets/video/reels/ 에 있습니다. */
+  marketing: {
+    category: 'Marketing',   // Projects 안의 분류 이름 (맨 끝에 붙습니다)
+    kicker: 'Content Marketing · Instagram Reels',
+    title: ['입사 한 달,', '팔로워 1,000명.'],
+    note: '입사 1개월 차에 웹디자이너의 회사 생활을 담은 브이로그 릴스를 만들어 한 달 만에 팔로워 1,000명을 모았습니다. 디자인 밖에서도 사람들이 반응하는 콘텐츠를 기획하고 만들 수 있다는 것을 보여드리고 싶었습니다.',
+    stats: [
+      { value: '1,000', label: 'Followers', ko: '한 달 만에 모은 팔로워' },
+      { value: '1', unit: 'month', label: 'Period', ko: '입사 1개월 차에 시작' }
+    ],
+    series: '웹디자이너 회사 생활 VLOG',
+    reels: [1, 2, 3, 4, 5, 6, 7].map(n => ({ src: `assets/video/reels/reel-0${n}.mp4`, poster: `assets/video/reels/reel-0${n}.webp`, title: `VLOG ${String(n).padStart(2, '0')}` }))
+  },
 
   /* 프로젝트 — cover: 16:10 권장
      gallery: { src, label, caption } — 4:3 / 3:4 / 16:9 순서로 배치됩니다.
@@ -528,7 +546,10 @@ window.SITE = {
         tags: ['상품 기획', '제안서 작성', '6종 스토리 · 네이밍', '개별 포장 디자인', '6구 박스 디자인', '납품'],
         // 제안서 PDF (연락처가 있는 마지막 명함 페이지는 뺀 공개용 사본)
         proposal: { src: 'assets/img/works/lini/giftset/proposal.pdf', label: '기획 제안서 보기', pages: 18 },
-        hero: { src: 'assets/img/works/lini/giftset/box-6.webp', caption: '6구 선물세트 패키지' },
+        hero: { src: 'assets/img/works/lini/giftset/box-6-mockup.webp', caption: '6구 선물세트 패키지 목업',
+          // 살아있는 3D 상자: 모찌가 하나씩 담기고, 다 담기면 드래그로 360° 회전
+          box3d: { symbol: 'assets/img/works/lini/symbol.png',
+            pouches: ['01-dongseongro', '02-kimkwangseok', '03-seomun', '04-modern-alley', '05-yangnyeongsi', '06-gyodong'].map(n => `assets/img/works/lini/giftset/pouch-${n}.webp`) } },
         items: [
           { src: 'assets/img/works/lini/giftset/pouch-01-dongseongro.webp', name: '동성로 설화모찌', flavor: '딸기 크림치즈 모찌', story: '동성로의 화려하고 생기 넘치는 분위기를 새빨간 딸기와 새하얀 크림으로', color: '#E5383B', colorName: '레드 × 화이트' },
           { src: 'assets/img/works/lini/giftset/pouch-02-kimkwangseok.webp', name: '김광석길 감성모찌', flavor: '블루베리 요거트 모찌', story: '김광석길의 음악과 낭만을 은은한 블루베리와 부드러운 요거트로', color: '#9C89C9', colorName: '라벤더 퍼플' },
@@ -541,6 +562,40 @@ window.SITE = {
           { src: 'assets/img/works/lini/giftset/delivered-box.webp', caption: '중구청 단체 선물 박스' },
           { src: 'assets/img/works/lini/giftset/delivered-gift.webp', caption: '프리미엄 답례품 구성' },
           { src: 'assets/img/works/lini/giftset/delivered-bags.webp', caption: '납품용 쇼핑백' }
+        ]
+      },
+      // 겨울 시즌 오뎅바: 일본식 오뎅바 컨셉의 겨울 시즌 메뉴 (사용자 확인 사항 — 날짜는 확인 전이라 넣지 않음)
+      oden: {
+        label: 'Winter Season · おでん',
+        title: '겨울이 오면, 리니에 오뎅바가 열립니다.',
+        sub: 'LINI 어묵탕 — 冬はやっぱり、おでん。',
+        note: '찬 바람이 불기 시작하면, 리니는 달콤한 모찌 곁에 따뜻한 오뎅 한 그릇을 더합니다. 생과일 디저트의 밝은 빨강은 잠시 내려두고, 일본식 오뎅바의 크라프트지와 붉은 라인으로 갈아입었습니다. 포스터와 오시나가키 메뉴판, 재료마다 거는 메뉴 카드까지 같은 결로 맞춰, 계절에 따라 모습은 바뀌어도 리니다움은 그대로 이어지도록 디자인했습니다.',
+        tags: ['일본식 오뎅바 컨셉', '포스터', '오시나가키 메뉴판', '개별 메뉴 카드'],
+        poster: { src: 'assets/img/works/lini/oden/poster.webp', caption: '오뎅바 포스터 · LINI 어묵탕' },
+        board: { src: 'assets/img/works/lini/oden/oshinagaki.webp', caption: '오시나가키 · 전체 메뉴판' },
+        // 개별 메뉴 카드 — ja/ko/수량/가격은 카드에 적힌 그대로
+        cards: [
+          { src: 'assets/img/works/lini/oden/tags/daikon.webp', ja: '大根', ko: '무', qty: '1개', price: 2000 },
+          { src: 'assets/img/works/lini/oden/tags/yude-tamago.webp', ja: 'ゆで卵', ko: '삶은 계란', qty: '1개', price: 1000 },
+          { src: 'assets/img/works/lini/oden/tags/hiraten-kushi.webp', ja: '平天串', ko: '사각 꼬치 어묵', qty: '1개', price: 1000 },
+          { src: 'assets/img/works/lini/oden/tags/aburaage-kamaboko.webp', ja: '油揚げ包みかまぼこ', ko: '유부 삼각 어묵', qty: '3개', price: 2000 },
+          { src: 'assets/img/works/lini/oden/tags/satsuma-age.webp', ja: 'さつま揚げ', ko: '사츠마아게', qty: '1개', price: 1500 },
+          { src: 'assets/img/works/lini/oden/tags/botan-chikuwa.webp', ja: 'ぼたんちくわ', ko: '야끼치꾸와', qty: '1개', price: 2000 },
+          { src: 'assets/img/works/lini/oden/tags/ika-maki.webp', ja: 'いか巻き', ko: '이카마끼', qty: '1개', price: 2000 },
+          { src: 'assets/img/works/lini/oden/tags/cheese-kamaboko.webp', ja: '3種のチーズかまぼこ', ko: '트리플 치즈 어묵', qty: '1개', price: 1500 },
+          { src: 'assets/img/works/lini/oden/tags/gyusuji-kushi.webp', ja: '牛すじ串', ko: '스지 꼬치', qty: '1개', price: 3500 },
+          { src: 'assets/img/works/lini/oden/tags/harusame-kinchaku.webp', ja: '春雨入り巾着', ko: '당면 유부주머니', qty: '1개', price: 1500 },
+          { src: 'assets/img/works/lini/oden/tags/kinugoshi-atsuage.webp', ja: '絹ごし厚揚げ', ko: '연두부 튀김', qty: '2개', price: 2000 },
+          { src: 'assets/img/works/lini/oden/tags/tamagoyaki.webp', ja: '玉子焼き', ko: '계란말이', qty: '1개', price: 2200 },
+          { src: 'assets/img/works/lini/oden/tags/mochi-kushi.webp', ja: '韓国もち串', ko: '물떡', qty: '1개', price: 1000 },
+          { src: 'assets/img/works/lini/oden/tags/kuro-konnyaku.webp', ja: '黒こんにゃく', ko: '흑곤약', qty: '1개', price: 900 },
+          { src: 'assets/img/works/lini/oden/tags/musubi-shirataki.webp', ja: '結びしらたき', ko: '실곤약', qty: '2개', price: 1000 }
+        ],
+        // photos[0] = 인트로 배경(매장 외관), 나머지 = 인트로 안의 매장 사진
+        photos: [
+          { src: 'assets/img/works/lini/oden/store-front.webp', caption: '오뎅바를 연 매장 외관' },
+          { src: 'assets/img/works/lini/oden/store-window-left.webp', caption: '창가에 건 포스터와 메뉴 카드' },
+          { src: 'assets/img/works/lini/oden/store-window-right.webp', caption: '창가에 건 메뉴 카드' }
         ]
       },
       // 키오스크 목업: 메뉴 사진 src, 이름 name, 가격 price (메뉴판에 적힌 금액)
@@ -768,7 +823,7 @@ window.SITE = {
           ]
         },
         detail: {
-          title: '스크롤 한 번에 이해되는 상세페이지',
+          title: '컴팩트 롤매트',
           note: '고객이 궁금해할 순서대로 공간 → 사용법 → 소재 → 인증 → 보관 → 이동 → 액세서리를 배치했습니다. 목차를 누르면 해당 부분으로 이동합니다.',
           src: 'assets/img/works/ownfit/detail-rollmat.jpg',
           toc: [
@@ -1147,7 +1202,7 @@ window.SITE = {
        labs[].url 이 비어 있으면 'IN PREPARATION' 상태로 표시됩니다. */
     {
       id: 'form-labs',
-      category: 'Creative Lab',   // Projects 상단 분류 바
+      category: 'Vibe Coding Web',   // Projects 상단 분류 바
       kind: 'personal',   // work = 실무 프로젝트 / personal = 개인 프로젝트
       type: 'lab',
       page: 'form-labs.html', // 클릭 시 상세페이지로 이동
