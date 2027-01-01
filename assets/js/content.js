@@ -659,7 +659,7 @@ window.SITE = {
       },
       // 매장 공간 디자인: concept(공간 디자인 콘셉트)와 images(외관·내부) 를 채우면 표시됨
       // 공식 홈페이지 — url 을 넣으면 PC/모바일 목업 안에 실제 사이트가 표시됩니다
-      website: { url: '리니모찌/index.html', host: 'eomchohyeon.github.io/Portfolio/리니모찌', title: 'LINI 공식 홈페이지' },
+      website: { url: 'lini-site/index.html', host: 'eomchohyeon.github.io/Portfolio/lini-site', title: 'LINI 공식 홈페이지' },
       stores: [
         { ko: '동성로 본점', en: 'Dongseongro Flagship Store', city: 'Daegu', concept: '',
           photos: [
@@ -752,7 +752,7 @@ window.SITE = {
       },
       gallery: [],
       links: [
-        { label: 'LINI 공식 홈페이지 ↗', url: '리니모찌/index.html' },
+        { label: 'LINI 공식 홈페이지 ↗', url: 'lini-site/index.html' },
         { label: '리니모찌 ↗', url: 'lini-site/linimochi/index.html' }
       ]
     },

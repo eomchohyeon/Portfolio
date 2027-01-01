@@ -3543,3 +3543,6 @@ body:has(.case.is-open) .case-veil { opacity: 1; visibility: visible; transition
 /* blurred status bar escapes the rounded screen clip: round its own top corners */
 .ip__status { border-radius: 47px 47px 0 0; }
 .ip__screen { -webkit-mask-image: -webkit-radial-gradient(white, black); }
+/* light case themes: secondary overview copy was light grey on a light background */
+.case[data-theme="ry"] .case__copy p, .case[data-theme="bk"] .case__copy p { color: color-mix(in srgb, var(--fg) 68%, var(--bg)); }
+.case[data-theme="ry"] .case__copy p:first-child, .case[data-theme="bk"] .case__copy p:first-child { color: var(--fg); }
