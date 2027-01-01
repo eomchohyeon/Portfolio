@@ -3540,3 +3540,6 @@ body:has(.case.is-open) .case-veil { opacity: 1; visibility: visible; transition
 /* marketing is the last part of Projects: tighten the gap before Contact */
 .work { padding-bottom: clamp(40px, 5vw, 80px); }
 .contact { padding-top: clamp(80px, 10vw, 160px); }
+/* blurred status bar escapes the rounded screen clip: round its own top corners */
+.ip__status { border-radius: 47px 47px 0 0; }
+.ip__screen { -webkit-mask-image: -webkit-radial-gradient(white, black); }

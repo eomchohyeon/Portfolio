@@ -753,7 +753,7 @@ window.SITE = {
       gallery: [],
       links: [
         { label: 'LINI 공식 홈페이지 ↗', url: '리니모찌/index.html' },
-        { label: '리니모찌 ↗', url: '리니모찌/linimochi/index.html' }
+        { label: '리니모찌 ↗', url: 'lini-site/linimochi/index.html' }
       ]
     },
     {
@@ -784,11 +784,6 @@ window.SITE = {
       touchpoints: ['브랜드 기획', '로고', '제품 개발', '패키지', '리플렛', '상세페이지', '자사몰', '콜라보 콘텐츠'],
       // OWNFIT 전용 블록
       of: {
-        spec: {
-          title: '숫자로 보는 컴팩트 롤매트',
-          items: [['1.2 × 2', 'm', '넓은 운동 공간'], ['약 3', 'cm', '두께 · 소음 저감'], ['70', 'kg/m³', '밀도'], ['30–33', 'Shore C', '경도'], ['약 30', 'cm', '말았을 때 지름']],
-          badge: 'KCL 시험 · 인증 완료'
-        },
         logo: {
           title: '한 줄로 읽히는 로고',
           note: '매트, 가방, 패키지, 상세페이지까지 같은 로고 한 줄로 이어지도록 화이트 · 블랙 두 가지 버전으로 정리했습니다.',
